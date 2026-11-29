@@ -213,7 +213,7 @@ jobs:
             git checkout -q --orphan progress && git rm -rqf . 2>/dev/null || true
           fi
           mkdir -p progress
-          python3 -I ../corpus/scripts/progress.py ../results/corpus.json progress/history.csv progress/compat.svg
+          python3 -I ../corpus/scripts/progress.py ../results/corpus.json progress/history.csv progress/compat.svg --walls=progress/walls.json
           git add progress
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -qm "progress: $(date -u +%F)" || { echo "no change"; exit 0; }

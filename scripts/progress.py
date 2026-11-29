@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
 """Turn a merged corpus run into the compatibility chart.
 
-    progress.py corpus.json history.csv compat.svg [--date YYYY-MM-DD]
+    progress.py corpus.json history.csv compat.svg [--date=YYYY-MM-DD] [--walls=walls.json]
 
 Reads the merged results (a list of xtask SiteResult objects), puts each site
 in its furthest stage, appends or replaces today's row in history.csv, and
 draws compat.svg from the whole history.
+
+With --walls, it also counts walls: a wall is one of a site's blocking doctor
+groups, by its cause (numbers and file names left out, so "24 TODO markers"
+and "23 TODO markers" are one wall). walls.json keeps, per site, the hashes
+of its walls at the end of the previous day; a wall that is gone today counts
+as cleared, unless the site fell back a stage (then later walls are hidden,
+not cleared). Only hashes are stored, and no wall text reaches the SVG.
 
 The results come from jobs that ran third-party code, so they are untrusted:
 only numbers and booleans are read from them, and no string from them reaches
@@ -14,6 +21,7 @@ the SVG except a version number that must look like one.
 
 import csv
 import datetime
+import hashlib
 import json
 import re
 import sys
@@ -32,7 +40,11 @@ DARK = ["#184f95", "#256abf", "#3987e5", "#6da7ec", "#b7d3f6"]
 FIELDS = ["date", "brrrty", "sites", "excluded"] + [k for k, _ in STAGES] + [
     "pages_identical",
     "pages_total",
+    "walls_open",
+    "walls_cleared",
+    "walls_new",
 ]
+RANK = {k: i for i, (k, _) in enumerate(STAGES)}
 
 
 def num(v):
@@ -92,6 +104,57 @@ def summarize(results, date):
     return row
 
 
+def wall_key(text):
+    k = re.sub(r"`[^`]*\.(njk|md|liquid|html|11ty\.js|js|json)`", "`F`", text)
+    k = re.sub(r"\b[\w./-]+\.(njk|md|liquid|html|js|mjs|cjs|json)(:\d+(:\d+)?)?", "F", k)
+    k = re.sub(r"\d+", "#", k)
+    return hashlib.sha256(k[:140].encode()).hexdigest()[:16]
+
+
+def site_walls(results):
+    """{site hash: {"stage": rank, "walls": [wall hashes]}} for counted sites."""
+    out = {}
+    for r in results:
+        if not isinstance(r, dict):
+            continue
+        st = stage(r)
+        if st is None:
+            continue
+        site = hashlib.sha256(str(r.get("slug", "")).encode()).hexdigest()[:16]
+        ws = set()
+        groups = get(r, "doctor", "groups")
+        for g in groups if isinstance(groups, list) else []:
+            if isinstance(g, dict) and g.get("blocker") is True and isinstance(g.get("key"), str):
+                ws.add(wall_key(g["key"]))
+        out[site] = {"stage": RANK[st], "walls": sorted(ws)}
+    return out
+
+
+def count_walls(state, today, date):
+    """Compare today's walls with the previous day's; returns (row fields, new state)."""
+    if state.get("date") == date:
+        base = state.get("base", {})
+    else:
+        base = state.get("sites", {})
+    cleared = new = 0
+    for site, now in today.items():
+        before = base.get(site)
+        if before is None:
+            continue
+        a, b = set(before["walls"]), set(now["walls"])
+        if now["stage"] >= before["stage"]:
+            cleared += len(a - b)
+        new += len(b - a)
+    merged = dict(base)
+    merged.update(today)
+    fields = {
+        "walls_open": sum(len(v["walls"]) for v in today.values()),
+        "walls_cleared": cleared,
+        "walls_new": new,
+    }
+    return fields, {"date": date, "base": base, "sites": merged}
+
+
 def load_history(path):
     try:
         with open(path, newline="") as f:
@@ -109,7 +172,8 @@ def save_history(path, rows):
 
 
 def svg(history):
-    W, H = 760, 330
+    W, H = 760, 470
+    TOP = 330  # the stages part; the walls panel sits below it
     pad = 24
     last = history[-1]
     n = lambda r, k: int(r.get(k) or 0)
@@ -154,7 +218,7 @@ def svg(history):
             lx, ly = pad, ly + 20
 
     # History: one stacked column per run.
-    hx, hy, hw, hh = pad + 26, ly + 30, W - 2 * pad - 26, H - (ly + 30) - 50
+    hx, hy, hw, hh = pad + 26, ly + 30, W - 2 * pad - 26, TOP - (ly + 30) - 50
     top = max((sum(n(r, k) for k, _ in STAGES) for r in history), default=1) or 1
     for frac in (0, 0.5, 1):
         y = hy + hh - hh * frac
@@ -176,7 +240,36 @@ def svg(history):
     a(f'<text class="t2" x="{hx}" y="{hy + hh + 16:.1f}" font-size="11">{shown[0]["date"]}</text>')
     if len(shown) > 1:
         a(f'<text class="t2" x="{hx + hw}" y="{hy + hh + 16:.1f}" font-size="11" text-anchor="end">{shown[-1]["date"]}</text>')
-    note = "Sites per stage, by run."
+    # Walls cleared: running total of blocking causes that went away, by run.
+    vals = [int(r.get("walls_cleared") or 0) for r in history]
+    cum, t = [], 0
+    for v in vals:
+        t += v
+        cum.append(t)
+    has = [bool(r.get("walls_open")) for r in history]
+    wy = TOP + 6
+    total = cum[-1] if cum else 0
+    opened = n(last, "walls_open")
+    a(f'<text class="t1" x="{pad}" y="{wy + 10}" font-size="15" font-weight="600">Walls cleared: {total:,}</text>')
+    wsub = f"Blocking causes that went away since tracking began · {n(last, 'walls_cleared'):,} last run"
+    if has[-1]:
+        wsub += f" · {opened:,} open now ({n(last, 'walls_new'):,} newly uncovered)"
+    a(f'<text class="t2" x="{pad}" y="{wy + 28}" font-size="12">{wsub}</text>')
+    py, ph = wy + 40, 60
+    wtop = max(cum, default=0) or 1
+    shown_c = cum[-60:]
+    a(f'<line class="grid" x1="{hx}" x2="{hx + hw}" y1="{py + ph}" y2="{py + ph}" stroke-width="1"/>')
+    for idx, c in enumerate(shown_c):
+        if not c:
+            continue
+        cx = hx + idx * slot + (slot - cw) / 2
+        h = ph * c / wtop
+        a(f'<rect class="s3" x="{cx:.1f}" y="{py + ph - h:.1f}" width="{cw:.1f}" height="{max(h, 1):.1f}" rx="1.5"/>')
+    if total:
+        lx2 = hx + (len(shown_c) - 1) * slot + slot / 2
+        a(f'<text class="t1" x="{lx2:.1f}" y="{py + ph - ph * shown_c[-1] / wtop - 4:.1f}" font-size="11" text-anchor="middle">{total:,}</text>')
+
+    note = "Top: sites per stage, by run. Bottom: walls cleared, running total."
     if n(last, "excluded"):
         note += f" Not counted: {n(last, 'excluded')} where 11ty itself didn't build in the runner."
     a(f'<text class="t2" x="{pad}" y="{H - 10}" font-size="11">{note}</text>')
@@ -185,11 +278,14 @@ def svg(history):
 
 
 def main(argv):
-    args = [a for a in argv if not a.startswith("--date")]
+    args = [a for a in argv if not a.startswith("--")]
     date = datetime.date.today().isoformat()
+    walls_path = None
     for a in argv:
         if a.startswith("--date="):
             date = a.split("=", 1)[1]
+        elif a.startswith("--walls="):
+            walls_path = a.split("=", 1)[1]
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
         raise SystemExit("bad --date")
     results_path, history_path, svg_path = args
@@ -197,6 +293,16 @@ def main(argv):
     if not isinstance(results, list):
         raise SystemExit("expected a list of site results")
     row = summarize(results, date)
+    if walls_path:
+        try:
+            with open(walls_path) as f:
+                state = json.load(f)
+        except FileNotFoundError:
+            state = {}
+        fields, state = count_walls(state if isinstance(state, dict) else {}, site_walls(results), date)
+        row.update(fields)
+        with open(walls_path, "w") as f:
+            json.dump(state, f, sort_keys=True)
     history = [r for r in load_history(history_path) if r.get("date") != date] + [row]
     history.sort(key=lambda r: r["date"])
     save_history(history_path, history)
