@@ -1,0 +1,101 @@
+name: Upstream cases
+
+# Records LiquidJS's and Nunjucks's own test suites as (template, context,
+# options, output) cases for Brrrty's conformance suite. The suites are
+# third-party code, so they run here only: no secrets, no caches, read-only
+# contents. Readers treat the artifact as untrusted data and never execute it.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    name: ${{ matrix.engine }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: liquid
+            repo: harttle/liquidjs
+            tag: v10.30.1
+          - engine: nunjucks
+            repo: mozilla/nunjucks
+            tag: v3.2.4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: corpus
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ matrix.repo }}
+          ref: ${{ matrix.tag }}
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Install
+        working-directory: upstream
+        run: npm ci
+      - name: Run the suite with the recording shim
+        env:
+          UPSTREAM_ROOT: ${{ github.workspace }}/upstream
+          RECORD_DIR: ${{ runner.temp }}/records
+          SHIMS: ${{ github.workspace }}/corpus/scripts/upstream
+          RESULTS: ${{ runner.temp }}/suite.json
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          mkdir -p "$RECORD_DIR"
+          cd upstream
+          # The suite's own failures don't fail this job; they are counted in summary.json.
+          if [ "$ENGINE" = liquid ]; then
+            npx jest --setupFiles "$SHIMS/liquid-setup.js" --json --outputFile "$RESULTS" --ci || true
+          else
+            npm run build:transpile
+            npx mocha --require "$SHIMS/nunjucks-setup.js" --reporter json --reporter-option "output=$RESULTS" tests || true
+          fi
+      - name: Collect
+        env:
+          RECORD_DIR: ${{ runner.temp }}/records
+          RESULTS: ${{ runner.temp }}/suite.json
+          ENGINE: ${{ matrix.engine }}
+          TAG: ${{ matrix.tag }}
+        run: python3 -I corpus/scripts/upstream/collect.py "$ENGINE" "$RECORD_DIR" "$RESULTS" "$RUNNER_TEMP/out" "$TAG"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: part-${{ matrix.engine }}
+          path: ${{ runner.temp }}/out
+          retention-days: 1
+
+  merge:
+    needs: [record]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: part-*
+          path: parts
+      - name: Merge
+        run: |
+          mkdir out
+          python3 -I - <<'PY'
+          import glob, json
+          summary = {}
+          for p in glob.glob("parts/*/summary.json"):
+              summary.update(json.load(open(p)))
+          json.dump(summary, open("out/summary.json", "w"), indent=1)
+          PY
+          cp parts/part-liquid/liquid.json parts/part-nunjucks/nunjucks.json out/
+          cat out/summary.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: upstream-cases
+          path: out
+          retention-days: 7
