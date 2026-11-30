@@ -119,6 +119,7 @@ jobs:
         env:
           REPO: ${{ matrix.repo }}
         run: |
+          (while sleep 5; do echo "MEM $(date +%T) $(free -m | awk '/Mem:/{print $3"MB used"}')"; ps -eo rss,etimes,args --sort=-rss | head -4 | cut -c1-160; done) &
           "$RUNNER_TEMP/bin/xtask" corpus --runner native \
             --brrrty "$RUNNER_TEMP/bin/brrrty" \
             --list corpus/sites.toml --only "$REPO" \
