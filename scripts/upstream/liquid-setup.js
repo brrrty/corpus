@@ -27,10 +27,17 @@ function reads (self) {
   return self.__reads
 }
 
+let defaults
 function options (self) {
+  // Only what differs from a default engine; normalised defaults include functions.
+  defaults = defaults || new Liquid().options
   const o = {}
   for (const [k, v] of Object.entries(self.options || {})) {
     if (k === 'fs' || k === 'root' || k === 'partials' || k === 'layouts') continue
+    const d = defaults[k]
+    if (typeof v === 'function' && typeof d === 'function' && String(v) === String(d)) continue
+    if (v === d) continue
+    if (typeof v === 'object' && typeof d === 'object' && v && d && JSON.stringify(v) === JSON.stringify(d)) continue
     o[k] = v
   }
   return o

@@ -21,7 +21,12 @@ for f in sorted(glob.glob(os.path.join(rec_dir, "*.jsonl"))):
 
 suite = {}
 try:
-    s = json.load(open(suite_json, encoding="utf-8"))
+    text = open(suite_json, encoding="utf-8").read()
+    if not text.lstrip().startswith("{") or '"stats"' in text[:20000] and not text.startswith("{"):
+        # mocha's json reporter shares stdout with test output: take the report object.
+        i = text.rindex('{\n  "stats"')
+        text = text[i:]
+    s = json.JSONDecoder().raw_decode(text)[0]
     if "numTotalTests" in s:  # jest
         suite = {"total": s["numTotalTests"], "passed": s["numPassedTests"], "failed": s["numFailedTests"], "pending": s.get("numPendingTests", 0)}
     else:  # mocha json reporter

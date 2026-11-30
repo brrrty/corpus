@@ -58,7 +58,7 @@ jobs:
             npx jest --setupFiles "$SHIMS/liquid-setup.js" --json --outputFile "$RESULTS" --ci || true
           else
             npm run build:transpile
-            npx mocha --require "$SHIMS/nunjucks-setup.js" --reporter json --reporter-option "output=$RESULTS" tests || true
+            npx mocha --require "$SHIMS/nunjucks-setup.js" --reporter json tests > "$RESULTS" || true
           fi
       - name: Collect
         env:
