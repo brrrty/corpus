@@ -36,7 +36,7 @@ except Exception as e:
     suite = {"error": f"no suite totals: {e}"}
 
 os.makedirs(out, exist_ok=True)
-json.dump({"engine": engine, "version": version, "cases": kept}, open(os.path.join(out, f"{engine}.json"), "w"), indent=1, ensure_ascii=False)
+json.dump({"engine": engine, "version": version, "cases": kept}, open(os.path.join(out, f"{engine}.json"), "w"), indent=1)
 sp = os.path.join(out, "summary.json")
 summary = json.load(open(sp)) if os.path.exists(sp) else {}
 summary[engine] = {"version": version, "kept": len(kept), "dropped": sum(dropped.values()), "dropped_by_reason": dict(dropped), "suite": suite}
