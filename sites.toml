@@ -181,3 +181,9 @@ repo = "11ty/eleventy-base-blog"
 license = "MIT"
 commit = "ae47fc5ef40d8ebf53f0e185ee5f0e61e7e6e2d4"
 node = "22"
+
+[[site]]
+repo = "adamdjbrett/outcome"
+license = "MIT"
+commit = "b08db39d368ad23dd7b09b4edcebb679872b477e"
+node = "20"
