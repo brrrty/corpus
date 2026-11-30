@@ -38,7 +38,7 @@ function options (self) {
 
 function record (self, kind, source, scope, loaded0, res) {
   const w = where()
-  if (self.__custom) return drop('custom-registration', w)
+  if (isCustom(self)) return drop('custom-registration', w)
   if (source === undefined) return drop('no-source', w)
   const ctx = scope && scope.constructor && scope.constructor.name === 'Context' ? scope.getAll && scope.getAll() : scope
   const opts = options(self)
@@ -53,9 +53,17 @@ function record (self, kind, source, scope, loaded0, res) {
   }, res), where: w })
 }
 
-for (const m of ['registerFilter', 'registerTag', 'plugin']) {
-  const o = P[m]
-  if (o) P[m] = function (...a) { this.__custom = true; return o.apply(this, a) }
+let baseline
+function isCustom (self) {
+  // Custom when its filters or tags differ from a fresh engine's.
+  baseline = baseline || new Liquid()
+  for (const table of ['filters', 'tags']) {
+    const a = self[table] || {}; const b = baseline[table] || {}
+    const ka = Object.keys(a); const kb = Object.keys(b)
+    if (ka.length !== kb.length) return true
+    for (const k of ka) if (!(k in b) || (table === 'filters' && a[k] !== b[k])) return true
+  }
+  return false
 }
 const oParse = P.parse
 P.parse = function (html, ...a) {
@@ -80,7 +88,7 @@ for (const [name, sync, hasSource] of [
     const src = hasSource === true ? first : hasSource === 'file' ? undefined : sources.get(first)
     const done = (res) => {
       const loaded = hasSource === 'file' ? Object.assign({ [first]: undefined }, rd) : rd
-      if (hasSource === 'file') { const f = rd[first] !== undefined ? rd[first] : (self.options.templates || {})[first]; if (f === undefined) return drop('file-not-captured', where()); record(self, name, f, scope, Object.assign({}, rd, { [first]: f }), res) } else record(self, name, src, scope, loaded, res)
+      if (hasSource === 'file') { const key = Object.keys(rd).find(k => k === first || k.endsWith('/' + first) || k.includes(first)); const f = key !== undefined ? rd[key] : (self.options.templates || {})[first]; if (f === undefined) return drop('file-not-captured', where()); record(self, name, f, scope, Object.assign({}, rd, { [first]: f }), res) } else record(self, name, src, scope, loaded, res)
     }
     let out
     try { out = orig.call(self, first, scope, ...rest) } catch (e) { done(errOf(e)); throw e }

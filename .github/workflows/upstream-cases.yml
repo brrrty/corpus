@@ -42,7 +42,7 @@ jobs:
           node-version: "22"
       - name: Install
         working-directory: upstream
-        run: npm ci
+        run: npm ci || npm install
       - name: Run the suite with the recording shim
         env:
           UPSTREAM_ROOT: ${{ github.workspace }}/upstream
