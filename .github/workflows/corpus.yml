@@ -187,7 +187,9 @@ jobs:
   # `progress` branch.
   progress:
     needs: [report]
-    if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (inputs.site == '' && inputs.brrrty_ref == 'main')) }}
+    # always(): one site job dying (e.g. the runner killed) must not skip the
+    # chart; report already merges whatever results came back.
+    if: ${{ always() && needs.report.result == 'success' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (inputs.site == '' && inputs.brrrty_ref == 'main')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
