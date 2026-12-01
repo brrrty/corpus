@@ -193,3 +193,9 @@ repo = "EllyLoel/ellyloel.com"
 license = "NONE"
 commit = "81eb2586430018f8d776a8fc53e0bdd5ca16dbb2"
 node = "26"
+
+[[site]]
+repo = "geshan/geshan.github.com"
+license = "NONE"
+commit = "a78715c036346978072e26bd0ca9536a2002e573"
+node = "24"
