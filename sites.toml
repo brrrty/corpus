@@ -211,3 +211,9 @@ repo = "dgp1130/blog"
 license = "NONE"
 commit = "ac025c342a037fa82bac63c4a951bd5c26e67750"
 node = "26.13.1"
+
+[[site]]
+repo = "adamdjbrett/purl.im"
+license = "NONE"
+commit = "e485bb288f865cc9b0e4f03a9f1f23d07289d939"
+node = "24"
