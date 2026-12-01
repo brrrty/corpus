@@ -217,3 +217,9 @@ repo = "adamdjbrett/purl.im"
 license = "NONE"
 commit = "e485bb288f865cc9b0e4f03a9f1f23d07289d939"
 node = "24"
+
+[[site]]
+repo = "clhenrick/clhenrick.io"
+license = "NONE"
+commit = "3aab7f6f126d28fecd53e6c20f7032ad2ae8ef52"
+node = "24"
