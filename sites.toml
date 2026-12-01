@@ -187,3 +187,9 @@ repo = "adamdjbrett/outcome"
 license = "MIT"
 commit = "b08db39d368ad23dd7b09b4edcebb679872b477e"
 node = "20"
+
+[[site]]
+repo = "EllyLoel/ellyloel.com"
+license = "NONE"
+commit = "81eb2586430018f8d776a8fc53e0bdd5ca16dbb2"
+node = "26"
