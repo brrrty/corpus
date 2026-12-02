@@ -241,3 +241,9 @@ repo = "jthingelstad/weekly.thingelstad.com"
 license = "NONE"
 commit = "d0d90f9212df9d020f2d032931afa4e963f129a8"
 node = "24"
+
+[[site]]
+repo = "hheydarian/Gitab"
+license = "NONE"
+commit = "277f41682a52d4ac1fa60f1532d9d33c6e12533e"
+node = "24"
