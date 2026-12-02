@@ -229,3 +229,9 @@ repo = "Micah-T/micah-torcellini"
 license = "NONE"
 commit = "aa7cb6355e84ee582d542b856ea6f4b11a1ee7b5"
 node = "22"
+
+[[site]]
+repo = "jocile/digitalgarden"
+license = "NONE"
+commit = "f9612e2fb8a08dfe11089c6ec0b4392306517cb8"
+node = "22"
