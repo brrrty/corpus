@@ -235,3 +235,9 @@ repo = "jocile/digitalgarden"
 license = "NONE"
 commit = "f9612e2fb8a08dfe11089c6ec0b4392306517cb8"
 node = "22"
+
+[[site]]
+repo = "jthingelstad/weekly.thingelstad.com"
+license = "NONE"
+commit = "d0d90f9212df9d020f2d032931afa4e963f129a8"
+node = "24"
