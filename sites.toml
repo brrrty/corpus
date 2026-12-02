@@ -223,3 +223,9 @@ repo = "clhenrick/clhenrick.io"
 license = "NONE"
 commit = "3aab7f6f126d28fecd53e6c20f7032ad2ae8ef52"
 node = "24"
+
+[[site]]
+repo = "Micah-T/micah-torcellini"
+license = "NONE"
+commit = "aa7cb6355e84ee582d542b856ea6f4b11a1ee7b5"
+node = "22"
