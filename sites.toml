@@ -259,3 +259,9 @@ repo = "chiawase/chi-11ty"
 license = "NONE"
 commit = "4d63738493e5d5426b89f210865159a65da3652e"
 node = "20"
+
+[[site]]
+repo = "aciccarello/ciccarello.me"
+license = "NONE"
+commit = "9f4d293d351624ea5f2aa250fc691791a4384339"
+node = "24"
