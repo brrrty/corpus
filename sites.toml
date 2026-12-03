@@ -265,3 +265,9 @@ repo = "aciccarello/ciccarello.me"
 license = "NONE"
 commit = "9f4d293d351624ea5f2aa250fc691791a4384339"
 node = "24"
+
+[[site]]
+repo = "Cedric-ruiu/cedric-ruiu.fr"
+license = "unrecognized"
+commit = "cfdabb0c46b9bbebc48c4080fedb459d1598f10c"
+node = "22"
