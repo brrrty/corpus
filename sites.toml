@@ -253,3 +253,9 @@ repo = "cfjedimaster/raymondcamden2023"
 license = "NONE"
 commit = "e3261bb5ba31b540e1e741e85845a574daf14d17"
 node = "24"
+
+[[site]]
+repo = "chiawase/chi-11ty"
+license = "NONE"
+commit = "4d63738493e5d5426b89f210865159a65da3652e"
+node = "24"
