@@ -247,3 +247,9 @@ repo = "hheydarian/Gitab"
 license = "NONE"
 commit = "277f41682a52d4ac1fa60f1532d9d33c6e12533e"
 node = "24"
+
+[[site]]
+repo = "cfjedimaster/raymondcamden2023"
+license = "NONE"
+commit = "e3261bb5ba31b540e1e741e85845a574daf14d17"
+node = "24"
