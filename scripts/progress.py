@@ -107,6 +107,9 @@ def summarize(results, date):
 def wall_key(text):
     k = re.sub(r"`[^`]*\.(njk|md|liquid|html|11ty\.js|js|json)`", "`F`", text)
     k = re.sub(r"\b[\w./-]+\.(njk|md|liquid|html|js|mjs|cjs|json)(:\d+(:\d+)?)?", "F", k)
+    # A quoted URL or path (`/2003/02/12/...`) names the page, not the cause:
+    # one wall per cause, not one per page (2026-12-03: 6,830 "walls" on one site).
+    k = re.sub(r"`[^`]*/[^`]*`", "`P`", k)
     k = re.sub(r"\d+", "#", k)
     return hashlib.sha256(k[:140].encode()).hexdigest()[:16]
 
@@ -130,8 +133,13 @@ def site_walls(results):
     return out
 
 
+KEY_VERSION = 2  # bump when wall_key changes, so old keys don't count as cleared
+
+
 def count_walls(state, today, date):
     """Compare today's walls with the previous day's; returns (row fields, new state)."""
+    if state.get("key_version", 1) != KEY_VERSION:
+        state = {}  # keys aren't comparable: start over, count nothing cleared
     if state.get("date") == date:
         base = state.get("base", {})
     else:
@@ -152,7 +160,7 @@ def count_walls(state, today, date):
         "walls_cleared": cleared,
         "walls_new": new,
     }
-    return fields, {"date": date, "base": base, "sites": merged}
+    return fields, {"key_version": KEY_VERSION, "date": date, "base": base, "sites": merged}
 
 
 def load_history(path):
