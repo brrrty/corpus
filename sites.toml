@@ -313,3 +313,9 @@ repo = "ovlb/www.ovl.design"
 license = "NONE"
 commit = "171a987e1a0faa8ae776178eddfb39077d25490b"
 node = "24"
+
+[[site]]
+repo = "madrilene/lene.dev"
+license = "NONE"
+commit = "ea345cc2a2a784bc6650fa0a5f513be70515ca01"
+node = "24"
