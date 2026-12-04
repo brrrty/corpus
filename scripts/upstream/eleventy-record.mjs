@@ -101,7 +101,7 @@ Eleventy.prototype.executeBuild = async function (to = "fs", ...rest) {
 		}
 	} catch (e) { rec = `shim-error: ${e && e.message}`; }
 	const started = Date.now() - 1000;
-	if (typeof rec === "string") return __orig.call(this, to, ...rest);
+	if (typeof rec === "string") { drop(rec); return __orig.call(this, to, ...rest); }
 	let result;
 	try {
 		result = await __orig.call(this, to, ...rest);
