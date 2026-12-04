@@ -1,0 +1,60 @@
+name: Upstream fixtures
+
+# Records the full builds in 11ty's own test suite (ava, test/stubs*) as
+# (input files, options, output) for Brrrty's fixtures. The suite is
+# third-party code, so it runs here only: no secrets, no caches, read-only
+# contents. Readers treat the artifact as untrusted data and never execute it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 11ty tag to record
+        default: v3.1.8
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: corpus
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: 11ty/eleventy
+          ref: ${{ inputs.tag }}
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Install
+        working-directory: upstream
+        run: npm ci
+      - name: Add the recording shim to src/Eleventy.js
+        run: cat corpus/scripts/upstream/eleventy-record.mjs >> upstream/src/Eleventy.js
+      - name: Run the suite
+        env:
+          UPSTREAM_ROOT: ${{ github.workspace }}/upstream
+          RECORD_DIR: ${{ runner.temp }}/records
+        run: |
+          mkdir -p "$RECORD_DIR"
+          cd upstream
+          # The suite's own failures don't fail this job; they are counted in summary.json.
+          npx ava --tap --timeout 60s --no-fail-fast > "$RUNNER_TEMP/ava.tap" 2>&1 || true
+          # ava.config failFast is set in package.json; run again per file is not needed.
+          tail -5 "$RUNNER_TEMP/ava.tap"
+      - name: Collect
+        env:
+          TAG: ${{ inputs.tag }}
+        run: python3 -I corpus/scripts/upstream/collect-eleventy.py "$RUNNER_TEMP/records" "$RUNNER_TEMP/ava.tap" "$RUNNER_TEMP/out" "$TAG"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: upstream-fixtures
+          path: ${{ runner.temp }}/out
+          retention-days: 7
