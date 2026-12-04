@@ -283,3 +283,9 @@ repo = "kylereddoch/cyberseckyle"
 license = "unrecognized"
 commit = "76ca97c354a1c42952b80c0fa32b62daa477e28e"
 node = "24"
+
+[[site]]
+repo = "bennypowers/bennypowers.dev"
+license = "MIT"
+commit = "72336aa44060f4eef92e9cacb35771d8021808b8"
+node = "24"
