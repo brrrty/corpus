@@ -295,3 +295,9 @@ repo = "trovster/above.trovster.com"
 license = "NONE"
 commit = "59f143ccf8e3b1810111fbd90836a16cffb60d64"
 node = "24"
+
+[[site]]
+repo = "zengm-games/zengm.com"
+license = "NONE"
+commit = "7ef8bf320a7c824d251bd85ac3b460e876339907"
+node = "24"
