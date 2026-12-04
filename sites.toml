@@ -307,3 +307,9 @@ repo = "hiimmrdave/hiimmrdavedotcom"
 license = "NONE"
 commit = "41d55f72f47bed6b8f7b09ff7ce630fd5f23c952"
 node = "20"
+
+[[site]]
+repo = "ovlb/www.ovl.design"
+license = "NONE"
+commit = "171a987e1a0faa8ae776178eddfb39077d25490b"
+node = "24"
