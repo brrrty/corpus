@@ -289,3 +289,9 @@ repo = "bennypowers/bennypowers.dev"
 license = "MIT"
 commit = "72336aa44060f4eef92e9cacb35771d8021808b8"
 node = "24"
+
+[[site]]
+repo = "trovster/above.trovster.com"
+license = "NONE"
+commit = "59f143ccf8e3b1810111fbd90836a16cffb60d64"
+node = "24"
