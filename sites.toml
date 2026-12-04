@@ -277,3 +277,9 @@ repo = "timklapdor/heart-soul-machine"
 license = "NONE"
 commit = "0c7466e87c1540c30e3c2fd6d1a5aead963e55d3"
 node = "24"
+
+[[site]]
+repo = "kylereddoch/cyberseckyle"
+license = "unrecognized"
+commit = "76ca97c354a1c42952b80c0fa32b62daa477e28e"
+node = "24"
