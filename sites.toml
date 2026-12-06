@@ -349,3 +349,9 @@ repo = "NextCommunity/NextCommunity.github.io"
 license = "GPL-3.0"
 commit = "93659ffce1f34632ae1d6648037863ac94ff9e8c"
 node = "24"
+
+[[site]]
+repo = "ericwbailey/a11y-webring.club"
+license = "MIT"
+commit = "88f98d882745fbf636f575dee06f21de37692f75"
+node = "22"
