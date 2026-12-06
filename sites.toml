@@ -343,3 +343,9 @@ repo = "binyamin/eleventy-garden"
 license = "MIT"
 commit = "6a69a33f8502e158abd04100ce219f6cb1088099"
 node = "24"
+
+[[site]]
+repo = "NextCommunity/NextCommunity.github.io"
+license = "GPL-3.0"
+commit = "93659ffce1f34632ae1d6648037863ac94ff9e8c"
+node = "24"
