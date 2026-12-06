@@ -325,3 +325,9 @@ repo = "loopnaz/loopnaz.org"
 license = "MIT"
 commit = "6d344364f5e272e9f230897ec1d10e276c46b218"
 node = "24"
+
+[[site]]
+repo = "cezaraugusto/cezaraugusto.com"
+license = "MIT"
+commit = "d79d2c5170b46c01a38ae41510001ab2f96464be"
+node = "24"
