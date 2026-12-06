@@ -331,3 +331,9 @@ repo = "cezaraugusto/cezaraugusto.com"
 license = "MIT"
 commit = "d79d2c5170b46c01a38ae41510001ab2f96464be"
 node = "24"
+
+[[site]]
+repo = "DNIStream/dni.website"
+license = "MIT"
+commit = "4edd46e0adfe713ad11404e953c4e60c6ffe0472"
+node = "24"
