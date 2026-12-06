@@ -337,3 +337,9 @@ repo = "DNIStream/dni.website"
 license = "MIT"
 commit = "4edd46e0adfe713ad11404e953c4e60c6ffe0472"
 node = "24"
+
+[[site]]
+repo = "binyamin/eleventy-garden"
+license = "MIT"
+commit = "6a69a33f8502e158abd04100ce219f6cb1088099"
+node = "24"
