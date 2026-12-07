@@ -391,3 +391,9 @@ repo = "aloxe/huwindty"
 license = "GPL-3.0"
 commit = "c10abffd645ab9c8c30249f49abe6da5d702ac87"
 node = "24"
+
+[[site]]
+repo = "alanmosely/teatime-starter"
+license = "MIT"
+commit = "040b51e63238578852821b9ac6088724fba2496f"
+node = "24"
