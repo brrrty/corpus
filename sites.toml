@@ -433,3 +433,9 @@ repo = "iDiagoValeta/La-Terminal"
 license = "MIT"
 commit = "c0f4025d245dc3a22ac1124dc4cb37269cff22f1"
 node = "24"
+
+[[site]]
+repo = "piraces/blog"
+license = "MIT"
+commit = "43c736d4b892845a154567729cad23df566ae51c"
+node = "22"
