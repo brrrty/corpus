@@ -475,3 +475,9 @@ repo = "danurbanowicz/eleventy-netlify-boilerplate"
 license = "MIT"
 commit = "234a880e5e56255d6e9462b229da01518d88284e"
 node = "22"
+
+[[site]]
+repo = "danurbanowicz/eleventy-sveltia-cms-starter"
+license = "MIT"
+commit = "c726cc6868d890fdb36f6b221ec580dd3b0b1b20"
+node = "20"
