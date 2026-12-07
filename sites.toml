@@ -427,3 +427,9 @@ repo = "NickColley/website-from-github-wiki"
 license = "MIT"
 commit = "f30fb5688d7be94532ad81bcf1d85badacec8002"
 node = "24"
+
+[[site]]
+repo = "iDiagoValeta/La-Terminal"
+license = "MIT"
+commit = "c0f4025d245dc3a22ac1124dc4cb37269cff22f1"
+node = "24"
