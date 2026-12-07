@@ -463,3 +463,9 @@ repo = "a-lottes/lottes.dev"
 license = "MIT"
 commit = "fe69c6ac2b43ce51ffe6fbc373e89c07fff76897"
 node = "24"
+
+[[site]]
+repo = "chobbledotcom/chobble-template"
+license = "MIT"
+commit = "a6d3c200546ee1427b40f3edd7828b7bbc88b390"
+node = "24"
