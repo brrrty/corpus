@@ -367,3 +367,9 @@ repo = "luanti-org/luanti-org.github.io"
 license = "MIT"
 commit = "60c93a47e920b4950f52090f0516bbdaf3caaf2b"
 node = "24"
+
+[[site]]
+repo = "talbs/cookbook"
+license = "MIT"
+commit = "f723d33ffc4a695791741d14dbf40369f1c7f743"
+node = "24"
