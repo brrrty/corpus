@@ -409,3 +409,9 @@ repo = "doka-guide/platform"
 license = "MIT"
 commit = "089f8bcd03c85c4f7cd4ffe7de171d72475cb9d1"
 node = "26"
+
+[[site]]
+repo = "distantcam/windty"
+license = "Unlicense"
+commit = "ec17f2d13739b10f7e52ac0ce72debdc264f4cc4"
+node = "24"
