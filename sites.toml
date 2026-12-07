@@ -403,3 +403,9 @@ repo = "j-mes/j-m.es"
 license = "MIT"
 commit = "2616f28a9e0cbc42eaec7f3047e309c954c58f8e"
 node = "24"
+
+[[site]]
+repo = "doka-guide/platform"
+license = "MIT"
+commit = "089f8bcd03c85c4f7cd4ffe7de171d72475cb9d1"
+node = "26"
