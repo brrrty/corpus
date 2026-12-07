@@ -118,6 +118,7 @@ jobs:
       - name: Build the site with 11ty and Brrrty
         env:
           REPO: ${{ matrix.repo }}
+          CORPUS_KEEP_REFERENCE: claude-plugin-getting-started
         run: |
           "$RUNNER_TEMP/bin/xtask" corpus --runner native \
             --brrrty "$RUNNER_TEMP/bin/brrrty" \
