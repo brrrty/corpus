@@ -415,3 +415,9 @@ repo = "distantcam/windty"
 license = "Unlicense"
 commit = "ec17f2d13739b10f7e52ac0ce72debdc264f4cc4"
 node = "24"
+
+[[site]]
+repo = "JackHowa/JackHowa.github.io"
+license = "MIT"
+commit = "c9e6ff327644536b167e3e0f6f669c4868d9568e"
+node = "24"
