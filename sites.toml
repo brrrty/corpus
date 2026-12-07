@@ -439,3 +439,9 @@ repo = "piraces/blog"
 license = "MIT"
 commit = "43c736d4b892845a154567729cad23df566ae51c"
 node = "22"
+
+[[site]]
+repo = "danurbanowicz/halide"
+license = "MIT"
+commit = "bbf5a59f82dd40bab3d78c1dfa31bcf76089eecd"
+node = "24"
