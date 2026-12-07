@@ -451,3 +451,9 @@ repo = "BrianMitchL/brianm.me"
 license = "MIT"
 commit = "b35061aa1cbdf3e527898d830bdf034f94e46835"
 node = "24"
+
+[[site]]
+repo = "adamdjbrett/11ty-research-guide"
+license = "MIT"
+commit = "cb5a31bdeb4d2fb4714adda19dc8e4b28e68c20d"
+node = "24"
