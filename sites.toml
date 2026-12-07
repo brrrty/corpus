@@ -373,3 +373,9 @@ repo = "talbs/cookbook"
 license = "MIT"
 commit = "f723d33ffc4a695791741d14dbf40369f1c7f743"
 node = "24"
+
+[[site]]
+repo = "corbindavenport/corbindavenport.github.io"
+license = "MIT"
+commit = "23b91e302d00fbbda5a00293af8732ee062f2b66"
+node = "24"
