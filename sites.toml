@@ -445,3 +445,9 @@ repo = "danurbanowicz/halide"
 license = "MIT"
 commit = "bbf5a59f82dd40bab3d78c1dfa31bcf76089eecd"
 node = "24"
+
+[[site]]
+repo = "BrianMitchL/brianm.me"
+license = "MIT"
+commit = "b35061aa1cbdf3e527898d830bdf034f94e46835"
+node = "24"
