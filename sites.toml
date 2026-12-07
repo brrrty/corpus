@@ -355,3 +355,9 @@ repo = "ericwbailey/a11y-webring.club"
 license = "MIT"
 commit = "88f98d882745fbf636f575dee06f21de37692f75"
 node = "22"
+
+[[site]]
+repo = "anistark/blog"
+license = "MIT"
+commit = "97581b0f781da3435bf45ab64c3cad0eef9e81f7"
+node = "24"
