@@ -385,3 +385,9 @@ repo = "seriouslysean/codeserious-site"
 license = "MIT"
 commit = "b68002844a987816159e496fd925080f02242995"
 node = "24"
+
+[[site]]
+repo = "aloxe/huwindty"
+license = "GPL-3.0"
+commit = "c10abffd645ab9c8c30249f49abe6da5d702ac87"
+node = "24"
