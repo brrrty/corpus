@@ -457,3 +457,9 @@ repo = "adamdjbrett/11ty-research-guide"
 license = "MIT"
 commit = "cb5a31bdeb4d2fb4714adda19dc8e4b28e68c20d"
 node = "20"
+
+[[site]]
+repo = "a-lottes/lottes.dev"
+license = "MIT"
+commit = "fe69c6ac2b43ce51ffe6fbc373e89c07fff76897"
+node = "24"
