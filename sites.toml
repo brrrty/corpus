@@ -421,3 +421,9 @@ repo = "JackHowa/JackHowa.github.io"
 license = "MIT"
 commit = "c9e6ff327644536b167e3e0f6f669c4868d9568e"
 node = "20"
+
+[[site]]
+repo = "NickColley/website-from-github-wiki"
+license = "MIT"
+commit = "f30fb5688d7be94532ad81bcf1d85badacec8002"
+node = "24"
