@@ -469,3 +469,9 @@ repo = "chobbledotcom/chobble-template"
 license = "MIT"
 commit = "a6d3c200546ee1427b40f3edd7828b7bbc88b390"
 node = "24"
+
+[[site]]
+repo = "danurbanowicz/eleventy-netlify-boilerplate"
+license = "MIT"
+commit = "234a880e5e56255d6e9462b229da01518d88284e"
+node = "22"
