@@ -511,3 +511,9 @@ repo = "IGNF/cartes.gouv.fr-edito"
 license = "MIT"
 commit = "8b31e613b200d32eab10e8452fcb13875fcad0f7"
 node = "24"
+
+[[site]]
+repo = "legalize-kr/legalize-web"
+license = "Apache-2.0"
+commit = "c4500e09a344400cd82b5a3e8915c1681c934986"
+node = "24"
