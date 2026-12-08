@@ -481,3 +481,9 @@ repo = "danurbanowicz/eleventy-sveltia-cms-starter"
 license = "MIT"
 commit = "c726cc6868d890fdb36f6b221ec580dd3b0b1b20"
 node = "20"
+
+[[site]]
+repo = "adamdjbrett/rs-rss.com"
+license = "Unlicense"
+commit = "3be9e7907b9b866f05f5b3beeb2c23e68dcb8ca4"
+node = "24"
