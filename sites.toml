@@ -499,3 +499,9 @@ repo = "jonrh/jonrh.is"
 license = "MIT"
 commit = "f9faa955747d2edfab4b1eab941995f200852b2f"
 node = "24"
+
+[[site]]
+repo = "elisiariocouto/elisiariocouto.github.io"
+license = "MIT"
+commit = "ef010390afd05e16905b6b966fb098b98d2d6104"
+node = "24"
