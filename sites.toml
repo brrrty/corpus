@@ -493,3 +493,9 @@ repo = "ita-design-system/eleventy-libdoc"
 license = "MIT"
 commit = "4772705839286769e233c7a447396979644cf3f5"
 node = "24"
+
+[[site]]
+repo = "jonrh/jonrh.is"
+license = "MIT"
+commit = "f9faa955747d2edfab4b1eab941995f200852b2f"
+node = "24"
