@@ -491,5 +491,5 @@ node = "24"
 [[site]]
 repo = "ita-design-system/eleventy-libdoc"
 license = "MIT"
-commit = "c4772705839286769e233c7a447396979644cf3f"
+commit = "4772705839286769e233c7a447396979644cf3f5"
 node = "24"
