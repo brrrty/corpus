@@ -487,3 +487,9 @@ repo = "adamdjbrett/rs-rss.com"
 license = "Unlicense"
 commit = "3be9e7907b9b866f05f5b3beeb2c23e68dcb8ca4"
 node = "24"
+
+[[site]]
+repo = "ita-design-system/eleventy-libdoc"
+license = "MIT"
+commit = "c4772705839286769e233c7a447396979644cf3f"
+node = "24"
