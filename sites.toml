@@ -541,3 +541,9 @@ repo = "marcamos/jet"
 license = "MIT"
 commit = "0cadc331e0feb68d7ee46d94d13fa966486617c0"
 node = "22"
+
+[[site]]
+repo = "haliphax/haliphax-dot-dev"
+license = "MIT"
+commit = "497541e05d11aef6fb88e06686ef51bb88d255f6"
+node = "22"
