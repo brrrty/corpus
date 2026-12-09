@@ -595,3 +595,9 @@ repo = "tannerdolby/eleventy-photo-gallery"
 license = "MIT"
 commit = "08f5b6868cecc123b199878bd1b6e2228e962135"
 node = "24"
+
+[[site]]
+repo = "stefanjudis/tiny-helpers"
+license = "MIT"
+commit = "2d733859ab5026501cb482a8a4da3f38721ffc05"
+node = "22"
