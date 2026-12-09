@@ -547,3 +547,9 @@ repo = "haliphax/haliphax-dot-dev"
 license = "MIT"
 commit = "497541e05d11aef6fb88e06686ef51bb88d255f6"
 node = "22"
+
+[[site]]
+repo = "adamdjbrett/11ty-journal"
+license = "MIT"
+commit = "77a7f49fd77a410d90f6d9745d1c991e14004440"
+node = "24"
