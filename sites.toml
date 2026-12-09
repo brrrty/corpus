@@ -523,3 +523,9 @@ repo = "ad4rsh2701/garden"
 license = "MIT"
 commit = "4c7b9b17cceaa4c66fd5b34ee5ce0220a36bf0ea"
 node = "24"
+
+[[site]]
+repo = "ju5tu5/ju5tu5"
+license = "MIT"
+commit = "f33d11b58a6eee047f46356d98777d2184aea918"
+node = "24"
