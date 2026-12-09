@@ -535,3 +535,9 @@ repo = "LkeMitchll/interroban.gg"
 license = "MIT"
 commit = "03b5ed96e3ca2674a1ce2dd87d773047a55e2090"
 node = "24"
+
+[[site]]
+repo = "marcamos/jet"
+license = "MIT"
+commit = "0cadc331e0feb68d7ee46d94d13fa966486617c0"
+node = "22"
