@@ -577,3 +577,9 @@ repo = "ai-code-rating/aicoderating.com"
 license = "MIT"
 commit = "1425b93991319827b26b6b0a03ca91cc272d6e8b"
 node = "24"
+
+[[site]]
+repo = "TylerFlar/tylerflar.github.io"
+license = "MIT"
+commit = "d3d103217c5525842af1b8af22df66d15262b474"
+node = "24"
