@@ -589,3 +589,9 @@ repo = "emptywork/emptywork.github.io"
 license = "MIT"
 commit = "9aa06594a58facd5c4b3a6c49800c2b0c24d2951"
 node = "24"
+
+[[site]]
+repo = "tannerdolby/eleventy-photo-gallery"
+license = "MIT"
+commit = "08f5b6868cecc123b199878bd1b6e2228e962135"
+node = "24"
