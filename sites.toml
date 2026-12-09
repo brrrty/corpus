@@ -529,3 +529,9 @@ repo = "ju5tu5/ju5tu5"
 license = "MIT"
 commit = "f33d11b58a6eee047f46356d98777d2184aea918"
 node = "24"
+
+[[site]]
+repo = "LkeMitchll/interroban.gg"
+license = "MIT"
+commit = "03b5ed96e3ca2674a1ce2dd87d773047a55e2090"
+node = "24"
