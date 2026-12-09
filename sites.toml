@@ -583,3 +583,9 @@ repo = "TylerFlar/tylerflar.github.io"
 license = "MIT"
 commit = "d3d103217c5525842af1b8af22df66d15262b474"
 node = "24"
+
+[[site]]
+repo = "emptywork/emptywork.github.io"
+license = "MIT"
+commit = "9aa06594a58facd5c4b3a6c49800c2b0c24d2951"
+node = "24"
