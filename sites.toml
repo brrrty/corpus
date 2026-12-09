@@ -601,3 +601,9 @@ repo = "stefanjudis/tiny-helpers"
 license = "MIT"
 commit = "2d733859ab5026501cb482a8a4da3f38721ffc05"
 node = "22"
+
+[[site]]
+repo = "vipickering/vincentp"
+license = "MIT"
+commit = "89daab75cee214d74e53cbba539558d8e68c14df"
+node = "24"
