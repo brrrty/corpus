@@ -517,3 +517,9 @@ repo = "legalize-kr/legalize-web"
 license = "Apache-2.0"
 commit = "c4500e09a344400cd82b5a3e8915c1681c934986"
 node = "24"
+
+[[site]]
+repo = "ad4rsh2701/garden"
+license = "MIT"
+commit = "4c7b9b17cceaa4c66fd5b34ee5ce0220a36bf0ea"
+node = "24"
