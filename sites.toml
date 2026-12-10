@@ -607,3 +607,9 @@ repo = "vipickering/vincentp"
 license = "MIT"
 commit = "89daab75cee214d74e53cbba539558d8e68c14df"
 node = "24"
+
+[[site]]
+repo = "sombriks/sombriks-hq"
+license = "MIT"
+commit = "f699d1a75ec9018d7605b6c23eac21c56b1154df"
+node = "24"
