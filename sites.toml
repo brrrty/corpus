@@ -613,3 +613,9 @@ repo = "sombriks/sombriks-hq"
 license = "MIT"
 commit = "f699d1a75ec9018d7605b6c23eac21c56b1154df"
 node = "24"
+
+[[site]]
+repo = "ministryofjustice/data-and-analytics-engineering"
+license = "MIT"
+commit = "038c89361fdbaaf5743b6a963f46a79cee06f853"
+node = "24"
