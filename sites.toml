@@ -625,3 +625,9 @@ repo = "alfredbaudisch/alfredbaudisch.com"
 license = "MIT"
 commit = "4a51a31493a9e641268e2497736b86683cfd4f50"
 node = "24"
+
+[[site]]
+repo = "j0k3r/wildtrip-blog"
+license = "MIT"
+commit = "444a2fc514558a23ccfb368583b5ecb09ef7fa36"
+node = "24"
