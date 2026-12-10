@@ -649,3 +649,9 @@ repo = "12beesinatrenchcoat/12beesinatrenchcoat.github.io"
 license = "CC-BY-4.0"
 commit = "bc721d38e4838043ae7f6eafec66185da3925f96"
 node = "24"
+
+[[site]]
+repo = "FatsackFails/fatsackfails"
+license = "MIT"
+commit = "83fc2361edbb3778d2bccc1135225e7f10f0b234"
+node = "24"
