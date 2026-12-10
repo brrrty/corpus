@@ -637,3 +637,9 @@ repo = "gokberkakdeniz/akdeniz.dev"
 license = "NONE"
 commit = "a1fcaa78d73dfa45fa70ec847fb1fc6cf87d7f93"
 node = "24"
+
+[[site]]
+repo = "koztechie/koztechie-fyi"
+license = "ISC"
+commit = "5426fd2e2c1bc7cb2953908e8df3168a9f98c856"
+node = "22"
