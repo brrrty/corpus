@@ -643,3 +643,9 @@ repo = "koztechie/koztechie-fyi"
 license = "ISC"
 commit = "5426fd2e2c1bc7cb2953908e8df3168a9f98c856"
 node = "22"
+
+[[site]]
+repo = "12beesinatrenchcoat/12beesinatrenchcoat.github.io"
+license = "CC-BY-4.0"
+commit = "bc721d38e4838043ae7f6eafec66185da3925f96"
+node = "24"
