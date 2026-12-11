@@ -661,3 +661,9 @@ repo = "samsonllam/samsonlam.me"
 license = "MIT"
 commit = "0a0fe8df75eea4370f4453c9d82bef0aba5db616"
 node = "24"
+
+[[site]]
+repo = "KostaD02/konstantinedatunishvili.com"
+license = "MIT"
+commit = "2ddf534da9da97496a982d4638763b6f5133ec55"
+node = "24"
