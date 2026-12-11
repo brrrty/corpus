@@ -667,3 +667,9 @@ repo = "KostaD02/konstantinedatunishvili.com"
 license = "MIT"
 commit = "2ddf534da9da97496a982d4638763b6f5133ec55"
 node = "24"
+
+[[site]]
+repo = "manuelpuchta/manuel.vonstuckrad.net"
+license = "MIT"
+commit = "d11ea564dd8e41765b53a1722e718d4b7a9873e7"
+node = "24"
