@@ -655,3 +655,9 @@ repo = "FatsackFails/fatsackfails"
 license = "MIT"
 commit = "83fc2361edbb3778d2bccc1135225e7f10f0b234"
 node = "24"
+
+[[site]]
+repo = "samsonllam/samsonlam.me"
+license = "MIT"
+commit = "0a0fe8df75eea4370f4453c9d82bef0aba5db616"
+node = "24"
