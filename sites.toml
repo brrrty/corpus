@@ -679,3 +679,9 @@ repo = "PrincessPandaSource/PrincessPandaLover-official-website"
 license = "MIT"
 commit = "7f7086a384db23c486b8d3e521c61decbfbed74b"
 node = "24"
+
+[[site]]
+repo = "fluid-project/trivet"
+license = "BSD-3-Clause"
+commit = "907ace3debc5b74f8c893666b70d40e4f2038bd2"
+node = "26"
