@@ -673,3 +673,9 @@ repo = "manuelpuchta/manuel.vonstuckrad.net"
 license = "MIT"
 commit = "d11ea564dd8e41765b53a1722e718d4b7a9873e7"
 node = "24"
+
+[[site]]
+repo = "PrincessPandaSource/PrincessPandaLover-official-website"
+license = "MIT"
+commit = "7f7086a384db23c486b8d3e521c61decbfbed74b"
+node = "24"
