@@ -1,0 +1,61 @@
+name: Probes
+
+# Runs real 11ty on tiny original fixtures in probes/ and uploads what it
+# wrote, so Brrrty's tickets can be settled against 11ty's real behaviour.
+# The fixtures are ours; 11ty is installed from npm here only. Read-only
+# contents, no secrets, no caches. Readers treat the artifact as untrusted data.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "@11ty/eleventy version"
+        default: 3.1.8
+      probe:
+        description: Only this directory under probes/; empty runs all
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Install 11ty
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/tool"
+          cd "$RUNNER_TEMP/tool"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund "@11ty/eleventy@$VERSION"
+      - name: Run probes
+        env:
+          ONLY: ${{ inputs.probe }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          for d in probes/*/; do
+            name=$(basename "$d")
+            if [ -n "$ONLY" ] && [ "$ONLY" != "$name" ]; then continue; fi
+            work="$RUNNER_TEMP/work/$name"
+            mkdir -p "$work"
+            cp -r "$d". "$work"/
+            (cd "$work" && node "$RUNNER_TEMP/tool/node_modules/@11ty/eleventy/cmd.cjs" > build.log 2>&1; echo "exit=$?" >> build.log) || true
+            mkdir -p "$RUNNER_TEMP/out/$name"
+            (cd "$work" && cp -r _site build.log *.log "$RUNNER_TEMP/out/$name"/ 2>/dev/null) || true
+            (cd "$RUNNER_TEMP/out/$name" && find . -type f | sort > files.txt)
+          done
+          cat "$RUNNER_TEMP"/out/*/build.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: probes
+          path: ${{ runner.temp }}/out
+          retention-days: 7
