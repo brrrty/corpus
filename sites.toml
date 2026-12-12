@@ -704,3 +704,9 @@ license = "NONE"
 commit = "911316be94b82e21e22298e952423bfe1283024f"
 node = "25"
 dir = "packages/web"
+
+[[site]]
+repo = "aaronpinero/pinero-blog"
+license = "NONE"
+commit = "5d86f201dd0a75176abe6c34d8164b8df57cb24f"
+node = "24"
