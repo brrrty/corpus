@@ -685,3 +685,9 @@ repo = "fluid-project/trivet"
 license = "BSD-3-Clause"
 commit = "907ace3debc5b74f8c893666b70d40e4f2038bd2"
 node = "26"
+
+[[site]]
+repo = "AramZS/markpub.at"
+license = "MIT"
+commit = "9b53a3a8f93d7c627abb64b5b6e4bf42140ce7c0"
+node = "25"
