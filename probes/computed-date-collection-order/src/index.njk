@@ -1,7 +1,7 @@
 ---
 permalink: /out.txt
 ---
-{% for p in collections.globbed %}{{ p.inputPath }} item.date={{ p.date.toISOString() }} data.date={{ p.data.date }} page.date={{ p.data.page.date.toISOString() }}
+{% for p in collections.globbed %}{{ p.inputPath }} item.date={{ p.date.toISOString() }} seen={{ p.data.seen }} when={{ p.data.when }} data.date={{ p.data.date }} page.date={{ p.data.page.date.toISOString() }}
 {% endfor %}--
 {% for p in collections.sorted %}{{ p.inputPath }}
 {% endfor %}
