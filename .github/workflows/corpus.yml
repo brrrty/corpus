@@ -129,7 +129,22 @@ jobs:
           TRACE: ${{ inputs.trace && '1' || '' }}
           TIME_LIMIT: ${{ inputs.time_limit || '2100' }}
         run: |
-          if [ -n "$TRACE" ]; then export BRRRTY_JS_TRACE=1; fi
+          if [ -n "$TRACE" ]; then
+            export BRRRTY_JS_TRACE=1
+            # A build that never ends: sample where brrrty is, three times.
+            sudo apt-get install -y -qq gdb >/dev/null 2>&1 || true
+            mkdir -p "$RUNNER_TEMP/work/${{ matrix.slug }}/logs"
+            (
+              sleep 120
+              for n in 1 2 3; do
+                for pid in $(pgrep -x brrrty | head -1); do
+                  echo "=== sample $n" >> "$RUNNER_TEMP/work/${{ matrix.slug }}/logs/stacks.txt"
+                  sudo gdb -p "$pid" -batch -ex "thread apply all bt 25" >> "$RUNNER_TEMP/work/${{ matrix.slug }}/logs/stacks.txt" 2>&1
+                done
+                sleep 20
+              done
+            ) &
+          fi
           "$RUNNER_TEMP/bin/xtask" corpus --runner native \
             --brrrty "$RUNNER_TEMP/bin/brrrty" \
             --list corpus/sites.toml --only "$REPO" \
