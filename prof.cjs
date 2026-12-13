@@ -19,7 +19,7 @@ if (isMainThread) {
       await new Promise((r) => setTimeout(r, 50000));
       const { profile } = await post("Profiler.stop");
       n++;
-      fs.writeFileSync(process.env.PROF_DIR + "/prof-" + process.ppid + "-" + n + ".cpuprofile", JSON.stringify(profile));
+      fs.writeFileSync(process.env.PROF_DIR + "/prof-" + process.pid + "-" + n + ".cpuprofile", JSON.stringify(profile));
       await post("Profiler.start");
     }
   })().catch((e) => fs.writeFileSync(process.env.PROF_DIR + "/prof-error.txt", String(e)));
