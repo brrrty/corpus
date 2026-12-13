@@ -139,7 +139,7 @@ jobs:
             mkdir -p "$RUNNER_TEMP/work/${{ matrix.slug }}/logs" "$RUNNER_TEMP/reports"
             # Brrrty's own node, asked for a JS stack report on SIGUSR2.
             export PROF_DIR="$RUNNER_TEMP/reports"
-            printf '#!/bin/sh\nexec "%s" --report-on-signal --report-signal=SIGUSR2 --report-directory="%s" --require "%s" "$@"\n' "$(command -v node)" "$RUNNER_TEMP/reports" "$GITHUB_WORKSPACE/corpus/prof.cjs" > "$RUNNER_TEMP/node-wrap"
+            printf '#!/bin/sh\nexport PROF_DIR="%s"\nexec "%s" --report-on-signal --report-signal=SIGUSR2 --report-directory="%s" --require "%s" "$@"\n' "$RUNNER_TEMP/reports" "$(command -v node)" "$RUNNER_TEMP/reports" "$GITHUB_WORKSPACE/corpus/prof.cjs" > "$RUNNER_TEMP/node-wrap"
             chmod +x "$RUNNER_TEMP/node-wrap"
             export BRRRTY_NODE="$RUNNER_TEMP/node-wrap"
             (
