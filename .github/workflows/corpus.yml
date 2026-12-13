@@ -136,16 +136,23 @@ jobs:
             export BRRRTY_JS_TRACE=1
             # A build that never ends: sample where brrrty is, three times.
             (sudo apt-get update -qq && sudo apt-get install -y -qq gdb) > "$RUNNER_TEMP/gdb-install.log" 2>&1 || true
-            mkdir -p "$RUNNER_TEMP/work/${{ matrix.slug }}/logs"
+            mkdir -p "$RUNNER_TEMP/work/${{ matrix.slug }}/logs" "$RUNNER_TEMP/reports"
+            # Brrrty's own node, asked for a JS stack report on SIGUSR2.
+            printf '#!/bin/sh\nexec "%s" --report-on-signal --report-signal=SIGUSR2 --report-directory="%s" "$@"\n' "$(command -v node)" "$RUNNER_TEMP/reports" > "$RUNNER_TEMP/node-wrap"
+            chmod +x "$RUNNER_TEMP/node-wrap"
+            export BRRRTY_NODE="$RUNNER_TEMP/node-wrap"
             (
               sleep 120
               for n in 1 2 3; do
                 for pid in $(pgrep -x brrrty | head -1); do
                   echo "=== sample $n" >> "$RUNNER_TEMP/work/${{ matrix.slug }}/logs/stacks.txt"
+                  for np in $(pgrep -x node); do kill -USR2 "$np" || true; done
+                  sleep 3
                   sudo gdb -p "$pid" -batch -ex "thread apply all bt 25" >> "$RUNNER_TEMP/work/${{ matrix.slug }}/logs/stacks.txt" 2>&1
                 done
                 sleep 20
               done
+              cp -r "$RUNNER_TEMP/reports" "$RUNNER_TEMP/work/${{ matrix.slug }}/logs/reports" || true
             ) &
           fi
           "$RUNNER_TEMP/bin/xtask" corpus --runner native \
