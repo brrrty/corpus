@@ -1,1 +1,1 @@
-{"type":"module"}
+{"type":"module","dependencies":{"@11ty/eleventy-plugin-ejs":"1.0.0","@rknightuk/eleventy-plugin-post-graph":"1.0.8","eleventy-xml-plugin":"0.1.0","markdown-it":"14.1.0","markdown-it-anchor":"9.2.0"}}
