@@ -79,6 +79,9 @@ jobs:
           persist-credentials: false
       - name: Build brrrty and xtask
         working-directory: brrrty
+        env:
+          # A trace run keeps symbols so the stack samples have names.
+          CARGO_PROFILE_RELEASE_STRIP: ${{ inputs.trace && 'false' || 'true' }}
         run: |
           cargo build --release --locked -p brrrty -p xtask
           mkdir -p "$RUNNER_TEMP/bin"
