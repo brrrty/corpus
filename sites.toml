@@ -740,3 +740,9 @@ repo = "audiodude/travisbriggs.com"
 license = "MIT"
 commit = "618772d52e87964ae8493f7ad89d9be45bae2a0f"
 node = "24"
+
+[[site]]
+repo = "KiwiKilian/kilianfinger.com"
+license = "MIT"
+commit = "aebef8182eb1b721376d3ae15b112da0b7c4f9f9"
+node = "24"
