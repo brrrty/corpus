@@ -1,0 +1,4 @@
+---
+permalink: b.txt
+---
+{% for i in collections.uniq | by_date %}{{ i.data.title }},{% endfor %}
