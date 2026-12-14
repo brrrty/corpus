@@ -752,3 +752,9 @@ repo = "redbrick/atlas"
 license = "MIT"
 commit = "cffc6e4924289ea7147d863657c8a8e2e0c52d45"
 node = "24"
+
+[[site]]
+repo = "alex-page/harmonograph.art"
+license = "MIT"
+commit = "2e4f1e7e2614dc2bb5acac966844d0e302a1330c"
+node = "24"
