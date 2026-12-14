@@ -710,3 +710,9 @@ repo = "aaronpinero/pinero-blog"
 license = "NONE"
 commit = "5d86f201dd0a75176abe6c34d8164b8df57cb24f"
 node = "24"
+
+[[site]]
+repo = "meganrenae21/the-bellwether"
+license = "MIT"
+commit = "44c7eea111d70c0e5ae2d50e999976b271055a1e"
+node = "24"
