@@ -758,3 +758,9 @@ repo = "alex-page/harmonograph.art"
 license = "MIT"
 commit = "2e4f1e7e2614dc2bb5acac966844d0e302a1330c"
 node = "24"
+
+[[site]]
+repo = "scottpdawson/taughannock"
+license = "MIT"
+commit = "7084ead1bd08b6913816622d4647c93b286429d1"
+node = "16"
