@@ -722,3 +722,9 @@ repo = "Eng-Kirolos-Ehab/o2f-life"
 license = "MIT"
 commit = "75276df4c7ec23bba9b48263906b1ad6c75041eb"
 node = "24"
+
+[[site]]
+repo = "felipiadenildo/blog"
+license = "MIT"
+commit = "5151137fc4e103abe18e6fcbde6946f02742c33c"
+node = "24"
