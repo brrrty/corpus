@@ -764,3 +764,9 @@ repo = "anshulxyz/anshulxyz.github.io"
 license = "MIT"
 commit = "5785704133da97887514d0072337d088a1e39fb8"
 node = "22"
+
+[[site]]
+repo = "Pustelto/personal_web"
+license = "MIT"
+commit = "0706bb4001d05e91cbe8c43c83e4fe65a9b03239"
+node = "24"
