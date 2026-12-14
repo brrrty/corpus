@@ -716,3 +716,9 @@ repo = "meganrenae21/the-bellwether"
 license = "MIT"
 commit = "44c7eea111d70c0e5ae2d50e999976b271055a1e"
 node = "24"
+
+[[site]]
+repo = "Eng-Kirolos-Ehab/o2f-life"
+license = "MIT"
+commit = "75276df4c7ec23bba9b48263906b1ad6c75041eb"
+node = "24"
