@@ -728,3 +728,9 @@ repo = "felipiadenildo/blog"
 license = "MIT"
 commit = "5151137fc4e103abe18e6fcbde6946f02742c33c"
 node = "24"
+
+[[site]]
+repo = "vanzasetia/personal-website"
+license = "MIT"
+commit = "4012c1e2ad54af4323dc1cc6f9b56a13fa9d7f7a"
+node = "24"
