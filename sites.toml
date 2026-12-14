@@ -746,3 +746,9 @@ repo = "KiwiKilian/kilianfinger.com"
 license = "MIT"
 commit = "aebef8182eb1b721376d3ae15b112da0b7c4f9f9"
 node = "24"
+
+[[site]]
+repo = "redbrick/atlas"
+license = "MIT"
+commit = "cffc6e4924289ea7147d863657c8a8e2e0c52d45"
+node = "24"
