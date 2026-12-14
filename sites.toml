@@ -734,3 +734,9 @@ repo = "vanzasetia/personal-website"
 license = "MIT"
 commit = "4012c1e2ad54af4323dc1cc6f9b56a13fa9d7f7a"
 node = "24"
+
+[[site]]
+repo = "audiodude/travisbriggs.com"
+license = "MIT"
+commit = "618772d52e87964ae8493f7ad89d9be45bae2a0f"
+node = "24"
