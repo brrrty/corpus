@@ -42,6 +42,9 @@ jobs:
           ONLY: ${{ inputs.probe }}
         run: |
           mkdir -p "$RUNNER_TEMP/out"
+          # 3.x ships cmd.cjs; older versions cmd.js.
+          CMD="$RUNNER_TEMP/tool/node_modules/@11ty/eleventy/cmd.cjs"
+          [ -f "$CMD" ] || CMD="$RUNNER_TEMP/tool/node_modules/@11ty/eleventy/cmd.js"
           for d in probes/*/; do
             name=$(basename "$d")
             if [ -n "$ONLY" ] && [ "$ONLY" != "$name" ]; then continue; fi
@@ -49,7 +52,7 @@ jobs:
             mkdir -p "$work"
             cp -r "$d". "$work"/
             if grep -q '"dependencies"' "$work/package.json"; then (cd "$work" && npm install --no-audit --no-fund >install.log 2>&1 || true); fi
-            (cd "$work" && node "$RUNNER_TEMP/tool/node_modules/@11ty/eleventy/cmd.cjs" > build.log 2>&1; echo "exit=$?" >> build.log) || true
+            (cd "$work" && node "$CMD" > build.log 2>&1; echo "exit=$?" >> build.log) || true
             mkdir -p "$RUNNER_TEMP/out/$name"
             (cd "$work" && cp -r _site build.log *.log "$RUNNER_TEMP/out/$name"/ 2>/dev/null) || true
             (cd "$RUNNER_TEMP/out/$name" && find . -type f | sort > files.txt)
