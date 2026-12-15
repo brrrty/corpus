@@ -1,0 +1,4 @@
+---
+layout: inner.njk
+---
+hello
