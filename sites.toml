@@ -776,3 +776,9 @@ repo = "broeker/spacebook"
 license = "MIT"
 commit = "e06e20b05b191e068657da8458c6220c678da573"
 node = "20"
+
+[[site]]
+repo = "idogal/tisot-blog-starter"
+license = "MIT"
+commit = "f27fe4a4fd6beccbf840f02ae0c973afeb6606c9"
+node = "24"
