@@ -136,7 +136,7 @@ jobs:
             export BRRRTY_JS_TRACE=1
             # A build that never ends: sample where brrrty is, three times.
             (sudo apt-get update -qq && sudo apt-get install -y -qq gdb) > "$RUNNER_TEMP/gdb-install.log" 2>&1 || true
-            mkdir -p "$RUNNER_TEMP/work/${{ matrix.slug }}/logs" "$RUNNER_TEMP/reports"
+            mkdir -p "$RUNNER_TEMP/trace" "$RUNNER_TEMP/reports"
             # Brrrty's own node, asked for a JS stack report on SIGUSR2.
             export PROF_DIR="$RUNNER_TEMP/reports"
             printf '#!/bin/sh\nexport PROF_DIR="%s"\nexec "%s" --report-on-signal --report-signal=SIGUSR2 --report-directory="%s" --require "%s" "$@"\n' "$RUNNER_TEMP/reports" "$(command -v node)" "$RUNNER_TEMP/reports" "$GITHUB_WORKSPACE/corpus/prof.cjs" > "$RUNNER_TEMP/node-wrap"
@@ -146,14 +146,14 @@ jobs:
               sleep 120
               for n in 1 2 3; do
                 for pid in $(pgrep -x brrrty | head -1); do
-                  echo "=== sample $n" >> "$RUNNER_TEMP/work/${{ matrix.slug }}/logs/stacks.txt"
+                  echo "=== sample $n" >> "$RUNNER_TEMP/trace/stacks.txt"
                   for np in $(pgrep -x node); do kill -USR2 "$np" || true; done
                   sleep 3
-                  sudo gdb -p "$pid" -batch -ex "thread apply all bt 25" >> "$RUNNER_TEMP/work/${{ matrix.slug }}/logs/stacks.txt" 2>&1
+                  sudo gdb -p "$pid" -batch -ex "thread apply all bt 25" >> "$RUNNER_TEMP/trace/stacks.txt" 2>&1
                 done
                 sleep 20
               done
-              cp -r "$RUNNER_TEMP/reports" "$RUNNER_TEMP/work/${{ matrix.slug }}/logs/reports" || true
+              cp -r "$RUNNER_TEMP/reports" "$RUNNER_TEMP/trace/reports" || true
             ) &
           fi
           "$RUNNER_TEMP/bin/xtask" corpus --runner native \
@@ -176,6 +176,13 @@ jobs:
           path: |
             ${{ runner.temp }}/work/${{ matrix.slug }}/logs
             ${{ runner.temp }}/work/${{ matrix.slug }}/report.md
+          if-no-files-found: ignore
+          retention-days: 1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && inputs.trace
+        with:
+          name: trace-${{ matrix.slug }}
+          path: ${{ runner.temp }}/trace
           if-no-files-found: ignore
           retention-days: 1
 
