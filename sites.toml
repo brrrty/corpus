@@ -806,3 +806,9 @@ repo = "bartvanraaij/blog"
 license = "MIT"
 commit = "51221554b6b73f93de45778e5d00577dedaa471f"
 node = "24"
+
+[[site]]
+repo = "deepakness/rawblog"
+license = "MIT"
+commit = "e4a4c52169779bd5c2ff5e7dcd6580cd3ef8b75b"
+node = "22"
