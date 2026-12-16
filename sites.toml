@@ -794,3 +794,9 @@ repo = "nicoboga4075/Portfolio"
 license = "MIT"
 commit = "f1f396f43ac769d3e7999bd0356a2b42ff198f02"
 node = "22"
+
+[[site]]
+repo = "amcf-asso/azerty-global-website"
+license = "EUPL-1.2"
+commit = "dee57eed00f6112a864f468a06546b4c43b5ea76"
+node = "24"
