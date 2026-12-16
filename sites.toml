@@ -800,3 +800,9 @@ repo = "amcf-asso/azerty-global-website"
 license = "EUPL-1.2"
 commit = "dee57eed00f6112a864f468a06546b4c43b5ea76"
 node = "24"
+
+[[site]]
+repo = "bartvanraaij/blog"
+license = "MIT"
+commit = "51221554b6b73f93de45778e5d00577dedaa471f"
+node = "24"
