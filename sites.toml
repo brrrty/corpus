@@ -812,3 +812,9 @@ repo = "deepakness/rawblog"
 license = "MIT"
 commit = "e4a4c52169779bd5c2ff5e7dcd6580cd3ef8b75b"
 node = "22"
+
+[[site]]
+repo = "redwheeler3/penta-coop-website"
+license = "MIT"
+commit = "57970a514405992543b89dc964e7dd10310a6043"
+node = "24"
