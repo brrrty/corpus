@@ -16,7 +16,7 @@ if (isMainThread) {
     await post("Profiler.setSamplingInterval", { interval: 5000 });
     await post("Profiler.start");
     for (;;) {
-      await new Promise((r) => setTimeout(r, 50000));
+      await new Promise((r) => setTimeout(r, 10000));
       const { profile } = await post("Profiler.stop");
       n++;
       fs.writeFileSync(process.env.PROF_DIR + "/prof-" + process.pid + "-" + n + ".cpuprofile", JSON.stringify(profile));

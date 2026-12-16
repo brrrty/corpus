@@ -143,10 +143,10 @@ jobs:
             chmod +x "$RUNNER_TEMP/node-wrap"
             export BRRRTY_NODE="$RUNNER_TEMP/node-wrap"
             (
-              # 11ty builds first: wait for Brrrty's own process, then 100 s into it.
+              # 11ty builds first: wait for Brrrty's own process, then 138 s into it (the replay check runs after ~135 s; profiles are 10 s windows).
               until pgrep -x brrrty > /dev/null; do sleep 5; done
-              sleep 100
-              for n in 1 2 3; do
+              sleep 138
+              for n in 1 2 3 4 5; do
                 for pid in $(pgrep -x brrrty | head -1); do
                   echo "=== sample $n" >> "$RUNNER_TEMP/trace/stacks.txt"
                   for np in $(pgrep -x node); do kill -USR2 "$np" || true; done
@@ -154,7 +154,7 @@ jobs:
                   sudo gdb -p "$pid" -batch -ex "thread apply all bt 25" >> "$RUNNER_TEMP/trace/stacks.txt" 2>&1
                 done
                 cp -r "$RUNNER_TEMP/reports/." "$RUNNER_TEMP/trace/" || true
-                sleep 20
+                sleep 6
               done
             ) &
           fi
