@@ -7,7 +7,6 @@ module.exports = function (c) {
     outputFileExtension: "css",
     useLayouts: false,
     compile: function (inputContent) {
-      if (inputContent.includes("NULLCOMPILE")) return null;
       if (inputContent.includes("NULLFN")) return async () => null;
       if (!inputContent.trim()) return;
       return async () => inputContent.toUpperCase();
