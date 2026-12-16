@@ -788,3 +788,9 @@ repo = "kplawver/lawvernet"
 license = "MIT"
 commit = "5836b52b8c5c2b0c507458947d965035c0ec51ee"
 node = "24"
+
+[[site]]
+repo = "nicoboga4075/Portfolio"
+license = "MIT"
+commit = "f1f396f43ac769d3e7999bd0356a2b42ff198f02"
+node = "22"
