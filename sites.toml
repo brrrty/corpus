@@ -782,3 +782,9 @@ repo = "idogal/tisot-blog-starter"
 license = "MIT"
 commit = "f27fe4a4fd6beccbf840f02ae0c973afeb6606c9"
 node = "24"
+
+[[site]]
+repo = "kplawver/lawvernet"
+license = "MIT"
+commit = "5836b52b8c5c2b0c507458947d965035c0ec51ee"
+node = "24"
