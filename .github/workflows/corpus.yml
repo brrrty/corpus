@@ -143,7 +143,9 @@ jobs:
             chmod +x "$RUNNER_TEMP/node-wrap"
             export BRRRTY_NODE="$RUNNER_TEMP/node-wrap"
             (
-              sleep 120
+              # 11ty builds first: wait for Brrrty's own process, then 100 s into it.
+              until pgrep -x brrrty > /dev/null; do sleep 5; done
+              sleep 100
               for n in 1 2 3; do
                 for pid in $(pgrep -x brrrty | head -1); do
                   echo "=== sample $n" >> "$RUNNER_TEMP/trace/stacks.txt"
@@ -151,9 +153,9 @@ jobs:
                   sleep 3
                   sudo gdb -p "$pid" -batch -ex "thread apply all bt 25" >> "$RUNNER_TEMP/trace/stacks.txt" 2>&1
                 done
+                cp -r "$RUNNER_TEMP/reports/." "$RUNNER_TEMP/trace/" || true
                 sleep 20
               done
-              cp -r "$RUNNER_TEMP/reports" "$RUNNER_TEMP/trace/reports" || true
             ) &
           fi
           "$RUNNER_TEMP/bin/xtask" corpus --runner native \
