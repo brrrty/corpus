@@ -8,5 +8,10 @@ module.exports = function (c) {
     console.log("TRANSFORM", outputPath, typeof content);
     return content;
   });
+  c.addGlobalData("eleventyComputed.permalink", () => (data) => {
+    const s = data.page.filePathStem;
+    if (s.startsWith("/a/") || s.startsWith("/c/")) return `/p${s}/index.html`;
+    return `${s.replace(/\/index$/, "")}/index.html`;
+  });
   return { dir: { input: "src", output: "_site" } };
 };

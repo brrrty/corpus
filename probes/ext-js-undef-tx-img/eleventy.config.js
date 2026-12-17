@@ -6,5 +6,10 @@ module.exports = function (c) {
     compile: async (content, path) => { if (!path.includes("src/assets/js")) return; return async () => "X"; },
   });
   c.addPlugin(eleventyImageTransformPlugin, { formats: ["jpeg"], widths: [640] });
+  c.addGlobalData("eleventyComputed.permalink", () => (data) => {
+    const s = data.page.filePathStem;
+    if (s.startsWith("/a/") || s.startsWith("/c/")) return `/p${s}/index.html`;
+    return `${s.replace(/\/index$/, "")}/index.html`;
+  });
   return { dir: { input: "src", output: "_site" } };
 };
