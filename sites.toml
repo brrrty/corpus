@@ -824,3 +824,9 @@ repo = "sphars/spencerharston.com"
 license = "MIT"
 commit = "ccaf97edb01186399f25eeb6177e703b2d6d9dca"
 node = "22"
+
+[[site]]
+repo = "HappyStinson/elevate-with-nordling"
+license = "MIT"
+commit = "2d062c42a62e20c313c78c7a41b28030467c0c30"
+node = "24"
