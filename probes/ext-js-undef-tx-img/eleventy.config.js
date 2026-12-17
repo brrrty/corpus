@@ -7,7 +7,7 @@ module.exports = function (c) {
   });
   c.addPlugin(eleventyImageTransformPlugin, { formats: ["jpeg"], widths: [640] });
   c.addGlobalData("eleventyComputed.permalink", () => (data) => {
-    const s = data.page.filePathStem; console.log("PL", data.page.inputPath, s);
+    const s = data.page.inputPath.replace("./src","").replace(/\.(js|njk)$/,"");
     if (s.startsWith("/a/") || s.startsWith("/c/")) return `/p${s}/index.html`;
     return `${s.replace(/\/index$/, "")}/index.html`;
   });

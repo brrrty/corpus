@@ -9,7 +9,7 @@ module.exports = function (c) {
     return content;
   });
   c.addGlobalData("eleventyComputed.permalink", () => (data) => {
-    const s = data.page.filePathStem; console.log("PL", data.page.inputPath, s);
+    const s = data.page.inputPath.replace("./src","").replace(/\.(js|njk)$/,"");
     if (s.startsWith("/a/") || s.startsWith("/c/")) return `/p${s}/index.html`;
     return `${s.replace(/\/index$/, "")}/index.html`;
   });
