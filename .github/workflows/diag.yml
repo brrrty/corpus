@@ -51,6 +51,10 @@ jobs:
           "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" init --yes --dir . > "$RUNNER_TEMP/init.log" 2>&1 || true
           SOURCE_DATE_EPOCH=1700000000 "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" build --quiet --output "$RUNNER_TEMP/out" > "$RUNNER_TEMP/build.log" 2>&1 || echo "exit=$?" >> "$RUNNER_TEMP/build.log"
           grep -c DIAG "$RUNNER_TEMP/build.log" || true
+          rm -rf _site
+          npx @11ty/eleventy > "$RUNNER_TEMP/11ty.log" 2>&1 || echo "exit=$?" >> "$RUNNER_TEMP/11ty.log"
+          find _site -path '*11tydata*' > "$RUNNER_TEMP/11ty-11tydata-files.txt" 2>&1 || true
+          for f in $(find _site -path '*11tydata*' -type f | head -3); do echo "== $f" >> "$RUNNER_TEMP/11ty-11tydata-files.txt"; head -c 300 "$f" >> "$RUNNER_TEMP/11ty-11tydata-files.txt"; done
           ls "$RUNNER_TEMP/out/assets/sass" 2>&1 | head -40 || true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
@@ -59,4 +63,6 @@ jobs:
           path: |
             ${{ runner.temp }}/build.log
             ${{ runner.temp }}/init.log
+            ${{ runner.temp }}/11ty.log
+            ${{ runner.temp }}/11ty-11tydata-files.txt
           retention-days: 1

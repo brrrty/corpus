@@ -19,5 +19,9 @@ s = s.replace(
   'return async (data) => {\n\t\t\t\tif (data.eleventy.env.runMode === "build") {',
   'return async (data) => {\n\t\t\t\tconsole.error("DIAG scss render", normalizedPath, data && data.eleventy && data.eleventy.env && data.eleventy.env.runMode, "permalink=" + JSON.stringify(data && data.permalink), "page=" + JSON.stringify(data && data.page && {i: data.page.inputPath, u: data.page.url, o: data.page.outputPath}), "keys=" + Object.keys(data || {}).join(","));\n\t\t\t\tif (data.eleventy.env.runMode === "build") {',
 );
+s = s.replace(
+  "compile: async (inputContent, inputPath) => {",
+  "compile: async (inputContent, inputPath) => {\n\t\t\tif (/11tydata/.test(inputPath)) console.error(\"DIAG js compile\", inputPath, typeof inputContent, inputContent && inputContent.length);",
+);
 fs.writeFileSync(file, s);
 console.log("patched", (s.match(/DIAG/g) || []).length, "places");
