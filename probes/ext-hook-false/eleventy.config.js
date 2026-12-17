@@ -8,7 +8,7 @@ module.exports = function (c) {
     },
     compileOptions: {
       permalink: (contents, inputPath) => {
-        console.log("HOOK", JSON.stringify(contents), inputPath);
+        console.log("HOOK", typeof contents, JSON.stringify(contents), inputPath);
         if (inputPath.includes("/_")) return false;
       },
     },
@@ -17,9 +17,10 @@ module.exports = function (c) {
   c.addExtension("css3", { outputFileExtension: "css", useLayouts: false, compile: (t) => async () => t.toUpperCase() });
   // Like a plugin that gives pages outside some folders `permalink: false`.
   c.addGlobalData("eleventyComputed.permalink", () => (data) => {
-    if (data.permalink !== undefined && data.permalink !== "") return data.permalink;
-    if (data.page.filePathStem.startsWith("/g/")) return false;
-    return undefined;
+    const stem = data.page.filePathStem;
+    const r = stem.startsWith("/h1/") ? false : undefined;
+    console.log("COMPUTED", stem, "->", r);
+    return r;
   });
   return { dir: { input: "src", output: "_site" } };
 };
