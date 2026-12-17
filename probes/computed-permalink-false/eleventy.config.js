@@ -1,16 +1,17 @@
 module.exports = function (c) {
   c.addGlobalData("eleventyComputed.permalink", () => (data) => {
-    // Reads its own key (the shape of a plugin that keeps a front matter permalink).
-    if (data.page.filePathStem.startsWith("/g2/")) {
-      if (data.permalink !== undefined && data.permalink !== "") return data.permalink;
-      return false;
+    const stem = data.page.filePathStem;
+    const own = data.permalink;
+    let r;
+    if (stem.startsWith("/g2/")) {
+      r = own !== undefined && own !== "" ? own : false;
+    } else if (stem.startsWith("/g1/")) {
+      r = false;
+    } else if (stem.startsWith("/g/")) {
+      r = own !== undefined && own !== "" ? own : false;
     }
-    if (data.page.filePathStem.startsWith("/g1/")) return false;
-    if (data.page.filePathStem.startsWith("/g/")) {
-      if (data.permalink !== undefined && data.permalink !== "") return data.permalink;
-      return false;
-    }
-    return undefined;
+    console.log("COMPUTED", JSON.stringify(stem), "own=" + JSON.stringify(own), "->", JSON.stringify(r));
+    return r;
   });
   return { dir: { input: "src", output: "_site" } };
 };
