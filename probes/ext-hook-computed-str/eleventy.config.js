@@ -10,8 +10,8 @@ module.exports = function (c) {
       },
     },
   });
-  // s/: a computed template string (not a function). n/: a raw string permalink,
-  // and a computed function that returns undefined for every page.
+  // s/: a computed template string (not a function), with a computed function
+  // elsewhere that returns undefined.
   c.addGlobalData("eleventyComputed.other", () => () => undefined);
   return { dir: { input: "src", output: "_site" } };
 };
