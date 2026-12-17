@@ -830,3 +830,9 @@ repo = "HappyStinson/elevate-with-nordling"
 license = "MIT"
 commit = "2d062c42a62e20c313c78c7a41b28030467c0c30"
 node = "24"
+
+[[site]]
+repo = "trongthanh/thanh.im"
+license = "Apache-2.0"
+commit = "8a8cf79572b96a9bfcec770df6d9439aac2fadce"
+node = "22"
