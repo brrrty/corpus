@@ -13,6 +13,8 @@ module.exports = function (c) {
       },
     },
   });
+  c.addTemplateFormats("css3");
+  c.addExtension("css3", { outputFileExtension: "css", useLayouts: false, compile: (t) => async () => t.toUpperCase() });
   // Like a plugin that gives pages outside some folders `permalink: false`.
   c.addGlobalData("eleventyComputed.permalink", () => (data) => {
     if (data.permalink !== undefined && data.permalink !== "") return data.permalink;
