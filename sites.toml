@@ -836,3 +836,9 @@ repo = "trongthanh/thanh.im"
 license = "Apache-2.0"
 commit = "8a8cf79572b96a9bfcec770df6d9439aac2fadce"
 node = "22"
+
+[[site]]
+repo = "inclusive-design/financial-inclusion.ca"
+license = "BSD-3-Clause"
+commit = "31c44ec7862630f2dbf572a0ca5ca1efa03a216a"
+node = "24"
