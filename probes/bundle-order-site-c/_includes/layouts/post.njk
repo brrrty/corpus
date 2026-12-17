@@ -1,0 +1,12 @@
+---
+layout: layouts/base.njk
+---
+<style>{% include "css/post.css" %}</style>
+{%- if happy %}
+<style>.happy{}</style>
+{%- endif %}
+
+<article>
+<h1>{{ title }}</h1>
+{{ content | safe }}
+</article>

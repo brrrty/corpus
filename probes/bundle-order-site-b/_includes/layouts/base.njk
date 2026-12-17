@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+	<head>
+		<title>{{ title }}</title>
+		{#- Add the contents of a file to the bundle #}
+		<style>{% include "css/index.css" %}</style>
+
+		{#- Render the CSS bundle #}
+		<style>{% getBundle "css" %}</style>
+		<script type="module">var a=1;</script>
+		<script>{% getBundle "js" %}</script>
+	</head>
+	<body>
+		<main>
+			{{ content | safe }}
+		</main>
+	</body>
+</html>
