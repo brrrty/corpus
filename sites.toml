@@ -872,3 +872,9 @@ repo = "kjgarza/kjgarza.github.io"
 license = "MIT"
 commit = "f839c8b1dd249f93c4c0ccc4caec7c0d858623f2"
 node = "24"
+
+[[site]]
+repo = "Duosmium/duosmium"
+license = "MIT"
+commit = "3389042973bae2d19578038a081bc856dc1be82c"
+node = "20"
