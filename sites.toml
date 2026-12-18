@@ -860,3 +860,9 @@ repo = "nfreear/nfreear-blog"
 license = "MIT"
 commit = "78b4e9da289fafe8165f1e4ae505c8af1904cca7"
 node = "24"
+
+[[site]]
+repo = "adamdjbrett/davidbrett.im"
+license = "MIT"
+commit = "b5ccb191a601d9fdf4d54f0fd985052988eb95df"
+node = "20"
