@@ -1,5 +1,5 @@
-const { IdAttributePlugin } = require("@11ty/eleventy");
-module.exports = function (eleventyConfig) {
+module.exports = async function (eleventyConfig) {
+  const { IdAttributePlugin } = await import("@11ty/eleventy");
   eleventyConfig.addBundle("css");
   // Added before the IdAttributePlugin, both at priority 0: records the empty <style> and whether h1 has an id yet.
   eleventyConfig.htmlTransformer.addPosthtmlPlugin("html", () => (tree) => {
