@@ -842,3 +842,9 @@ repo = "inclusive-design/financial-inclusion.ca"
 license = "BSD-3-Clause"
 commit = "31c44ec7862630f2dbf572a0ca5ca1efa03a216a"
 node = "24"
+
+[[site]]
+repo = "mortyeriksen/emulatorworld"
+license = "MIT"
+commit = "59658a6732b9352afeb414dfd36f1935bf10068f"
+node = "24"
