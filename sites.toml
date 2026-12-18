@@ -848,3 +848,9 @@ repo = "mortyeriksen/emulatorworld"
 license = "MIT"
 commit = "59658a6732b9352afeb414dfd36f1935bf10068f"
 node = "24"
+
+[[site]]
+repo = "aatxe/weiss.city"
+license = "CC0-1.0"
+commit = "24648138fde94c08ee09eb2b5d585560c0f4d335"
+node = "24"
