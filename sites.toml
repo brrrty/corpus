@@ -926,3 +926,9 @@ repo = "scottpdawson/xanderkdawson"
 license = "MIT"
 commit = "479572a7da5292f92008858bc4db29d454784c6f"
 node = "22"
+
+[[site]]
+repo = "kylereddoch/retro-garden-eleventy-theme"
+license = "MIT"
+commit = "b83ee955e49e6535c040e0a690ae56f1e1859af1"
+node = "24"
