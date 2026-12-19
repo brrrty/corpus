@@ -951,9 +951,3 @@ license = "ISC"
 commit = "ec2bedebd635eb9e88f8e9ea4b96e6fc5adca8bc"
 node = "22"
 
-
-[[site]]
-repo = "majiayu000/blog"
-license = "MIT"
-commit = "3c4c8590befdceb3a8f97c6281e80187b9b8e2f7"
-node = "24"
