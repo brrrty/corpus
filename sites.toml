@@ -932,3 +932,9 @@ repo = "kylereddoch/retro-garden-eleventy-theme"
 license = "MIT"
 commit = "b83ee955e49e6535c040e0a690ae56f1e1859af1"
 node = "24"
+
+[[site]]
+repo = "CloudCannon/venture-eleventy-template"
+license = "MIT"
+commit = "a767bc759cd01cf7739d4229dd7df2ce7af1e146"
+node = "24"
