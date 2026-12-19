@@ -951,8 +951,3 @@ license = "ISC"
 commit = "ec2bedebd635eb9e88f8e9ea4b96e6fc5adca8bc"
 node = "22"
 
-[[site]]
-repo = "anparfenov/my-site"
-license = "MIT"
-commit = "b07d44311172580d6ebe20da8180f47e3b9b5705"
-node = "24"
