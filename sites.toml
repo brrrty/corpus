@@ -902,3 +902,9 @@ repo = "mendhak/eleventy-satisfactory"
 license = "MIT"
 commit = "c1b8f69955a72057b4daf3f5a88fe6970a08360a"
 node = "24"
+
+[[site]]
+repo = "cjerrington/StaticQuest"
+license = "MIT"
+commit = "0e5a06780c1fb9365e3bad1bcd5b0d2bdc7aee5d"
+node = "18"
