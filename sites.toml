@@ -878,3 +878,9 @@ repo = "Duosmium/duosmium"
 license = "MIT"
 commit = "3389042973bae2d19578038a081bc856dc1be82c"
 node = "20"
+
+[[site]]
+repo = "ju5tu5/ju5tu5.github.io"
+license = "MIT"
+commit = "49e40e8936a052bcaabd2f76afeb113e6d7ed669"
+node = "26"
