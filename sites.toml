@@ -908,3 +908,9 @@ repo = "cjerrington/StaticQuest"
 license = "MIT"
 commit = "0e5a06780c1fb9365e3bad1bcd5b0d2bdc7aee5d"
 node = "24"
+
+[[site]]
+repo = "adamdjbrett/11ty-strawberry"
+license = "MIT"
+commit = "b8c940c7b5adedaa9b4b6706f5037f56b9244cdf"
+node = "24"
