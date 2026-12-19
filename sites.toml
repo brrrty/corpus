@@ -950,3 +950,9 @@ repo = "5t3ph/11ty-netlify-jumpstart"
 license = "ISC"
 commit = "ec2bedebd635eb9e88f8e9ea4b96e6fc5adca8bc"
 node = "22"
+
+[[site]]
+repo = "vara855/dot-blg"
+license = "Apache-2.0"
+commit = "4b002049d9ab677dc1f4f5e8494b250ce7c764a6"
+node = "22"
