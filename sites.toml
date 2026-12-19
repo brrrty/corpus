@@ -896,3 +896,9 @@ repo = "mbellagamba/mircobellagamba.com"
 license = "MIT"
 commit = "6d3bb57eb9899bdcdff31a3ec006b2056ddec106"
 node = "24"
+
+[[site]]
+repo = "mendhak/eleventy-satisfactory"
+license = "MIT"
+commit = "c1b8f69955a72057b4daf3f5a88fe6970a08360a"
+node = "18"
