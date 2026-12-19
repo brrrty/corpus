@@ -938,3 +938,9 @@ repo = "CloudCannon/venture-eleventy-template"
 license = "MIT"
 commit = "a767bc759cd01cf7739d4229dd7df2ce7af1e146"
 node = "24"
+
+[[site]]
+repo = "OdilonLuccas/meu-diario"
+license = "MIT"
+commit = "f246498e103f86ac650b7c76b5f83edac0eef17b"
+node = "24"
