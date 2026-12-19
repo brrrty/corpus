@@ -951,3 +951,9 @@ license = "ISC"
 commit = "ec2bedebd635eb9e88f8e9ea4b96e6fc5adca8bc"
 node = "22"
 
+
+[[site]]
+repo = "Christopher-Hayes/hayes.software"
+license = "MIT"
+commit = "17c654c74a1cf139a65f79457d6e947325dd4c75"
+node = "22"
