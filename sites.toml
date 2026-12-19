@@ -914,3 +914,9 @@ repo = "adamdjbrett/11ty-strawberry"
 license = "MIT"
 commit = "b8c940c7b5adedaa9b4b6706f5037f56b9244cdf"
 node = "24"
+
+[[site]]
+repo = "trailangeles/trailangeles"
+license = "MIT"
+commit = "7e34cae60bc480e0c03a0c5870cf0f0dd9f635c3"
+node = "24"
