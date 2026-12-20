@@ -974,3 +974,9 @@ repo = "ForkbombEu/eudi-conformance-atlas"
 license = "Apache-2.0"
 commit = "3fcb5bfdacf25cb88809a71cc97660a69e7e46ce"
 node = "24"
+
+[[site]]
+repo = "11ty/eleventy-base-webc"
+license = "MIT"
+commit = "2196d2e77b430f3897cfa5f72f5fbaccd9a3160b"
+node = "24"
