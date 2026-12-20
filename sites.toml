@@ -968,3 +968,9 @@ repo = "diogomserino/diogomserino.github.io"
 license = "MIT"
 commit = "959a7cc362363984b680a6c27427cb49baff3354"
 node = "24"
+
+[[site]]
+repo = "ForkbombEu/eudi-conformance-atlas"
+license = "Apache-2.0"
+commit = "3fcb5bfdacf25cb88809a71cc97660a69e7e46ce"
+node = "24"
