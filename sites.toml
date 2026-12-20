@@ -956,3 +956,9 @@ repo = "vara855/dot-blg"
 license = "Apache-2.0"
 commit = "4b002049d9ab677dc1f4f5e8494b250ce7c764a6"
 node = "22"
+
+[[site]]
+repo = "dekopon-agents/dekopon-agents.github.io"
+license = "Apache-2.0"
+commit = "fc3eef70b6b621774872bcc61760e53fe5fe20e8"
+node = "24"
