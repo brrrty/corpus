@@ -962,3 +962,9 @@ repo = "dekopon-agents/dekopon-agents.github.io"
 license = "Apache-2.0"
 commit = "fc3eef70b6b621774872bcc61760e53fe5fe20e8"
 node = "24"
+
+[[site]]
+repo = "diogomserino/diogomserino.github.io"
+license = "MIT"
+commit = "959a7cc362363984b680a6c27427cb49baff3354"
+node = "24"
