@@ -998,3 +998,9 @@ repo = "google/eleventy-high-performance-blog"
 license = "MIT"
 commit = "e72d0c1ec9e2a4eccf208a76dabdc3ef8794d3c3"
 node = "14"
+
+[[site]]
+repo = "ixartz/Eleventy-Starter-Boilerplate"
+license = "MIT"
+commit = "44e8403e8f5664645221bc4f289ddeee7e1efc58"
+node = "24"
