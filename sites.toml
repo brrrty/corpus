@@ -149,7 +149,7 @@ node = "24"
 [[site]]
 repo = "ashfurrow/blog"
 license = "MIT (code), CC-BY-4.0 (content)"
-commit = "e5f094ce00462cb8026dfe61e5402e814cba06f0"
+commit = "e859c1402691fdceecbbffb670e8c0c9c736bedb"
 node = "26"
 
 [[site]]
