@@ -992,3 +992,9 @@ repo = "asvny/eleventy-blog-monospaced"
 license = "MIT"
 commit = "e4e3b962bf9e3c66ac08f7bf8b9ac141e8055797"
 node = "24"
+
+[[site]]
+repo = "google/eleventy-high-performance-blog"
+license = "MIT"
+commit = "e72d0c1ec9e2a4eccf208a76dabdc3ef8794d3c3"
+node = "14"
