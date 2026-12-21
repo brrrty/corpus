@@ -1016,3 +1016,9 @@ repo = "11ty/docs"
 license = "MIT"
 commit = "ebac53f727123b645da73565fc521759c0abc05e"
 node = "24"
+
+[[site]]
+repo = "MWDelaney/getzeropoint.com"
+license = "MIT"
+commit = "644cecfc084f30da3595395f0da063a6817cbe49"
+node = "24"
