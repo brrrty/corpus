@@ -125,7 +125,7 @@ node = "24"
 [[site]]
 repo = "strngx/samachardaily"
 license = "MIT"
-commit = "6d90fccb51b2f69600b14efd24ab18997245212c"
+commit = "33fe489b7919107132006e38acb78101ad7a8a02"
 node = "24"
 
 [[site]]
