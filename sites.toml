@@ -1004,3 +1004,9 @@ repo = "ixartz/Eleventy-Starter-Boilerplate"
 license = "MIT"
 commit = "44e8403e8f5664645221bc4f289ddeee7e1efc58"
 node = "24"
+
+[[site]]
+repo = "manuelpuchta/manuelpuchta.de"
+license = "MIT"
+commit = "23db51bcd9948e13c1a7c284b199ebc011bb4710"
+node = "24"
