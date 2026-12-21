@@ -1010,3 +1010,9 @@ repo = "manuelpuchta/manuelpuchta.de"
 license = "MIT"
 commit = "23db51bcd9948e13c1a7c284b199ebc011bb4710"
 node = "24"
+
+[[site]]
+repo = "11ty/docs"
+license = "MIT"
+commit = "ebac53f727123b645da73565fc521759c0abc05e"
+node = "24"
