@@ -986,3 +986,9 @@ repo = "jensgro/flocke-online"
 license = "MIT"
 commit = "4a3f9efb7ac3624319827cedb4502362fc221e9a"
 node = "24"
+
+[[site]]
+repo = "asvny/eleventy-blog-monospaced"
+license = "MIT"
+commit = "e4e3b962bf9e3c66ac08f7bf8b9ac141e8055797"
+node = "24"
