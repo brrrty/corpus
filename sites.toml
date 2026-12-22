@@ -1100,3 +1100,9 @@ repo = "rothsandro/eleventy-notes"
 license = "MIT"
 commit = "f9113452c66e763449f9adb4990ca658e2903967"
 node = "24"
+
+[[site]]
+repo = "lwojcik/eleventy-template-bliss"
+license = "MIT"
+commit = "2ca432996fe7d59682f0de480bf8b26b4b5d3fd2"
+node = "24"
