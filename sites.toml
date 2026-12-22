@@ -1052,3 +1052,9 @@ repo = "nhoizey/pack11ty"
 license = "MIT"
 commit = "bfcf480a08c4520ac24ffa780316daaff460d2b9"
 node = "26"
+
+[[site]]
+repo = "dylankenneally/http-statuses"
+license = "MIT"
+commit = "2031781da332b00959735da383904650a8a01b1c"
+node = "24"
