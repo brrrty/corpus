@@ -25,6 +25,9 @@ on:
         description: Set BRRRTY_JS_TRACE=1 for every Brrrty run (phase and request costs in the logs)
         type: boolean
         default: false
+      sample_after:
+        description: With trace, seconds into Brrrty's build before the five CPU profiles start
+        default: "138"
       time_limit:
         description: Seconds one site may take in total
         default: "2100"
@@ -130,6 +133,7 @@ jobs:
           REPO: ${{ matrix.repo }}
           CORPUS_KEEP_REFERENCE: claude-plugin-getting-started
           TRACE: ${{ inputs.trace && '1' || '' }}
+          SAMPLE_AFTER: ${{ inputs.sample_after || '138' }}
           TIME_LIMIT: ${{ inputs.time_limit || '2100' }}
         run: |
           if [ -n "$TRACE" ]; then
@@ -145,7 +149,7 @@ jobs:
             (
               # 11ty builds first: wait for Brrrty's own process, then 138 s into it (the replay check runs after ~135 s; profiles are 10 s windows).
               until pgrep -x brrrty > /dev/null; do sleep 5; done
-              sleep 138
+              sleep "$SAMPLE_AFTER"
               for n in 1 2 3 4 5; do
                 for pid in $(pgrep -x brrrty | head -1); do
                   echo "=== sample $n" >> "$RUNNER_TEMP/trace/stacks.txt"
