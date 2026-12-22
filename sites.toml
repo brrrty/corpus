@@ -1076,3 +1076,9 @@ repo = "cudoment/cudoc"
 license = "MIT"
 commit = "4c380cb7528ee6f3ec57bfa2bbd77578cd2c4613"
 node = "24"
+
+[[site]]
+repo = "philhawksworth/eleventyone"
+license = "MIT"
+commit = "9e6e838e46d211af7c03dfc01e5e64af8dbd0036"
+node = "24"
