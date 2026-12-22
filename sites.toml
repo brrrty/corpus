@@ -1058,3 +1058,9 @@ repo = "dylankenneally/http-statuses"
 license = "MIT"
 commit = "2031781da332b00959735da383904650a8a01b1c"
 node = "24"
+
+[[site]]
+repo = "netlify-templates/eleventy-blog-starter"
+license = "MIT"
+commit = "109079b6ad175f56ebfc9b09115d77fee172d3a4"
+node = "20"
