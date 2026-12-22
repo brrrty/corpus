@@ -1109,6 +1109,6 @@ node = "24"
 
 [[site]]
 repo = "5t3ph/11ty-sass-skeleton"
-license = "MIT"
+license = "ISC"
 commit = "25aa3ebc125dca82bd5d5af02875e76442f13b3b"
 node = "24"
