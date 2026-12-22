@@ -1040,3 +1040,9 @@ repo = "tcelestino/bloco-de-notas"
 license = "MIT"
 commit = "3780757f75737e4bc9773a0cca58c1709d5b30b2"
 node = "24"
+
+[[site]]
+repo = "TWWorks-org/eu-agency-eleventy-starter"
+license = "MIT"
+commit = "d171e4a11cf42743947e35fa99302e3e8181bba2"
+node = "24"
