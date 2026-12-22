@@ -1034,3 +1034,9 @@ repo = "chrisfinazzo/reverse-job-posting"
 license = "MIT"
 commit = "4f10f84a9cca08e53fb74d780b478941ee7c0204"
 node = "22"
+
+[[site]]
+repo = "tcelestino/bloco-de-notas"
+license = "MIT"
+commit = "3780757f75737e4bc9773a0cca58c1709d5b30b2"
+node = "24"
