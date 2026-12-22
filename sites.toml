@@ -1070,3 +1070,9 @@ repo = "Andy-set-studio/hylia"
 license = "MIT"
 commit = "8f5fe14845d9cbb3dcf244a23a0d5febe2353172"
 node = "24"
+
+[[site]]
+repo = "cudoment/cudoc"
+license = "MIT"
+commit = "4c380cb7528ee6f3ec57bfa2bbd77578cd2c4613"
+node = "24"
