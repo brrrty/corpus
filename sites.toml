@@ -1064,3 +1064,9 @@ repo = "netlify-templates/eleventy-blog-starter"
 license = "MIT"
 commit = "109079b6ad175f56ebfc9b09115d77fee172d3a4"
 node = "20"
+
+[[site]]
+repo = "Andy-set-studio/hylia"
+license = "MIT"
+commit = "8f5fe14845d9cbb3dcf244a23a0d5febe2353172"
+node = "24"
