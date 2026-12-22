@@ -1094,3 +1094,9 @@ repo = "codegouvfr/eleventy-dsfr"
 license = "MIT"
 commit = "40c7b610d9fff0920e19ec73fbb703f13d852569"
 node = "24"
+
+[[site]]
+repo = "rothsandro/eleventy-notes"
+license = "MIT"
+commit = "f9113452c66e763449f9adb4990ca658e2903967"
+node = "24"
