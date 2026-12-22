@@ -1112,3 +1112,9 @@ repo = "5t3ph/11ty-sass-skeleton"
 license = "ISC"
 commit = "25aa3ebc125dca82bd5d5af02875e76442f13b3b"
 node = "24"
+
+[[site]]
+repo = "webnami-dev/webnami"
+license = "MIT"
+commit = "8ed36973f043ac6476dd72861278151f9a2e9914"
+node = "24"
