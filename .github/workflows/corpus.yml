@@ -153,7 +153,8 @@ jobs:
               for n in 1 2 3 4 5; do
                 for pid in $(pgrep -x brrrty | head -1); do
                   echo "=== sample $n" >> "$RUNNER_TEMP/trace/stacks.txt"
-                  for np in $(pgrep -x node); do kill -USR2 "$np" || true; done
+                  # Node renames its main thread, so `pgrep -x node` finds nothing: match the wrapper's flag.
+                  pkill -USR2 -f -- "--report-on-signal" || true
                   sleep 3
                   sudo gdb -p "$pid" -batch -ex "thread apply all bt 25" >> "$RUNNER_TEMP/trace/stacks.txt" 2>&1
                 done
