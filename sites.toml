@@ -1028,3 +1028,9 @@ repo = "tylergaw/tylergaw.com"
 license = "MIT"
 commit = "ba078afc88d57371612ef714ea92f4206dc7522e"
 node = "24"
+
+[[site]]
+repo = "chrisfinazzo/reverse-job-posting"
+license = "MIT"
+commit = "4f10f84a9cca08e53fb74d780b478941ee7c0204"
+node = "22"
