@@ -1022,3 +1022,9 @@ repo = "MWDelaney/getzeropoint.com"
 license = "MIT"
 commit = "644cecfc084f30da3595395f0da063a6817cbe49"
 node = "22"
+
+[[site]]
+repo = "tylergaw/tylergaw.com"
+license = "MIT"
+commit = "ba078afc88d57371612ef714ea92f4206dc7522e"
+node = "24"
