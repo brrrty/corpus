@@ -1088,3 +1088,9 @@ repo = "yinkakun/eleventy-duo"
 license = "MIT"
 commit = "e080d088bb0b445ad1864b621b097b9382348b53"
 node = "24"
+
+[[site]]
+repo = "codegouvfr/eleventy-dsfr"
+license = "MIT"
+commit = "40c7b610d9fff0920e19ec73fbb703f13d852569"
+node = "24"
