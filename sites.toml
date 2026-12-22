@@ -1082,3 +1082,9 @@ repo = "philhawksworth/eleventyone"
 license = "MIT"
 commit = "9e6e838e46d211af7c03dfc01e5e64af8dbd0036"
 node = "24"
+
+[[site]]
+repo = "yinkakun/eleventy-duo"
+license = "MIT"
+commit = "e080d088bb0b445ad1864b621b097b9382348b53"
+node = "24"
