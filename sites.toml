@@ -1142,3 +1142,9 @@ repo = "matthiasott/eleventy-plus-vite"
 license = "MIT"
 commit = "945183c28236fcc845dcf23159137473ddc39d1a"
 node = "24"
+
+[[site]]
+repo = "adamdjbrett/orenlyonsarchive"
+license = "MIT"
+commit = "7e869b379b6b3656a180786f6f637222f4bd8ea7"
+node = "24"
