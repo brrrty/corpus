@@ -1190,3 +1190,9 @@ repo = "11ta/11ta-template"
 license = "MIT"
 commit = "92d14ef50218c1c585abe544c57038786de6645f"
 node = "24"
+
+[[site]]
+repo = "Cedric-ruiu/akselsan-tattoo-website"
+license = "MIT"
+commit = "d0e75d4300ba0b44890ab9f8a22ff31937758cbe"
+node = "22"
