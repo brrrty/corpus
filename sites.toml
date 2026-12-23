@@ -1166,3 +1166,9 @@ repo = "m2creates/m2creates-site"
 license = "MIT"
 commit = "7aee5a2f94d5319c85c98e6863014acc8fc05720"
 node = "24"
+
+[[site]]
+repo = "ikasu-io/template-eleventy-bikeshop"
+license = "MIT"
+commit = "b8d848298f23b6b1bed1a8744f05f90784a0f86e"
+node = "22"
