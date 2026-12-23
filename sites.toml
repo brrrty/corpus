@@ -1118,3 +1118,9 @@ repo = "webnami-dev/webnami"
 license = "MIT"
 commit = "8ed36973f043ac6476dd72861278151f9a2e9914"
 node = "24"
+
+[[site]]
+repo = "precondition/keymapdb"
+license = "MIT"
+commit = "20bfae7d634a0eb68e4ed6018c9ee2cc713a3328"
+node = "24"
