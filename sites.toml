@@ -1172,3 +1172,9 @@ repo = "ikasu-io/template-eleventy-bikeshop"
 license = "MIT"
 commit = "b8d848298f23b6b1bed1a8744f05f90784a0f86e"
 node = "22"
+
+[[site]]
+repo = "LegendT/ukpublicfinances"
+license = "MIT"
+commit = "bf54f85e63f33d26a2c6f2b420dae3782c71a497"
+node = "24"
