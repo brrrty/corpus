@@ -1148,3 +1148,9 @@ repo = "adamdjbrett/orenlyonsarchive"
 license = "MIT"
 commit = "7e869b379b6b3656a180786f6f637222f4bd8ea7"
 node = "24"
+
+[[site]]
+repo = "energy-settlement/energysettlement.org"
+license = "MIT"
+commit = "e98f5a9d7d269d3247a94c1f4ae9fbe4f684e010"
+node = "24"
