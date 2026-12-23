@@ -1,11 +1,12 @@
 module.exports = {
   graph: async (data) => JSON.stringify(data.collections.note.map(v => ({
     url: v.url,
-    keys: Object.keys(v.data).sort(),
-    entriesLen: Object.entries(v.data).length,
-    hasGraph: "graph" in v.data,
-    graph: typeof v.data.graph === "undefined" ? "undef" : String(v.data.graph).slice(0, 80),
-    spreadKeys: Object.keys({...v.data}).sort(),
-    forin: (() => { const k = []; for (const x in v.data) k.push(x); return k.sort(); })(),
+    gtype: typeof v.data.graph,
+    gjson: JSON.stringify(v.data.graph) ?? "undef",
+    gctor: v.data.graph && v.data.graph.constructor && v.data.graph.constructor.name,
+    ctype: typeof v.data.collections,
+    ckeys: v.data.collections && Object.keys(v.data.collections),
+    gdesc: JSON.stringify(Object.getOwnPropertyDescriptor(v.data, "graph") && Object.keys(Object.getOwnPropertyDescriptor(v.data, "graph"))),
+    truthy: !!v.data.graph,
   }))),
 };
