@@ -1202,3 +1202,9 @@ repo = "pacharanero/open-gp-practice-website"
 license = "MIT"
 commit = "9f58d4a6f1441c5c046da472f97d78cd1d734f12"
 node = "24"
+
+[[site]]
+repo = "0xlexie/luna-theme-11ty"
+license = "MIT"
+commit = "4adf18933dd05b8de0ae4251fa89fdbfe911f71c"
+node = "18"
