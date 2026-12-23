@@ -1160,3 +1160,9 @@ repo = "andrewdisley/tlicycling-static"
 license = "MIT"
 commit = "135dbb93243cf1b5fc88ae1024dbd8821a951ef2"
 node = "18"
+
+[[site]]
+repo = "m2creates/m2creates-site"
+license = "MIT"
+commit = "7aee5a2f94d5319c85c98e6863014acc8fc05720"
+node = "24"
