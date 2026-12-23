@@ -1154,3 +1154,9 @@ repo = "energy-settlement/energysettlement.org"
 license = "MIT"
 commit = "e98f5a9d7d269d3247a94c1f4ae9fbe4f684e010"
 node = "24"
+
+[[site]]
+repo = "andrewdisley/tlicycling-static"
+license = "MIT"
+commit = "135dbb93243cf1b5fc88ae1024dbd8821a951ef2"
+node = "18"
