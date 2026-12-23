@@ -1196,3 +1196,9 @@ repo = "Cedric-ruiu/akselsan-tattoo-website"
 license = "MIT"
 commit = "d0e75d4300ba0b44890ab9f8a22ff31937758cbe"
 node = "22"
+
+[[site]]
+repo = "pacharanero/open-gp-practice-website"
+license = "MIT"
+commit = "9f58d4a6f1441c5c046da472f97d78cd1d734f12"
+node = "24"
