@@ -1,0 +1,1 @@
+module.exports = { data: { items: [1, 2, 3], pagination: { data: 'items', size: 1, alias: 'n' }, permalink: (d) => '/p' + d.n + '/' }, render: function (d) { return d.n === 2 ? this.highlight("yaml", "a: 1") : this.highlight("markdown", "---\ntitle: x\n---\n# Hi"); } };
