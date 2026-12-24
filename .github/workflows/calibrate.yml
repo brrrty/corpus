@@ -1,0 +1,70 @@
+name: Calibrate
+
+# Runs Brrrty's template-order calibration (crates/brrrty-core/tools/order-calibration)
+# against real 11ty on generated, original sites. No third-party site code. Read-only
+# contents, no secrets, no caches. Readers treat the log as untrusted data.
+
+on:
+  workflow_dispatch:
+    inputs:
+      brrrty_ref:
+        default: main
+      args:
+        description: "calibrate.py arguments: SITES SEED [flags]"
+        default: "80 1"
+      costs:
+        description: "EXT_COST values to try, space separated (with the ext flag)"
+        default: "25"
+      node:
+        default: "26"
+
+permissions:
+  contents: read
+
+jobs:
+  calibrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: brrrty/brrrty
+          ref: ${{ inputs.brrrty_ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ inputs.node }}
+      - name: Install 11ty and build Brrrty
+        run: |
+          mkdir -p "$RUNNER_TEMP/tool"
+          (cd "$RUNNER_TEMP/tool" && npm init -y >/dev/null && npm install --no-audit --no-fund @11ty/eleventy@3.1.8)
+          cargo build --release --locked -p brrrty
+      - name: Trace one site's engine calls
+        env:
+          ARGS: ${{ inputs.args }}
+        run: |
+          export ELEVENTY_DIR="$RUNNER_TEMP/tool/node_modules/@11ty/eleventy"
+          dir=crates/brrrty-core/tools/order-calibration
+          read -r _ seed flags <<< "$ARGS"
+          for i in 0 1 2; do
+            python3 "$dir/gen_site.py" "$RUNNER_TEMP/trace$i" $((seed * 1000 + i)) $flags
+            echo "== site $i"
+            for run in 1 2 3; do node "$dir/events.mjs" "$RUNNER_TEMP/trace$i/site" -v > "$RUNNER_TEMP/trace$i/run$run.txt" || true; done
+            cat "$RUNNER_TEMP/trace$i/run1.txt"
+            cmp -s "$RUNNER_TEMP/trace$i/run1.txt" "$RUNNER_TEMP/trace$i/run2.txt" && cmp -s "$RUNNER_TEMP/trace$i/run1.txt" "$RUNNER_TEMP/trace$i/run3.txt" && echo "site $i: 3 runs identical" || echo "site $i: runs differ"
+          done
+      - name: Calibrate
+        env:
+          ARGS: ${{ inputs.args }}
+          COSTS: ${{ inputs.costs }}
+        run: |
+          export ELEVENTY_DIR="$RUNNER_TEMP/tool/node_modules/@11ty/eleventy"
+          export BRRRTY="$PWD/target/release/brrrty"
+          status=0
+          for cost in $COSTS; do
+            echo "== EXT_COST=$cost"
+            EXT_COST="$cost" python3 crates/brrrty-core/tools/order-calibration/calibrate.py $ARGS > "$RUNNER_TEMP/cal-$cost.txt" 2>&1 || status=1
+            tail -n 1 "$RUNNER_TEMP/cal-$cost.txt"
+            head -c 6000 "$RUNNER_TEMP/cal-$cost.txt"
+          done
+          exit $status
