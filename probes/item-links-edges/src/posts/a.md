@@ -5,4 +5,4 @@ layout: l.njk
 eleventyComputed:
   c: "{{ nextPost.data.title }}x"
 ---
-A next={{ nextPost.data.title }} c={{ c }} nav={{ nav.next.url }} { 0.000000or s in siblings 
+A next={{ nextPost.data.title }} c={{ c }} nav={{ nav.next.url }} {% for s in siblings %}{{ s.data.title }}{% endfor %}
