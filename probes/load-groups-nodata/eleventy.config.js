@@ -31,7 +31,7 @@ module.exports = function (c) {
         }
       }
       console.log("builds", runs.length, "orders", new Set(runs.map(JSON.stringify)).size);
-      for (const [g, s] of Object.entries(within)) console.log(g, "distinct orders within:", s.size, [...s][0]);
+      for (const [g, s] of Object.entries(within)) console.log(g, "distinct orders within:", s.size, [...s].map((x) => JSON.parse(x).map((p) => p.slice(-5, -3)).join("")).join(" "));
     });
   }
   return { dir: { input: "src" } };
