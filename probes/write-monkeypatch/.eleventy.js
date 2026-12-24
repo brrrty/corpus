@@ -17,5 +17,5 @@ module.exports = (config) => {
       return await original.apply(this, arguments);
     };
   })();
-  return { dir: { input: "./src/", output: "dist" } };
+  return { dir: { input: "src", output: "out/site" } };
 };
