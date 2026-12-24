@@ -45,7 +45,3 @@ ls -la ~/dir > out.txt 2>&1
 ```json
 { "a": [1.5e3, false, null], "b": "c" }
 ```
-
-```nope
-a < b
-```
