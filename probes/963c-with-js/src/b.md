@@ -1,0 +1,6 @@
+```markdown
+---
+title: x
+---
+# Hi
+```

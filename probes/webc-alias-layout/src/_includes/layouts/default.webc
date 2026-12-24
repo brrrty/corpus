@@ -1,2 +1,0 @@
-<!doctype html>
-<html lang="en"><head><title>T</title></head><body><main @html="content"></main></body></html>
