@@ -9,6 +9,6 @@ module.exports = function (c) {
     }
     return posts;
   });
-  c.addCollection("again", (col) => col.getFilteredByTag("post").map((p) => { p.data.title += "?"; return p; }));
+  c.addCollection("again", (col) => col.getFilteredByTag("post").map((p) => { p.data.title += "+"; return p; }));
   return { dir: { input: "src" } };
 };
