@@ -70,6 +70,8 @@ jobs:
           out=_site
           if [ "$KIND" != eleventy ]; then
             out="$RUNNER_TEMP/out"
+            # As a site's own build writes: inside the project folder.
+            if [ "$KIND" = brrrty-insite ]; then out=_site; fi
             NODE_OPTIONS= "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" init --yes --dir . > "$RUNNER_TEMP/tl/init.log" 2>&1 || true
           fi
           (while sleep 2; do echo "$(date +%s.%1N) imgfiles=$(find "$out/img" _site/img -type f 2>/dev/null | sort -u | wc -l) $(head -1 /proc/stat)"; done >> "$TL_DIR/system.log") &
