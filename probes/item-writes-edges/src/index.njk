@@ -1,0 +1,5 @@
+---
+permalink: /index.html
+---
+{% for p in collections.w %}{{ p.data.title }} {{ p.data.n }} {{ p.data.comp }} {{ p.data.deep | js | safe }} {{ p.data.eleventyNavigation.key }}
+{% endfor %}{% for p in collections.all %}{{ p.data.title }},{% endfor %}
