@@ -1,0 +1,10 @@
+---
+pagination:
+  data: collections.posts
+  size: 1
+  alias: post
+  addAllPagesToCollections: true
+tags: paged
+permalink: /g/{{ post.fileSlug }}.txt
+---
+{{ collections.posts | at(post) }}{{ collections.posts | at(post.data.nextPost) }}{{ 'same' if post == collections.posts[pagination.pageNumber] }}

@@ -1,0 +1,1 @@
+{% for p in collections.posts | rest(collections.posts[0].data.related) %}{{ p.data.title }}{% endfor %}

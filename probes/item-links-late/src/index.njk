@@ -1,0 +1,1 @@
+{% for g in collections.paged %}{{ collections.posts | at(g.data.post) }}{{ g.templateContent | safe }};{% endfor %}{% for p in collections.posts %}{{ p.data.count }}{{ collections.posts | at(p.data.nextPost) }}{{ collections.again | at(p.data.prevPost) }}{{ p.data.nextPost.data.count }}{{ 'same' if p.data.nextPost.data.prevPost == p }};{% endfor %}

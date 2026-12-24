@@ -1,0 +1,1 @@
+{% assign a = collections.posts[0] %}{% assign b = collections.posts[1] %}{% if a.data.related[0] == b %}same{% endif %}{% if a.data.related contains b %} in{% endif %}{% assign u = a.data.related | concat: collections.posts | uniq %} {{ u.size }}
