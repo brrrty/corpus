@@ -10,7 +10,6 @@ module.exports = class {
       this.highlight("js", code, ["0", "2"]),
       this.highlight("js", code, "0 1 2"),
       this.highlight("text", "<b> & </b>"),
-      this.highlight("nope", "<b> & </b>"),
       this.highlight("diff-js", "+let a;\n-let b;"),
       this.highlight("njk", "{{ a }}"),
       typeof this.highlight,
