@@ -1,0 +1,4 @@
+{% for s in collections.snips %}{{ s.data.title }}:{{ s.data.prevPost.data.title }}:{{ s.data.nextPost.url }}|{% endfor %}
+{% for s in collections.zero %}{{ s.data.prevPost.data.title }},{% endfor %}
+{% for s in collections.all %}{{ s.data.nextPost.data.title }},{% endfor %}
+{{ collections.later | join("/") | safe }}
