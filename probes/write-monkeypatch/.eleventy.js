@@ -3,7 +3,7 @@ const fs = require("fs");
 
 module.exports = (config) => {
   config.on("beforeBuild", () => console.log("probe: beforeBuild"));
-  setImmediate(() => {
+  (() => {
     const found = require(require.resolve("@11ty/eleventy", { paths: [path.dirname(process.argv[1])] }));
     const Eleventy = found.default || found;
     const original = Eleventy.prototype.write;
@@ -16,6 +16,6 @@ module.exports = (config) => {
       }));
       return await original.apply(this, arguments);
     };
-  });
+  })();
   return { dir: { input: "./src/", output: "dist" } };
 };
