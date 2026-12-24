@@ -5,10 +5,9 @@ const { execFileSync } = require("child_process");
 module.exports = function (c) {
   for (const d of ["a", "a/sub", "b", "c"]) {
     fs.mkdirSync("src/" + d, { recursive: true });
-    fs.writeFileSync(`src/${d}/${d.split("/").pop()}.11tydata.js`, "module.exports = {};\n");
     for (let i = 1; i <= 6; i++) {
       // Uneven sizes, so that reads finish out of order.
-      const size = i === 1 ? 3000000 
+      const size = i === 1 ? 3000000 : i === 3 ? 200000 : 10;
       fs.writeFileSync(`src/${d}/p${i}.md`, `---\ntitle: x\n---\n${"a ".repeat(size / 2)}\n`);
     }
   }

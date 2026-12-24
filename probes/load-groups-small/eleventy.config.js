@@ -8,7 +8,7 @@ module.exports = function (c) {
     fs.writeFileSync(`src/${d}/${d.split("/").pop()}.11tydata.js`, "module.exports = {};\n");
     for (let i = 1; i <= 6; i++) {
       // Uneven sizes, so that reads finish out of order.
-      const size = i === 1 ? 40000 
+      const size = i === 1 ? 40000 : i === 3 ? 8000 : 200;
       fs.writeFileSync(`src/${d}/p${i}.md`, `---\ntitle: x\n---\n${"a ".repeat(size / 2)}\n`);
     }
   }
