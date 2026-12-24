@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { FENCES, load } = require('./pins.cjs');
 
-const env = load('node_modules');
+const env = load(require('path').resolve('node_modules'));
 for (const f of FENCES) env.PrismLoader(f);
 let s = 1;
 const rand = (n) => {
