@@ -1,0 +1,28 @@
+---js
+{
+  pagination: {
+    data: "rows",
+    size: 10,
+    alias: "out",
+    before: function (list) {
+      let failed = "no";
+      try { this.keepLang(list); } catch (e) { failed = e.constructor.name; }
+      const facts = [
+        this.keepLang(list, "en").map((e) => e.n).join(""),
+        failed,
+        this.seeThis(),
+        this.greet("x"),
+        this.wrap("body", "b"),
+        this.url("/a/"),
+        this.slugify("A b"),
+        ["page", "eleventy", "ctx", "keepLang", "greet", "wrap", "njkOnly", "liquidOnly", "later", "url", "slug", "slugify", "log", "get", "getAll", "getPreviousCollectionItem", "inputPathToUrl", "renderTransforms"].map((k) => k + ":" + typeof this[k]).join(" "),
+        typeof this.later("v").then,
+      ];
+      return facts;
+    },
+  },
+  permalink: "call.txt",
+}
+---
+{% for f in out %}{{ f | safe }}
+{% endfor %}
