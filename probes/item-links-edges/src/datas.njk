@@ -1,0 +1,4 @@
+---
+permalink: /datas.txt
+---
+{% for d in collections.datas %}{{ d.title }}{{ d.nextPost.data.title }}{{ d.siblings.length }},{% endfor %}

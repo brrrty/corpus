@@ -1,0 +1,4 @@
+---
+permalink: /deepkeys.txt
+---
+{% set s = collections.posts[0] %}{{ s.data.nextPost.data.prevPost.data.nextPost.data | keys }}/{{ s.data.nextPost.data.prevPost.data.nextPost.data.prevPost.data | keys }}

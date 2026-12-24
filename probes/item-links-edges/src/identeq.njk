@@ -1,0 +1,4 @@
+---
+permalink: /identeq.txt
+---
+{% for s in collections.posts %}{% for q in collections.posts %}{{ "=" if q == s.data.nextPost else "." }}{{ "=" if q === s.data.self else "." }}{% endfor %};{% endfor %}

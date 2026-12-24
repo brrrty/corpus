@@ -1,0 +1,4 @@
+---
+permalink: /keys.txt
+---
+{% for s in collections.posts %}{{ s.data | keys }};{{ s.data.nextPost.data | keys }}|{% endfor %}

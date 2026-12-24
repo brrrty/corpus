@@ -1,0 +1,4 @@
+---
+permalink: /ident.txt
+---
+{% for s in collections.posts %}{{ collections.posts | at(s.data.nextPost) }},{{ s | same(s.data.self) }},{{ s.data.siblings | at(s) }},{{ s.data.nextPost.data.prevPost | same(s) }};{% endfor %}

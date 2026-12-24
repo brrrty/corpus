@@ -1,0 +1,4 @@
+---
+permalink: /deepiter.txt
+---
+{% set s = collections.posts[0].data.nextPost.data.prevPost.data.nextPost.data.prevPost %}{% for k, v in s.data %}{% if k == "nav" or k == "self" or k == "title" %}{{ k }},{% endif %}{% endfor %}

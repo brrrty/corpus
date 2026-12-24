@@ -1,0 +1,4 @@
+---
+permalink: /nexts.txt
+---
+{% for p in collections.nexts %}{{ p.data.title }}{{ p.data.prevPost.data.title }}{{ collections.posts | at(p) }},{% endfor %}

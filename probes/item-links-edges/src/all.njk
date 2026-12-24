@@ -1,0 +1,4 @@
+---
+permalink: /all.txt
+---
+{% for s in collections.all %}{% if s.data.nextPost %}{{ s.data.title }}{{ s.data.nextPost.data.title }}{{ s.data.nextPost.data.page.url }}{% endif %}{% endfor %}{{ collections.t[0].data.prevPost.data.title }}

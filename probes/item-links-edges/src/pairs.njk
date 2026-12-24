@@ -1,0 +1,4 @@
+---
+permalink: /pairs.txt
+---
+{% for x in collections.pairs %}{{ x.p.data.title }}{{ x.next.data.title }}{{ x.p.data.nextPost | same(x.next) }},{% endfor %}

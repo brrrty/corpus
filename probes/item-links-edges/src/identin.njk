@@ -1,0 +1,4 @@
+---
+permalink: /identin.txt
+---
+{% for s in collections.posts %}{{ "in" if s.data.nextPost in collections.posts else "out" }}{% endfor %}

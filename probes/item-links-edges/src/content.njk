@@ -1,0 +1,4 @@
+---
+permalink: /content.txt
+---
+{% for s in collections.posts %}{{ s.data.title }}:{{ s.data.nextPost.templateContent | safe }}|{% endfor %}
