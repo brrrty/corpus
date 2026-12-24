@@ -1,7 +1,7 @@
 name: Diag
 
-# A diagnostic build of one site with Brrrty, with extra logging patched into its
-# plugin in node_modules. Runs only on Actions; the artifact is data.
+# One site built by 11ty and by Brrrty in jobs of their own, side by side, with a timeline of
+# every Node process. Runs only on Actions; the artifact is data.
 
 on:
   workflow_dispatch:
@@ -14,20 +14,28 @@ on:
         default: 39ce2706c2a48b99868dda2c41f881077f683b70
       node:
         default: "26"
+      kinds:
+        default: '["eleventy","brrrty","brrrty-nocheck","brrrty-prof"]'
 
 permissions:
   contents: read
 
 jobs:
   diag:
+    name: ${{ matrix.kind }}
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: ${{ fromJSON(inputs.kinds) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: corpus
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: startsWith(matrix.kind, 'brrrty')
         with:
           repository: brrrty/brrrty
           ref: ${{ inputs.brrrty_ref }}
@@ -36,33 +44,48 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ inputs.node }}
-      - name: Build brrrty
-        working-directory: brrrty
-        run: cargo build --release --locked -p brrrty
-      - name: Site, patched plugin, build
+      - name: Build brrrty and install the site
         env:
           REPO: ${{ inputs.repo }}
           SHA: ${{ inputs.commit }}
+          KIND: ${{ matrix.kind }}
         run: |
-          git init -q site && cd site
-          git fetch -q --depth 1 "https://github.com/$REPO.git" "$SHA" && git checkout -q FETCH_HEAD
-          npm ci --no-audit --no-fund > "$RUNNER_TEMP/install.log" 2>&1
-          node "$GITHUB_WORKSPACE/corpus/diag/patch-pack11ty.mjs" node_modules/eleventy-plugin-pack11ty/_11ty/assets.js
-          "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" init --yes --dir . > "$RUNNER_TEMP/init.log" 2>&1 || true
-          SOURCE_DATE_EPOCH=1700000000 "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" build --quiet --output "$RUNNER_TEMP/out" > "$RUNNER_TEMP/build.log" 2>&1 || echo "exit=$?" >> "$RUNNER_TEMP/build.log"
-          grep -c DIAG "$RUNNER_TEMP/build.log" || true
-          rm -rf _site
-          npx @11ty/eleventy > "$RUNNER_TEMP/11ty.log" 2>&1 || echo "exit=$?" >> "$RUNNER_TEMP/11ty.log"
-          find _site -path '*11tydata*' > "$RUNNER_TEMP/11ty-11tydata-files.txt" 2>&1 || true
-          for f in $(find _site -path '*11tydata*' -type f | head -3); do echo "== $f" >> "$RUNNER_TEMP/11ty-11tydata-files.txt"; head -c 300 "$f" >> "$RUNNER_TEMP/11ty-11tydata-files.txt"; done
-          ls "$RUNNER_TEMP/out/assets/sass" 2>&1 | head -40 || true
+          (
+            git init -q site && cd site
+            git fetch -q --depth 1 "https://github.com/$REPO.git" "$SHA" && git checkout -q FETCH_HEAD
+            npm ci --no-audit --no-fund > "$RUNNER_TEMP/install.log" 2>&1
+          ) &
+          site=$!
+          case "$KIND" in brrrty*) (cd brrrty && cargo build --release --locked -p brrrty) ;; esac
+          wait $site
+      - name: Build the site
+        env:
+          KIND: ${{ matrix.kind }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/tl"
+          export TL_DIR="$RUNNER_TEMP/tl" PROF_DIR="$RUNNER_TEMP/tl" ELEVENTY_RUN_MODE=build
+          cd site
+          export NODE_OPTIONS="--require $GITHUB_WORKSPACE/corpus/diag/timeline.cjs"
+          if [ "$KIND" = brrrty-prof ]; then NODE_OPTIONS="$NODE_OPTIONS --require $GITHUB_WORKSPACE/corpus/prof.cjs"; fi
+          out=_site
+          if [ "$KIND" != eleventy ]; then
+            out="$RUNNER_TEMP/out"
+            NODE_OPTIONS= "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" init --yes --dir . > "$RUNNER_TEMP/tl/init.log" 2>&1 || true
+          fi
+          (while sleep 2; do echo "$(date +%s.%1N) imgfiles=$(find "$out/img" _site/img -type f 2>/dev/null | sort -u | wc -l) $(head -1 /proc/stat)"; done >> "$TL_DIR/system.log") &
+          poll=$!
+          date +%s.%1N > "$TL_DIR/start.txt"
+          s=$(date +%s%N)
+          case "$KIND" in
+            eleventy) npx @11ty/eleventy > "$TL_DIR/build.log" 2>&1 || echo "exit=$?" >> "$TL_DIR/build.log" ;;
+            brrrty-nocheck) BRRRTY_JS_TRACE=1 SOURCE_DATE_EPOCH=1700000000 "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" build --quiet --no-order-check --output "$out" > "$TL_DIR/build.log" 2>&1 || echo "exit=$?" >> "$TL_DIR/build.log" ;;
+            *) BRRRTY_JS_TRACE=1 SOURCE_DATE_EPOCH=1700000000 "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" build --quiet --output "$out" > "$TL_DIR/build.log" 2>&1 || echo "exit=$?" >> "$TL_DIR/build.log" ;;
+          esac
+          echo "$KIND $(( ($(date +%s%N) - s) / 1000000 )) ms, $(find "$out" -type f | wc -l) files" | tee "$TL_DIR/time.txt"
+          kill $poll || true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: diag
-          path: |
-            ${{ runner.temp }}/build.log
-            ${{ runner.temp }}/init.log
-            ${{ runner.temp }}/11ty.log
-            ${{ runner.temp }}/11ty-11tydata-files.txt
+          name: diag-${{ matrix.kind }}
+          path: ${{ runner.temp }}/tl
           retention-days: 1
