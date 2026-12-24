@@ -25,6 +25,10 @@ on:
         description: Set BRRRTY_JS_TRACE=1 for every Brrrty run (phase and request costs in the logs)
         type: boolean
         default: false
+      trace_only:
+        description: Set BRRRTY_JS_TRACE=1 but leave Node alone (no wrapper, no samples), so the worker runs as it does untraced
+        type: boolean
+        default: false
       sample_after:
         description: With trace, seconds into Brrrty's build before the five CPU profiles start
         default: "138"
@@ -133,9 +137,13 @@ jobs:
           REPO: ${{ matrix.repo }}
           CORPUS_KEEP_REFERENCE: claude-plugin-getting-started
           TRACE: ${{ inputs.trace && '1' || '' }}
+          TRACE_ONLY: ${{ inputs.trace_only && '1' || '' }}
           SAMPLE_AFTER: ${{ inputs.sample_after || '138' }}
           TIME_LIMIT: ${{ inputs.time_limit || '2100' }}
         run: |
+          if [ -n "$TRACE_ONLY" ]; then
+            export BRRRTY_JS_TRACE=1
+          fi
           if [ -n "$TRACE" ]; then
             export BRRRTY_JS_TRACE=1
             # A build that never ends: sample where brrrty is, three times.
