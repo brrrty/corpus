@@ -1,0 +1,9 @@
+---
+permalink: /index.txt
+---
+{% for p in collections.posts %}{{ p | known }}{{ p | kept }}{{ p.data.nextPost | known }}{{ p | sibs }}{{ p.data.info.place[1] | known }},{% endfor %}
+{% for p in collections.all %}{{ p | known }},{% endfor %}
+{% for p in collections.posts %}{% set q = p.data.title | mine %}{{ q.data.n }}{{ q.data.count }}{{ q.data.nextPost.url }}{{ "same" if q == p else "other" }},{% endfor %}
+{% for p in collections.posts | nexts %}{{ p.data.n }}{{ p in collections.posts }}{{ p.templateContent | safe | length > 0 }},{% endfor %}
+{{ 0 | late }}{{ 2 | late }}
+{{ collections.later | join(",") }}

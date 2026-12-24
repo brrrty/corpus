@@ -1,0 +1,8 @@
+---
+pagination:
+  data: collections.posts
+  size: 1
+  alias: post
+permalink: /g/{{ post.fileSlug }}.txt
+---
+{{ post | known }}{{ pagination.items[0] | known }}{{ post.data.nextPost | known }}
