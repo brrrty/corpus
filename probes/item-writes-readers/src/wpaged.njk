@@ -1,0 +1,7 @@
+---
+pagination:
+  data: collections.w
+  size: 2
+permalink: "/w/{{ pagination.pageNumber }}-{{ pagination.items[0].data.title }}.html"
+---
+{% for p in pagination.items %}{{ p.data.title }} {{ p.templateContent | safe }};{% endfor %}
