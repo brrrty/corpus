@@ -1,0 +1,15 @@
+---js
+{
+  pagination: {
+    data: "rows",
+    size: 10,
+    alias: "out",
+    before: function (list) {
+      return [`size=${typeof this.size} data=${typeof this.data} keepLang=${typeof this.keepLang}`, Object.keys(this).join(" ")];
+    },
+  },
+  permalink: "o.txt",
+}
+---
+{% for f in out %}{{ f | safe }}
+{% endfor %}
