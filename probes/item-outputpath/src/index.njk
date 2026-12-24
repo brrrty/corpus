@@ -1,0 +1,7 @@
+---
+permalink: /index.html
+---
+{% for p in collections.moved %}{{ p.outputPath }} {{ p.url }} {{ p.data.permalink }} {{ p.data.categories | join(",") }} {{ p.page.outputPath }}
+{% endfor %}{% for p in collections.all %}{{ p.inputPath }}={{ p.outputPath }};{% endfor %}
+{{ collections.seen | join("\n") | safe }}
+{{ collections.cats | join(",") }}

@@ -1,0 +1,8 @@
+---
+pagination:
+  data: collections.moved
+  size: 1
+  alias: post
+permalink: /p/{{ post.fileSlug }}.txt
+---
+{{ post.outputPath }} {{ post.data.categories | join(",") }}
