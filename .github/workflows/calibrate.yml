@@ -39,32 +39,23 @@ jobs:
           mkdir -p "$RUNNER_TEMP/tool"
           (cd "$RUNNER_TEMP/tool" && npm init -y >/dev/null && npm install --no-audit --no-fund @11ty/eleventy@3.1.8)
           cargo build --release --locked -p brrrty
-      - name: Trace one site's engine calls
+      - name: Build the same sites many times
         env:
           ARGS: ${{ inputs.args }}
+          SITES: ${{ inputs.costs }}
         run: |
           export ELEVENTY_DIR="$RUNNER_TEMP/tool/node_modules/@11ty/eleventy"
           dir=crates/brrrty-core/tools/order-calibration
           read -r _ seed flags <<< "$ARGS"
-          for i in 0 1 2; do
-            python3 "$dir/gen_site.py" "$RUNNER_TEMP/trace$i" $((seed * 1000 + i)) $flags
-            echo "== site $i"
-            for run in 1 2 3; do node "$dir/events.mjs" "$RUNNER_TEMP/trace$i/site" -v > "$RUNNER_TEMP/trace$i/run$run.txt" || true; done
-            cat "$RUNNER_TEMP/trace$i/run1.txt"
-            cmp -s "$RUNNER_TEMP/trace$i/run1.txt" "$RUNNER_TEMP/trace$i/run2.txt" && cmp -s "$RUNNER_TEMP/trace$i/run1.txt" "$RUNNER_TEMP/trace$i/run3.txt" && echo "site $i: 3 runs identical" || echo "site $i: runs differ"
+          for i in $SITES; do
+            w="$RUNNER_TEMP/s$i"
+            python3 "$dir/gen_site.py" "$w" $((seed * 1000 + i)) $flags
+            cd "$w/site"
+            "$GITHUB_WORKSPACE/target/release/brrrty" --input . --output "$w/b" >/dev/null 2>&1 || true
+            echo "SITE $i brrrty $(cat "$w/b/inputs.txt" "$w/b/keys.txt" | md5sum | cut -c1-8) $(cat "$w/b/inputs.txt")"
+            for run in $(seq 20); do
+              rm -rf "$w/o"; node "$ELEVENTY_DIR/cmd.cjs" --input=. "--output=$w/o" >/dev/null 2>&1 || true
+              echo "$(cat "$w/o/inputs.txt" "$w/o/keys.txt" | md5sum | cut -c1-8) $(cat "$w/o/inputs.txt")"
+            done | sort | uniq -c | sort -rn | sed "s/^/SITE $i 11ty /"
+            cd "$GITHUB_WORKSPACE"
           done
-      - name: Calibrate
-        env:
-          ARGS: ${{ inputs.args }}
-          COSTS: ${{ inputs.costs }}
-        run: |
-          export ELEVENTY_DIR="$RUNNER_TEMP/tool/node_modules/@11ty/eleventy"
-          export BRRRTY="$PWD/target/release/brrrty"
-          status=0
-          for cost in $COSTS; do
-            echo "== EXT_COST=$cost"
-            EXT_COST="$cost" python3 crates/brrrty-core/tools/order-calibration/calibrate.py $ARGS > "$RUNNER_TEMP/cal-$cost.txt" 2>&1 || status=1
-            tail -n 1 "$RUNNER_TEMP/cal-$cost.txt"
-            head -c 6000 "$RUNNER_TEMP/cal-$cost.txt"
-          done
-          exit $status
