@@ -11,8 +11,11 @@ on:
       version:
         description: "@11ty/eleventy version"
         default: 3.1.8
+      node:
+        description: "Node major"
+        default: "22"
       probe:
-        description: Only this directory under probes/; empty runs all
+        description: Only directories under probes/ that start with this; empty runs all
         default: ""
 
 permissions:
@@ -28,7 +31,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "22"
+          node-version: ${{ inputs.node }}
       - name: Install 11ty
         env:
           VERSION: ${{ inputs.version }}
@@ -47,7 +50,7 @@ jobs:
           [ -f "$CMD" ] || CMD="$RUNNER_TEMP/tool/node_modules/@11ty/eleventy/cmd.js"
           for d in probes/*/; do
             name=$(basename "$d")
-            if [ -n "$ONLY" ] && [ "$ONLY" != "$name" ]; then continue; fi
+            if [ -n "$ONLY" ] && [[ "$name" != "$ONLY"* ]]; then continue; fi
             work="$RUNNER_TEMP/work/$name"
             mkdir -p "$work"
             cp -r "$d". "$work"/
