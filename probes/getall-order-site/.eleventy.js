@@ -1,4 +1,14 @@
-module.exports = function (eleventyConfig) {
+// Logs the order 11ty adds templates to its map.
+const path = require("path");
+const { pathToFileURL } = require("url");
+module.exports = async function (eleventyConfig) {
+  const src = path.join(path.dirname(process.argv[1]), "src/TemplateMap.js");
+  const TemplateMap = (await import(pathToFileURL(src))).default;
+  const add = TemplateMap.prototype.add;
+  TemplateMap.prototype.add = async function (t) {
+    await add.call(this, t);
+    if (t) console.log("added", t.inputPath);
+  };
   eleventyConfig.addPreprocessor("hide", "*", (data) => {
     if (data.hide) return false;
   });
