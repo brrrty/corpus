@@ -44,20 +44,24 @@ jobs:
           mkdir -p "$RUNNER_TEMP/tool"
           (cd "$RUNNER_TEMP/tool" && npm init -y >/dev/null && npm install --no-audit --no-fund "@11ty/eleventy@$VERSION")
           cargo build --release --locked -p brrrty
-      - name: Trace one site's engine calls
+      - name: Trace every site's engine calls
         env:
           ARGS: ${{ inputs.args }}
         run: |
           export ELEVENTY_DIR="$RUNNER_TEMP/tool/node_modules/@11ty/eleventy"
           dir=crates/brrrty-core/tools/order-calibration
-          read -r _ seed flags <<< "$ARGS"
-          for i in 0 1 2; do
+          read -r sites seed flags <<< "$ARGS"
+          mkdir -p "$RUNNER_TEMP/traces"
+          for ((i = 0; i < sites; i++)); do
             python3 "$dir/gen_site.py" "$RUNNER_TEMP/trace$i" $((seed * 1000 + i)) $flags
-            echo "== site $i"
-            for run in 1 2 3; do node "$dir/events.mjs" "$RUNNER_TEMP/trace$i/site" -v > "$RUNNER_TEMP/trace$i/run$run.txt" || true; done
-            cat "$RUNNER_TEMP/trace$i/run1.txt"
-            cmp -s "$RUNNER_TEMP/trace$i/run1.txt" "$RUNNER_TEMP/trace$i/run2.txt" && cmp -s "$RUNNER_TEMP/trace$i/run1.txt" "$RUNNER_TEMP/trace$i/run3.txt" && echo "site $i: 3 runs identical" || echo "site $i: runs differ"
+            node "$dir/events.mjs" "$RUNNER_TEMP/trace$i/site" -v > "$RUNNER_TEMP/traces/s$i.txt" 2>&1 || true
           done
+          head -c 3000 "$RUNNER_TEMP/traces/s0.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: traces
+          path: ${{ runner.temp }}/traces
+          retention-days: 3
       - name: Calibrate
         env:
           ARGS: ${{ inputs.args }}
