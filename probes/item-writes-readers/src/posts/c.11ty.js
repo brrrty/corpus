@@ -1,1 +1,0 @@
-module.exports = { data: { title: "C", tags: "post", date: "2020-01-03" }, render(d) { return `${d.title} ${d.n} ${d.permalink} ${d.page.outputPath} ${d.collections.w.map((p) => p.data.title)} ${this.page.url}`; } };

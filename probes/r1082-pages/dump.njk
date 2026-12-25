@@ -1,6 +1,0 @@
----
-permalink: /dump.txt
-eleventyExcludeFromCollections: true
----
-{% for i in collections.all | sort(false, false, "url") %}{{ i.url }} ex=[{{ i.data.ex }}] pe=[{{ i.data.page.excerpt }}] n=[{{ i.data.a | dump | safe }}] c=[{{ i.content }}]
-{% endfor %}
