@@ -1,0 +1,4 @@
+---
+permalink: /philip/
+---
+hi
