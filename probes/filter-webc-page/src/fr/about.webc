@@ -1,6 +1,5 @@
 <p @text="locale_url('/about/')"></p>
-<p @text="htmlBaseUrl('x', 'https://x.org/')"></p>
-<p @text="webc.helpers.locale_url('/about/')"></p>
 <p @text="webc.helpers.htmlBaseUrl('x', 'https://x.org/')"></p>
+<p @text="['/about/'].map((u) => locale_url(u)).join()"></p>
 <my-card></my-card>
 <my-card page="attr"></my-card>
