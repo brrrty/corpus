@@ -1,4 +1,4 @@
-module.exports = (c) => {
+export default (c) => {
   c.addCollection("moved", (col) => {
     for (const p of col.getFilteredByGlob("src/posts/*.md")) p.outputPath = "./_site/moved";
     return [];
