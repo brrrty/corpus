@@ -1,0 +1,4 @@
+---
+permalink: /i.txt
+---
+{% for p in collections.one %}{{ p.data.related.count }}:{% for r in p.data.related.items %}{{ r.data.title }}{% endfor %},{% endfor %}
