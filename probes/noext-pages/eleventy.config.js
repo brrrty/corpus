@@ -1,1 +1,1 @@
-export default () => ({ dir: { input: "src" } });
+module.exports = () => ({ dir: { input: "src" } });
