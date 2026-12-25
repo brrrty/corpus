@@ -17,6 +17,9 @@ on:
         default: "25"
       node:
         default: "26"
+      eleventy:
+        description: "@11ty/eleventy version to measure"
+        default: "3.1.8"
 
 permissions:
   contents: read
@@ -35,9 +38,11 @@ jobs:
         with:
           node-version: ${{ inputs.node }}
       - name: Install 11ty and build Brrrty
+        env:
+          VERSION: ${{ inputs.eleventy }}
         run: |
           mkdir -p "$RUNNER_TEMP/tool"
-          (cd "$RUNNER_TEMP/tool" && npm init -y >/dev/null && npm install --no-audit --no-fund @11ty/eleventy@3.1.8)
+          (cd "$RUNNER_TEMP/tool" && npm init -y >/dev/null && npm install --no-audit --no-fund "@11ty/eleventy@$VERSION")
           cargo build --release --locked -p brrrty
       - name: Trace one site's engine calls
         env:
