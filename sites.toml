@@ -1,6 +1,7 @@
 # Brrrty test corpus: public 11ty sites, each pinned to the commit run 3 built.
 # Read by `cargo xtask corpus --list` in brrrty/brrrty. Site code never lives here.
-# `node` is the Node major the site asks for (.nvmrc), set up per CI job.
+# `node` is the Node major the site asks for (.nvmrc or its deploy workflow),
+# set up per CI job.
 
 [[site]]
 repo = "nhoizey/activites.nicolas-hoizey.com"
@@ -60,7 +61,7 @@ node = "24"
 repo = "dogwonder/seasonal.today"
 license = "MIT"
 commit = "d02b381291a2440c4f0da953dcc0cb9888c21506"
-node = "24"
+node = "20"
 
 [[site]]
 repo = "benjifs/benji"

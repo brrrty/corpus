@@ -1,0 +1,16 @@
+{% extends "layouts/base.njk" %}
+{% block content %}
+<ul>
+	{% set n = 0 %}
+	{% for box in boxes  %}
+		{% for month in box.during %}
+			{% if month == title %}
+				{% set found = box.name %}
+				{% set n = n + 1 %}
+				{% include "item.njk" %}
+			{% endif %}
+		{% endfor %}
+	{% endfor %}
+	</ul>
+n=[{{ n }}] type=[{{ boxes.length }}] isArray=[{{ boxes[0].name }}] this=[{{ thisMonth }}]
+{% endblock %}
