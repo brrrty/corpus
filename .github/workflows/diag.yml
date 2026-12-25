@@ -47,15 +47,8 @@ jobs:
           git init -q site && cd site
           git fetch -q --depth 1 "https://github.com/$REPO.git" "$SHA" && git checkout -q FETCH_HEAD
           npm ci --no-audit --no-fund > "$RUNNER_TEMP/install.log" 2>&1
-          node "$GITHUB_WORKSPACE/corpus/diag/patch-pack11ty.mjs" node_modules/eleventy-plugin-pack11ty/_11ty/assets.js
           "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" init --yes --dir . > "$RUNNER_TEMP/init.log" 2>&1 || true
-          SOURCE_DATE_EPOCH=1700000000 "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" build --quiet --output "$RUNNER_TEMP/out" > "$RUNNER_TEMP/build.log" 2>&1 || echo "exit=$?" >> "$RUNNER_TEMP/build.log"
-          grep -c DIAG "$RUNNER_TEMP/build.log" || true
-          rm -rf _site
-          npx @11ty/eleventy > "$RUNNER_TEMP/11ty.log" 2>&1 || echo "exit=$?" >> "$RUNNER_TEMP/11ty.log"
-          find _site -path '*11tydata*' > "$RUNNER_TEMP/11ty-11tydata-files.txt" 2>&1 || true
-          for f in $(find _site -path '*11tydata*' -type f | head -3); do echo "== $f" >> "$RUNNER_TEMP/11ty-11tydata-files.txt"; head -c 300 "$f" >> "$RUNNER_TEMP/11ty-11tydata-files.txt"; done
-          ls "$RUNNER_TEMP/out/assets/sass" 2>&1 | head -40 || true
+          BRRRTY_JS_TRACE=1 SOURCE_DATE_EPOCH=1700000000 "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" build --output "$RUNNER_TEMP/out" > "$RUNNER_TEMP/build.log" 2>&1 || echo "exit=$?" >> "$RUNNER_TEMP/build.log"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
