@@ -1,0 +1,6 @@
+---
+permalink: /raw.txt
+eleventyExcludeFromCollections: true
+---
+{% for i in collections.all | sort(false, false, "url") %}{{ i.url }} [{{ i.rawInput }}]
+{% endfor %}
