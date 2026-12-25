@@ -11,3 +11,4 @@ locale_links_arg={{ "/en/about/" |> locale_links |> JSON.stringify }}
 log={{ "x" |> log }}
 item={{ collections.all |> getCollectionItem |> JSON.stringify(["url"]) }}
 inputpath={{ "./src/en/about.vto" |> inputPathToUrl }}
+htmlbase={{ "x" |> htmlBaseUrl("https://x.org/") }}
