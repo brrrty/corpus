@@ -1,0 +1,6 @@
+---
+permalink: all.txt
+eleventyExcludeFromCollections: true
+---
+{% for i in collections.all %}{{ i.inputPath }} {{ i.url }} {{ i.outputPath }} {{ i.page.url }}
+{% endfor %}
