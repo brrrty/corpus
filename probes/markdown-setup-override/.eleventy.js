@@ -10,6 +10,7 @@ class Library {
 const library = new Library();
 module.exports = (c) => {
   c.setLibrary("md", library);
-  c.amendLibrary("md", (md) => { md.amended++; });
+  // 11ty 1.x has no amendLibrary.
+  if (c.amendLibrary) c.amendLibrary("md", (md) => { md.amended++; });
   c.addFilter("markdown", (text) => library.render(text));
 };
