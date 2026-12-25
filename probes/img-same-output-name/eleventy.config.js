@@ -40,7 +40,7 @@ async function measure() {
     await source(`${src}/one/photo.jpg`, a, [190, 20, 20]);
     await source(`${src}/two/photo.jpg`, b, [20, 20, 190]);
     for (const [page, dir] of [["a", "one"], ["b", "two"]]) {
-      fs.writeFileSync(`${src}/${page}.html`, `<img src="/${dir}/photo.jpg" alt="">\n`);
+      fs.writeFileSync(`${src}/${page}.html`, `<img src="/${dir}/photo.jpg" alt="" sizes="100vw">\n`);
     }
     const tally = Object.fromEntries(FILES.map((f) => [f, {}]));
     for (let run = 0; run < RUNS; run++) {
