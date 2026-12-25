@@ -1,0 +1,5 @@
+---
+permalink: /t.txt
+eleventyExcludeFromCollections: true
+---
+{% for k, v in collections %}{{ k | dump | safe }}={{ v | length }};{% endfor %}
