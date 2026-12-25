@@ -1,0 +1,4 @@
+---
+permalink: /en/about.html
+---
+<a href="/en/about">a</a> {{ page.url | locale_url("fr") }} {% for l in page.url | locale_links %}{{ l.url }} {{ l.lang }}{% endfor %}

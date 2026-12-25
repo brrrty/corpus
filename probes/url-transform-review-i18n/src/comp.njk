@@ -1,0 +1,7 @@
+---
+name: c
+eleventyComputed:
+  permalink: "/comp/{{ name }}.html"
+  copy: "{{ page.url }}|{{ page.outputPath }}"
+---
+{{ copy }} {{ page.url }}

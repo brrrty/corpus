@@ -1,0 +1,6 @@
+---
+permalink: by.txt
+eleventyExcludeFromCollections: true
+---
+{% for i in collections.byUrl %}{{ i.url }}
+{% endfor %}{{ (collections.all | getNextCollectionItem(collections.all[0])).url }}

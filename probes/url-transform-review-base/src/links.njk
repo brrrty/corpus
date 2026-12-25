@@ -1,0 +1,7 @@
+---
+permalink: links.html
+eleventyComputed:
+  u: "computed {{ page.url }}"
+---
+{{ u }} {{ "/en/about" | url }} {{ "src/en/about.njk" | inputPathToUrl }}
+<a href="src/en/about.njk">x</a> <a href="ext.njk">y</a> <a href="fn.11ty.js">z</a>
