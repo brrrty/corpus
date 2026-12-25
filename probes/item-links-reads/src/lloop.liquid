@@ -1,4 +1,0 @@
----
-permalink: /lloop.txt
----
-{% for kv in collections.posts[0].data %}{% if kv[0] == "nextPost" %}{{ kv[0] }}={{ kv[1].data.title }}{% endif %}{% endfor %}/{{ collections.posts[0].data.near.first.data.title }}{{ collections.posts[0].data.near.size }}{{ collections.posts[0].data["nextPost"].url }}

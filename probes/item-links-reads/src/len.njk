@@ -1,0 +1,4 @@
+---
+permalink: /len.txt
+---
+{% set d = collections.posts[0].data.near %}{{ d.length }}{% for p in d %}{{ loop.index }}{{ p.data.nextPost.data.near.length }}{{ p.data.nextPost.data.near[1].url }}{% endfor %}{% if collections.posts[0].data.nextPost == collections.posts[1] %}eq{% endif %}{% if collections.posts[0].data.nextPost.data == collections.posts[1].data %}eqd{% endif %}

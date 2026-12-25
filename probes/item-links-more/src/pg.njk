@@ -1,0 +1,7 @@
+---
+pagination:
+  data: collections.b
+  size: 2
+permalink: /pg{{ pagination.pageNumber }}.txt
+---
+{% for p in pagination.items %}{{ p | pos }}{{ p.data.nextPost | pos }}{{ p.data.nextPost.data.related.count }};{% endfor %}

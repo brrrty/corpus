@@ -1,0 +1,4 @@
+---
+permalink: /lists.txt
+---
+{% for p in collections.a %}{{ p.data.title }}>{{ p.data.nextPost.data.title }}:{{ p | pos }}{{ p | mpos }}{{ p.data | dpos }}{{ p.data.nextPost | pos }};{% endfor %}/{% for p in collections.b %}{{ p.data.title }}{{ p.data.related.count }}{{ p.data.related.items.length }};{% endfor %}/{% for p in collections.c %}{{ p.data.title }}{{ p | pos }}{{ p.data.comp }}{{ p.data.nextPost.data.comp }};{% endfor %}

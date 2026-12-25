@@ -1,0 +1,4 @@
+---
+permalink: /kept.txt
+---
+{{ 0 | ktitle }},{{ 1 | ktitle }},{{ 2 | ktitle }}/{{ (0 | keptOf).data.title }}{{ (2 | keptOf).data.nextPost.url }}{{ (1 | keptOf) == collections.a[1] }}/{{ collections.a[0] | relkeys }}
