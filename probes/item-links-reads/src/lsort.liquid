@@ -1,0 +1,4 @@
+---
+permalink: /lsort.txt
+---
+{% assign s = collections.posts | sort: "data.nextPost.data.title" %}{% for p in s %}{{ p.data.title }}{% endfor %}/{% assign g = collections.posts | group_by: "data.nextPost.data.title" %}{% for x in g %}{{ x.name }}:{{ x.items.size }};{% endfor %}/{% assign f = collections.posts | find: "data.nextPost.data.title", "C" %}{{ f.data.title }}/{% assign u = collections.posts | map: "data" | map: "nextPost" | compact %}{{ u.size }}

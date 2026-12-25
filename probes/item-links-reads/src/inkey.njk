@@ -1,0 +1,4 @@
+---
+permalink: /inkey.txt
+---
+{{ "y" if "nextPost" in collections.posts[0].data else "n" }}{{ collections.posts[0].data.near | first | title }}{{ collections.posts[0].data.near | last | title }}{{ collections.posts[0].data.near | length }}

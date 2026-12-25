@@ -1,0 +1,4 @@
+---
+permalink: /selectattr.txt
+---
+{% for p in collections.posts | selectattr("data.nextPost") %}{{ p.data.title }}{% endfor %}/{{ collections.posts | length }}

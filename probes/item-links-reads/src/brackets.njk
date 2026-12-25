@@ -1,0 +1,4 @@
+---
+permalink: /brackets.txt
+---
+{% set k = "nextPost" %}{{ collections.posts[0].data[k].data.title }}{{ collections.posts[0]["data"]["nextPost"]["url"] }}{% set d = collections.posts[0].data %}{{ d.nextPost.data.title }}{{ d.nextPost | title }}{% macro m(x) %}{{ x.nextPost.data.title }}{% endmacro %}{{ m(d) }}

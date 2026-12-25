@@ -1,0 +1,4 @@
+---
+permalink: /lmap.txt
+---
+{% assign n = collections.posts | map: "data" | map: "nextPost" %}{% for p in n %}{{ p.data.title }},{% endfor %}/{% assign m = collections.posts | map: "data.nextPost.data.title" %}{{ m | join: "," }}

@@ -1,0 +1,4 @@
+---
+permalink: /sortattr.txt
+---
+{% for p in collections.posts | sort(true, false, "data.nextPost.data.title") %}{{ p.data.title }}{% endfor %}

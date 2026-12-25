@@ -1,0 +1,4 @@
+---
+permalink: /loop.txt
+---
+{% for k, v in collections.posts[0].data %}{% if k == "nextPost" or k == "near" %}{{ k }}={{ v.data.title }}{{ v.length }};{% endif %}{% endfor %}

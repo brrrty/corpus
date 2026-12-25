@@ -1,0 +1,4 @@
+---
+permalink: /sum.txt
+---
+{{ collections.posts[0].data.near | join(",", "url") }}{% for p in collections.posts[0].data.near | reverse %}{{ p.data.title }}{% endfor %}{% for b in collections.posts[0].data.near | batch(1) %}{{ b[0].data.title }}{% endfor %}

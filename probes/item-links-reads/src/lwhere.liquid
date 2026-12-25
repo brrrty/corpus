@@ -1,0 +1,4 @@
+---
+permalink: /lwhere.txt
+---
+{% assign n = collections.posts | where: "data.nextPost.data.title", "B" %}{% for p in n %}{{ p.data.title }},{% endfor %}/{% assign e = collections.posts | where: "data.nextPost" %}{{ e.size }}/{% assign d = collections.posts | map: "data" | where: "nextPost" %}{{ d.size }}

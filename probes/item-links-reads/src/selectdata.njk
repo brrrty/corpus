@@ -1,0 +1,4 @@
+---
+permalink: /selectdata.txt
+---
+{% set ds = [collections.posts[0].data, collections.posts[2].data] %}{% for d in ds | selectattr("nextPost") %}{{ d.title }}{% endfor %}/{% for d in ds | rejectattr("nextPost") %}{{ d.title }}{% endfor %}/{% for k, v in ds | groupby("nextPost.data.title") %}{{ k }};{% endfor %}/{% for k, v in ds | groupby("prevPost.url") %}{{ k }};{% endfor %}

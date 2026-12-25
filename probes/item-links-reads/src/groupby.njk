@@ -1,0 +1,4 @@
+---
+permalink: /groupby.txt
+---
+{% for k, v in collections.posts | groupby("data.nextPost.data.title") %}{{ k }}:{{ v.length }};{% endfor %}
