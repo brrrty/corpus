@@ -15,11 +15,6 @@ export default function (eleventyConfig) {
     add("sprites", this.page.url);
     return "";
   });
-  eleventyConfig.htmlTransformer.addPosthtmlPlugin("html", (context) => (tree) => {
-    add("sprites", context.url, '<symbol id="posthtml"></symbol>');
-    add("early", context.url, "<i>posthtml</i>");
-    return tree;
-  });
   eleventyConfig.addTransform("adds", function (content) {
     add("sprites", this.page.url, '<symbol id="transform"></symbol>');
     add("early", this.page.url, "<i>transform</i>");
