@@ -1,0 +1,10 @@
+<b @text="tell('name')"></b>
+<b @text="page.url"></b>
+<b @text="locale_url('/about/')"></b>
+<b @text="webc.helpers.htmlBaseUrl('x', 'https://x.org/')"></b>
+<b @text="viaThis('x')"></b>
+<b @text="later('later')"></b>
+<a :href="locale_url('/about/')">a</a>
+<u webc:for="n of [1, 2]" @text="tell(n)"></u>
+<my-card></my-card>
+<main @raw="content"></main>
