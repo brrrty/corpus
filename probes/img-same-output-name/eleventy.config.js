@@ -46,7 +46,12 @@ async function measure() {
     for (let run = 0; run < RUNS; run++) {
       const out = `out/${name}`;
       fs.rmSync(out, { recursive: true, force: true });
-      execFileSync(process.execPath, [process.argv[1]], { env: { ...process.env, PROBE_CASE: name }, stdio: "ignore" });
+      try {
+        execFileSync(process.execPath, [process.argv[1]], { env: { ...process.env, PROBE_CASE: name }, stdio: "pipe" });
+      } catch (e) {
+        console.log(String(e.stdout), String(e.stderr));
+        throw e;
+      }
       for (const f of FILES) {
         const w = await winner(`${out}/img/${f}`);
         tally[f][w] = (tally[f][w] || 0) + 1;
