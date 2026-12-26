@@ -1,0 +1,1 @@
+module.exports = { permalink: (data) => "perm/" + data.page.fileSlug + "/", data: 1 };
