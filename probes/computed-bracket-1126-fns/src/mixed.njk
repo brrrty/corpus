@@ -1,0 +1,15 @@
+---js
+{
+  eleventyExcludeFromCollections: true,
+  pagination: { data: "collections.cats", size: 1, alias: "cat" },
+  permalink: "mixed/{{ cat }}.txt",
+  eleventyComputed: {
+    k: (d) => Object.keys(d.collections).join(","),
+    s: "{{ collections['Red'] | length }}{{ collections['posts'] | length }}",
+    late: (d) => d.collections.posts.length,
+  },
+}
+---
+k={{ k }}
+s={{ s }}
+late={{ late }}
