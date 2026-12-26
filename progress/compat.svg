@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="490" viewBox="0 0 760 490" role="img" aria-label="Brrrty corpus compatibility: 110 of 144 sites byte-identical">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="490" viewBox="0 0 760 490" role="img" aria-label="Brrrty corpus compatibility: 112 of 145 sites byte-identical">
 <style>svg{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}.bg{fill:#fcfcfb}.t1{fill:#1f1f1e}.t2{fill:#5e5d59}.grid{stroke:#e4e3df}.s0{fill:#86b6ef}.s1{fill:#5598e7}.s2{fill:#2a78d6}.s3{fill:#1c5cab}.s4{fill:#0d366b}@media (prefers-color-scheme:dark){.bg{fill:#1a1a19}.t1{fill:#ecebe8}.t2{fill:#a3a29d}.grid{stroke:#383835}.s0{fill:#184f95}.s1{fill:#256abf}.s2{fill:#3987e5}.s3{fill:#6da7ec}.s4{fill:#b7d3f6}}</style>
 <rect class="bg" width="760" height="490" rx="8"/>
 <text class="t1" x="24" y="34" font-size="17" font-weight="600">Corpus compatibility</text>
-<text class="t2" x="24" y="56" font-size="13">144 public 11ty sites, rebuilt daily with Brrrty v0.2.194 · pages byte-identical: 97,982 of 119,257 (82.2%)</text>
-<text class="t2" x="24" y="76" font-size="13">Build time on 109 timed identical sites: median 1.68x 11ty's · 103 of 109 slower</text>
-<rect class="s0" x="24.0" y="92" width="17.8" height="26" rx="4"/>
-<rect class="s1" x="43.8" y="92" width="37.6" height="26" rx="4"/>
-<rect class="s2" x="83.3" y="92" width="82.1" height="26" rx="4"/>
-<rect class="s3" x="167.4" y="92" width="22.7" height="26" rx="4"/>
-<rect class="s4" x="192.1" y="92" width="543.9" height="26" rx="4"/>
+<text class="t2" x="24" y="56" font-size="13">145 public 11ty sites, rebuilt daily with Brrrty v0.2.194 · pages byte-identical: 99,694 of 120,663 (82.6%)</text>
+<text class="t2" x="24" y="76" font-size="13">Build time on 111 timed identical sites: median 1.50x 11ty's · 97 of 111 slower</text>
+<rect class="s0" x="24.0" y="92" width="12.7" height="26" rx="4"/>
+<rect class="s1" x="38.7" y="92" width="37.3" height="26" rx="4"/>
+<rect class="s2" x="78.0" y="92" width="81.5" height="26" rx="4"/>
+<rect class="s3" x="161.5" y="92" width="22.6" height="26" rx="4"/>
+<rect class="s4" x="186.0" y="92" width="550.0" height="26" rx="4"/>
 <rect class="s0" x="24" y="134" width="10" height="10" rx="2"/>
-<text class="t1" x="39" y="144" font-size="12">Config doesn't load 4</text>
+<text class="t1" x="39" y="144" font-size="12">Config doesn't load 3</text>
 <rect class="s1" x="204" y="134" width="10" height="10" rx="2"/>
 <text class="t1" x="219" y="144" font-size="12">Config loads, pages refused 8</text>
 <rect class="s2" x="440" y="134" width="10" height="10" rx="2"/>
@@ -18,7 +18,7 @@
 <rect class="s3" x="24" y="154" width="10" height="10" rx="2"/>
 <text class="t1" x="39" y="164" font-size="12">Every page builds 5</text>
 <rect class="s4" x="190" y="154" width="10" height="10" rx="2"/>
-<text class="t1" x="205" y="164" font-size="12">Byte-identical to 11ty 110</text>
+<text class="t1" x="205" y="164" font-size="12">Byte-identical to 11ty 112</text>
 <line class="grid" x1="50" x2="736" y1="300.0" y2="300.0" stroke-width="1"/>
 <text class="t2" x="44" y="304.0" font-size="11" text-anchor="end">0</text>
 <line class="grid" x1="50" x2="736" y1="247.0" y2="247.0" stroke-width="1"/>
@@ -147,11 +147,11 @@
 <rect class="s2" x="359.7" y="274.9" width="9.4" height="14.0" rx="1.5"/>
 <rect class="s3" x="359.7" y="266.9" width="9.4" height="6.0" rx="1.5"/>
 <rect class="s4" x="359.7" y="195.7" width="9.4" height="69.2" rx="1.5"/>
-<rect class="s0" x="371.1" y="298.1" width="9.4" height="1.0" rx="1.5"/>
-<rect class="s1" x="371.1" y="292.3" width="9.4" height="3.8" rx="1.5"/>
-<rect class="s2" x="371.1" y="279.9" width="9.4" height="10.3" rx="1.5"/>
-<rect class="s3" x="371.1" y="276.3" width="9.4" height="1.6" rx="1.5"/>
-<rect class="s4" x="371.1" y="196.5" width="9.4" height="77.9" rx="1.5"/>
+<rect class="s0" x="371.1" y="298.8" width="9.4" height="1.0" rx="1.5"/>
+<rect class="s1" x="371.1" y="293.0" width="9.4" height="3.8" rx="1.5"/>
+<rect class="s2" x="371.1" y="280.7" width="9.4" height="10.3" rx="1.5"/>
+<rect class="s3" x="371.1" y="277.0" width="9.4" height="1.6" rx="1.5"/>
+<rect class="s4" x="371.1" y="195.7" width="9.4" height="79.3" rx="1.5"/>
 <text class="t2" x="50" y="316.0" font-size="11">2026-11-27</text>
 <text class="t2" x="736" y="316.0" font-size="11" text-anchor="end">2026-12-26</text>
 <text class="t1" x="24" y="366" font-size="15" font-weight="600">Walls cleared: 493</text>
@@ -185,5 +185,5 @@
 <rect class="s3" x="359.7" y="400.3" width="9.4" height="55.7" rx="1.5"/>
 <rect class="s3" x="371.1" y="396.0" width="9.4" height="60.0" rx="1.5"/>
 <text class="t1" x="375.8" y="392.0" font-size="11" text-anchor="middle">493</text>
-<text class="t2" x="24" y="480" font-size="11">Top: sites per stage, by run. Bottom: walls cleared, running total. Not counted: 56 where 11ty itself didn't build in the runner.</text>
+<text class="t2" x="24" y="480" font-size="11">Top: sites per stage, by run. Bottom: walls cleared, running total. Not counted: 57 where 11ty itself didn't build in the runner.</text>
 </svg>
