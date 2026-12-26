@@ -13,7 +13,7 @@ f: 1.50
 {% assign q = 1 %}{{ q }}
 {% dup %}
 {{ "x" | af }} {{ 1 | raw_ctx }}
-{% me title, 1.50 "a b" list.1 nope true o.a[1] %}
+{% me title, 1.50 "a b" list.1 nope true o.b %}
 {% pw f, 'q\'r' %}in {{ title }}{% endpw %}
 {{ o }} {{ list }} {{ o | json }} {{ page.date }} {{ when }} {{ page.date | date: "%s %Z %A %-d" }} {{ list | sort | reverse | join: "-" }}
 {{ page | json }}
