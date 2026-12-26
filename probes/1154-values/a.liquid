@@ -1,0 +1,27 @@
+---
+title: T & t
+list: [3, 1, 2]
+o: {b: 1, a: [x, {y: z}]}
+date: 2024-02-03
+when: 2024-05-06
+f: 1.50
+---
+{% ret und %}|{% ret nul %}|{% ret num %}|{% ret zero %}|{% ret arr %}|{% ret obj %}|{% ret bool %}
+{% emit %}
+{% info %}
+{%- tok a, "b" -%}
+{% assign q = 1 %}{{ q }}
+{% dup %}
+{{ "x" | af }} {{ 1 | raw_ctx }}
+{% me title, 1.50 "a b" list.1 nope true o.a[1] %}
+{% pw f, 'q\'r' %}in {{ title }}{% endpw %}
+{{ o }} {{ list }} {{ o | json }} {{ page.date }} {{ when }} {{ page.date | date: "%s %Z %A %-d" }} {{ list | sort | reverse | join: "-" }}
+{{ page | json }}
+{{ eleventy.generator }} {{ eleventy.env.runMode }} {{ page.inputPath }} {{ page.fileSlug }} {{ collections | json | size }}
+{% raw %}{% tok %}{{ x }}{% endraw %}{% comment %}{% tok %}{% endcomment %}
+{% liquid
+  echo title
+  dup
+%}
+{{ "My Page Å" | slugify }} {{ "My Page" | slug }} {{ "/x/" | url }} {{ f }} {{ 1.0 }} {{ 3.0 | times: 2 }} {{ "now" | date: "%Y" | size }}
+{% for i in (1..3) %}{{ i }}{% endfor %}{% tablerow x in list %}{{ x }}{% endtablerow %}{% if nope == nil %}nil{% endif %}{% if "" %}t{% endif %}
