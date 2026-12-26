@@ -1,0 +1,1 @@
+{% set l = 'b a c' | entries %}{% for r in l | slice(2) %}[{% for e in r %}{{ e.name }}{% endfor %}]{% endfor %}{% for r in l | batch(2) %}[{% for e in r %}{{ e.name }}{% endfor %}]{% endfor %}

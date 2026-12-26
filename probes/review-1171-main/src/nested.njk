@@ -1,0 +1,1 @@
+{% set l = 'b a c' | entries %}{{ l[0].o.deep }}{{ l[0].tags | join('+') }}{{ l[0].tags.length }}{{ l[0].map.get('k') }}{{ l[0].date.getTime() }}{{ l[0].tags.indexOf('b') }}

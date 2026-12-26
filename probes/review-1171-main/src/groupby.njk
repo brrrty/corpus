@@ -1,0 +1,1 @@
+{% set l = 'b a c' | entries %}{% for k, v in l | groupby('name') %}{{ k }}={{ v[0].n }},{% endfor %}

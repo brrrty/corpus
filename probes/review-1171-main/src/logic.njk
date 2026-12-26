@@ -1,0 +1,1 @@
+{% set l = 'b a c' | entries %}{{ (l[0] or 'x').name }}{{ (l[0] and l[1]).name }}{{ not l[0] }}{{ l[0].name if l[0] else 'n' }}
