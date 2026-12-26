@@ -1,0 +1,1 @@
+{% for y, l in collections.post | groupby("year") %}{{ y }}:{{ l.length }} {% endfor %}{% for p in collections.post | sort(true, false, "year") %}{{ p.label }}{% endfor %}

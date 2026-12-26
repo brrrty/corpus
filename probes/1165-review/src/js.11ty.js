@@ -1,0 +1,1 @@
+module.exports = class { data() { return { permalink: "/js.txt" }; } render({ collections }) { return collections.post.map((p) => p.label + p.year + p.shared.hits + p.when.toISOString()).join(" "); } };
