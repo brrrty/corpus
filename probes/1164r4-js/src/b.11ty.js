@@ -1,0 +1,1 @@
+module.exports = class { data() { return { date: "2023-01-01" }; } render(d) { return d.same.map((p) => p.data.title).join(); } };

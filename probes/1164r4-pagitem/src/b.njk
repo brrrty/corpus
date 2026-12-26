@@ -1,0 +1,9 @@
+---
+date: 2023-01-01
+pagination:
+  data: collections.post
+  size: 1
+  alias: q
+permalink: "/b/{{ pagination.pageNumber }}/"
+---
+{{ q.data.same | titles }}
