@@ -1,0 +1,1 @@
+exports.render = (d) => d.content + d.collections.t.map((p) => p.data.title);
