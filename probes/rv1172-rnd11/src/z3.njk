@@ -1,0 +1,13 @@
+---
+date: 2020-02-04
+tags: t3
+pagination:
+  data: collections.t1
+  size: 1000
+  alias: tag
+permalink: "z3.txt"
+eleventyComputed:
+  k: "{{ collections | names }}"
+  a: "{{ collections['all'] | urls }}"
+---
+{{ k }}|{{ a }}

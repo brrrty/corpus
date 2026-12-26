@@ -1,0 +1,13 @@
+---
+date: 2020-02-05
+tags: t4
+pagination:
+  data: collections
+  size: 1000
+  alias: tag
+permalink: "a4.txt"
+eleventyComputed:
+  k: "{{ collections | names }}"
+  a: "{{ collections['all'] | urls }}"
+---
+{{ k }}|{{ a }}
