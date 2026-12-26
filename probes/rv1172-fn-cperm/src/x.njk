@@ -1,4 +1,0 @@
----js
-{ eleventyExcludeFromCollections: true, pagination: { data: "collections", size: 1, alias: "tag", filter: ["all","posts","cats"] }, permalink: "x/{{ tag }}.txt", eleventyComputed: { permalink: (d) => "x/" + d.tag + Object.keys(d.collections).length + ".txt" } }
----
-{{ k }}|{{ b }}|{{ c }}

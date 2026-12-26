@@ -1,0 +1,14 @@
+---
+date: 2020-02-03
+tags: t2
+eleventyExcludeFromCollections: true
+pagination:
+  data: collections.cats
+  size: 1000
+  alias: tag
+permalink: "q2.txt"
+eleventyComputed:
+  k: "{{ collections | names }}"
+  a: "{{ collections['all'] | urls }}"
+---
+{{ k }}|{{ a }}

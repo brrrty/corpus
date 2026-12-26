@@ -1,0 +1,12 @@
+---
+date: 2020-02-05
+pagination:
+  data: collections.all
+  size: 1000
+  alias: tag
+permalink: "q4.txt"
+eleventyComputed:
+  k: "{{ collections | names }}"
+  a: "{{ collections['all'] | urls }}"
+---
+{{ k }}|{{ a }}

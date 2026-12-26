@@ -1,0 +1,13 @@
+---
+date: 2020-02-01
+list: [Red, Blue]
+pagination:
+  data: list
+  size: 1
+  alias: tag
+permalink: "x/{{ tag }}.txt"
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  k: ["{{ tag }}", "z"]
+---
+{{ k[0] }}

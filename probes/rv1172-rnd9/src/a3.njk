@@ -1,0 +1,13 @@
+---
+date: 2020-02-04
+eleventyExcludeFromCollections: true
+pagination:
+  data: collections.t1
+  size: 1000
+  alias: tag
+permalink: "a3.txt"
+eleventyComputed:
+  k: "{{ collections | names }}"
+  a: "{{ collections['all'] | urls }}"
+---
+{{ k }}|{{ a }}
