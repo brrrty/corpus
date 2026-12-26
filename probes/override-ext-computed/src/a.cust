@@ -1,0 +1,9 @@
+---
+templateEngineOverride: md
+title: T
+layout: l.njk
+permalink: "/{{ title }}/index.html"
+eleventyComputed:
+  x: "{{ title }}!"
+---
+*b*

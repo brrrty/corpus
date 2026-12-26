@@ -1,0 +1,1 @@
+module.exports = (c) => { c.addExtension("cust", { compile: (s) => async (d) => "CUSTOM " + s }); c.addExtension("nolay", { useLayouts: false, compile: (s) => async () => "CUSTOM " + s }); return { templateFormats: ["njk","md","liquid","html","11ty.js","cust","nolay"], dir: { input: "src" } }; };
