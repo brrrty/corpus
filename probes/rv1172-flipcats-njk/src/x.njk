@@ -1,0 +1,12 @@
+---
+date: 2020-02-01
+pagination:
+  data: collections.cats
+  size: 1
+  alias: tag
+permalink: "x/{{ tag }}.txt"
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  b: "{{ collections['Red'] | flip }}"
+---
+{{ b }}|{{ collections.Red | urls }}

@@ -1,0 +1,15 @@
+---
+date: 2020-02-01
+pagination:
+  data: collections.cats
+  size: 1
+  alias: tag
+permalink: "x/{{ tag }}.txt"
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  a: "{{ collections['Red'] | length }}"
+  b: "{{ a }}{{ page.url }}"
+  c: "{{ collections.all | length }}-{{ b }}"
+  d: "{{ c }}"
+---
+{{ a }} {{ b }} {{ c }} {{ d }}

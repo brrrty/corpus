@@ -1,0 +1,10 @@
+---
+date: 2020-02-01
+pagination:
+  data: collections.cats
+  size: 1
+  alias: tag
+permalink: "{% if collections.posts %}x/p{% else %}x/n{% endif %}-{{ tag }}.txt"
+eleventyExcludeFromCollections: true
+---
+{{ page.url }}

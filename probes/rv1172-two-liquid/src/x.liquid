@@ -1,0 +1,13 @@
+---
+date: 2020-02-01
+pagination:
+  data: collections.made
+  size: 1
+  alias: tag
+permalink: "x/{{ tag.data.tag }}.txt"
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  k: "{{ collections | names }}"
+  b: "{{ collections['made'] | titles }}"
+---
+{{ k }}|{{ b }}|{{ c }}
