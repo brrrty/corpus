@@ -1,0 +1,8 @@
+---
+pagination:
+  data: collections.post
+  size: 1
+  alias: it
+permalink: "/a/{{ pagination.pageNumber }}/"
+---
+{{ collections.post | titles }} {{ it.data.title }}

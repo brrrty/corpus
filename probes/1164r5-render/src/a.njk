@@ -1,0 +1,4 @@
+---
+date: 2024-02-01
+---
+{% renderTemplate "njk", { l: collections.post } %}{{ l | byRank | titles }}{% endrenderTemplate %}

@@ -1,0 +1,1 @@
+{% set n = collections.post | getNextCollectionItem(page) %}[{{ n.data.title }}]{{ content | safe }}

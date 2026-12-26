@@ -1,0 +1,4 @@
+---
+date: 2024-02-01
+---
+{% set n = collections.post | getPreviousCollectionItem(collections.post[1].page) %}[{{ n.data.title }}]
