@@ -1,0 +1,1 @@
+module.exports = { eleventyComputed: { mine: (d) => d.collections.post } };

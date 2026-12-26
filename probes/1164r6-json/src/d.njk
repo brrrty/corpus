@@ -1,0 +1,7 @@
+---
+pagination:
+  data: nums.list
+  size: 2
+permalink: '/d/{{ pagination.pageNumber }}/'
+---
+{{ pagination.items | j }} {{ nums.list | j }}
