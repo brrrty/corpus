@@ -1,9 +1,8 @@
 let list, stats;
-const photos = (c) => (list ??= c.getFilteredByGlob("src/p/*.md"));
+const photos = (c) => (list ??= c.getFilteredByGlob("src/photos/*.md"));
 const count = (c) => {
   if (stats) return stats;
   const found = {}, n = {};
-  console.error("TRACE list", photos(c).map((p) => p.inputPath + " " + JSON.stringify(p.data.origin)).join("; "));
   for (const p of photos(c)) {
     const l = p.data.origin.data.set.lens;
     found[l.name] ??= l;
@@ -12,6 +11,7 @@ const count = (c) => {
   return (stats = Object.entries(n).map(([k, v]) => { found[k].number = v; return found[k]; }));
 };
 module.exports = (c) => {
+  c.addFilter("live", (slug) => require("./lib/info.js")(slug).data.set.lens.number);
   c.addCollection("lenses", (col) => count(col));
   c.addCollection("photos", (col) => photos(col));
   c.addCollection("again", (col) => { photos(col)[1].data.origin.data.set.lens.number += 10; return photos(col).filter((p) => p.data.origin.data.set.lens.number > 5); });

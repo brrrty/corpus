@@ -1,5 +1,5 @@
 let list, stats;
-const photos = (c) => (list ??= c.getFilteredByGlob("src/p/*.md"));
+const photos = (c) => (list ??= c.getFilteredByGlob("src/photos/*.md"));
 const count = (c) => {
   if (stats) return stats;
   const found = {}, n = {};
