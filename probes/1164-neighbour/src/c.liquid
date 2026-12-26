@@ -1,0 +1,1 @@
+{% for p in collections.post reversed %}{{ p.data.title }}{% endfor %} {{ collections.post | first | map: 'url' }}

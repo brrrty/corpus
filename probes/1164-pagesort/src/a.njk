@@ -1,0 +1,8 @@
+---
+pagination:
+  data: ks
+  size: 1
+ks: [1, 2]
+permalink: 'a/{{ pagination.pageNumber }}/'
+---
+{% if pagination.pageNumber == 0 %}{{ collections.post | titles }}{% else %}{{ collections.post | byRank | titles }}{% endif %}

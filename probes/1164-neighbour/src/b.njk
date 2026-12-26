@@ -1,0 +1,1 @@
+{% set n = collections.post | getNextCollectionItem(collections.post[0]) %}{{ n.data.title }} {% set n = collections.post | getPreviousCollectionItem(collections.post[2]) %}{{ n.data.title }}
