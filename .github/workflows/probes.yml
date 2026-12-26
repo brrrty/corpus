@@ -55,7 +55,10 @@ jobs:
             mkdir -p "$work"
             cp -r "$d". "$work"/
             if grep -q '"dependencies"' "$work/package.json"; then (cd "$work" && npm install --no-audit --no-fund >install.log 2>&1 || true); fi
-            (cd "$work" && node "$CMD" > build.log 2>&1; echo "exit=$?" >> build.log) || true
+            # The probe's own 11ty, so it resolves the probe's own nunjucks.
+            RUN="$CMD"; for f in cmd.cjs cmd.js; do [ -f "$work/node_modules/@11ty/eleventy/$f" ] && RUN="$work/node_modules/@11ty/eleventy/$f" && break; done
+            (cd "$work" && npm ls nunjucks > nunjucks.log 2>&1) || true
+            (cd "$work" && node "$RUN" > build.log 2>&1; echo "exit=$?" >> build.log) || true
             mkdir -p "$RUNNER_TEMP/out/$name"
             (cd "$work" && cp -r _site build.log *.log "$RUNNER_TEMP/out/$name"/ 2>/dev/null) || true
             (cd "$RUNNER_TEMP/out/$name" && find . -type f | sort > files.txt)

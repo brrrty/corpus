@@ -1,0 +1,21 @@
+---
+v: 'a\*b'
+arr: ['x\y', '<z>']
+---
+{% macro m(x) %}[{{ x }}]{% endmacro %}auto {{ v }}
+escape {{ v | escape }}
+e {{ v | e }}
+force {{ v | safe | forceescape }}
+twice {{ v | escape | escape }}
+macro {{ m(v) }}
+arr {{ arr }}
+join {{ arr | join("\\") }}
+short {% sc v %}
+filter {{ v | same }}
+arrfilter {{ v | wrap }}
+urlize {{ "http://e.com/a\\b" | urlize }}
+nl2br {{ v | nl2br }}
+dump {{ arr | dump }}
+replace {{ v | replace("*", "\\") }}
+block {% filter escape %}q\r<{% endfilter %}
+set {% set s %}{{ v }}{% endset %}{{ s }}
