@@ -1,0 +1,13 @@
+---
+date: 2020-02-01
+pagination:
+  data: collections
+  size: 1000
+  alias: tag
+  filter: []
+permalink: "a.txt"
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  a: "{{ collections['all'] | urls }}"
+---
+{{ a }}
