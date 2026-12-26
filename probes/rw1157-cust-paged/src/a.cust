@@ -1,0 +1,12 @@
+---
+layout: base.njk
+title: C
+templateEngineOverride: njk,md
+items: ["a","b"]
+pagination:
+  data: items
+  size: 1
+  alias: item
+permalink: "/p/{{ item }}/"
+---
+*{{ item }}* {{ page.url }}

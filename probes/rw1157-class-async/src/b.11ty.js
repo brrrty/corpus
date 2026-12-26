@@ -1,0 +1,1 @@
+module.exports = class { get data() { return { title: 'T', layout: 'base.njk', templateEngineOverride: 'liquid,md', items: [1,2], pagination: { data: 'items', size: 1 } }; } render() { return 'n'; } };
