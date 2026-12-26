@@ -1,0 +1,4 @@
+---
+eleventyExcludeFromCollections: true
+---
+{% set l = collections.t | rev %}{% for p in l %}{{ p.data.n }}{% endfor %}
