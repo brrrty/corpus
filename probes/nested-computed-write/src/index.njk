@@ -1,0 +1,3 @@
+{% for l in collections.lenses %}{{ l.name }}={{ l.number }},{% endfor %}
+{% for p in collections.photos %}{{ p.data.title }}={{ p.data.origin.data.set.lens.number }},{% endfor %}
+{% for p in collections.again %}{{ p.data.title }}={{ p.data.origin.data.set.lens.number }},{% endfor %}
