@@ -1,0 +1,1 @@
+{% for x in ['a','b'] %}{% set l = x | reg %}{% for e in l %}{{ e.name }}{% endfor %};{% endfor %}

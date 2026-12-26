@@ -1,0 +1,1 @@
+{% set l = 'q' | e %}{% for e in l %}{% include 'inc.njk' %}{% endfor %}{% import 'mac.njk' as x %}{{ x.m(l[0]) }}{% call x.m(l[0]) %}{{ l[0].name }}{% endcall %}
