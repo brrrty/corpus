@@ -1,0 +1,8 @@
+---
+pagination: {data: n, size: 1, alias: x}
+n: [1, 2, 3]
+title: o
+permalink: "a/{{ x }}/"
+layout: l.liquid
+---
+{% add title %}{{ title }}{% if x == 2 %}{% for p in collections.t %}{{ p.templateContent }}{% endfor %}{% endif %}
