@@ -1,0 +1,7 @@
+---
+pagination: {data: n, size: 3}
+n: [1, 2, 3]
+permalink: a/
+layout: l.njk
+---
+{{ pagination.items | reverse | join(",") }}{% for p in collections.t %}{{ p.templateContent }}{% endfor %}
