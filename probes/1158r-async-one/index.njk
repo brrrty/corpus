@@ -1,0 +1,5 @@
+A{% asyncAll x in ["o"] %}{{ x | later }}{% fetch x %}{{ loop.index }}{% endall %}{{ "z" | later }}
+B{% for x in xs %}{{ x | later }}{% asyncAll y in [1, 2] %}{{ y }}{% endall %}{% fetch x %}{{ loop.index }}{% endfor %}.
+C{% if xs %}{% fetch 1 %}{% asyncAll y in [1, 2] %}{{ y }}{% endall %}{{ 2 | later }}{% endif %}.
+D{% asyncAll y in ["k"] %}{% for x in xs %}{% fetch x %}{{ y }}{% endfor %}{% else %}n{% endall %}.
+E{% set v %}{% asyncAll y in xs %}{{ y }}{% endall %}{% endset %}{{ v }}{% fetch v %}

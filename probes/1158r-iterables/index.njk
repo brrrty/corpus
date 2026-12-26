@@ -1,0 +1,13 @@
+A{% asyncAll x in xs | asSet %}{{ x }}{{ loop.length }}{% else %}E{% endall %}
+B{% asyncAll k, v in [["a", 1], ["b", 2]] | asMap %}{{ k }}{{ v }}{% else %}E{% endall %}
+C{% asyncAll k, v in "hey" %}{{ k }}{{ v }}{% else %}E{% endall %}
+D{% asyncAll a, b, c in trip %}{{ a }}{{ b }}{{ c }}{{ loop.index }}{% endall %}
+E{% asyncAll a, b in trip %}{{ a }}{{ b }}{% endall %}
+F{% for k, v in obj %}{{ k }}{{ v }}{% asyncAll x in xs %}{{ x }}{% endall %}{% endfor %}
+G{% for x in nothere %}{{ x }}{% asyncAll y in xs %}{{ y }}{% endall %}{% endfor %}.
+H{% for x in xs | asSet %}{{ x }}{% asyncAll y in [1] %}{{ y }}{% endall %}{% endfor %}
+I{% asyncAll x in 5 %}{{ x }}{% else %}E{% endall %}
+J{% asyncAll x in [null, 1, "<b>"] %}[{{ x }}]{% endall %}
+K{%- asyncAll x in xs -%}  {{ x }}  {%- endall -%}  .
+L{% asyncAll a, a in trip %}{{ a }}{% endall %}
+M{% for a, b in obj %}{{ a }}{% asyncAll y in [] %}{% else %}e{% endall %}{% else %}Z{% endfor %}

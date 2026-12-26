@@ -1,0 +1,11 @@
+{% extends "base.njk" %}
+{% import "m.njk" as mm %}
+{% block one %}{{ super() }}{% asyncAll x in xs %}{% include "kid.njk" %}{% endall %}{% endblock %}
+{% block two %}{% import "m.njk" as mm %}{{ mm.m(xs) }}{{ mm.m([1], b=5) }}
+{% call mm.m(xs) %}c{% endcall %}
+{% wrap "p" %}{% asyncAll x in xs %}{{ x }}{% endall %}{% endwrap %}
+{% asyncAll x in xs %}{% wrap "i" %}{{ x }}{{ loop.index }}{% endwrap %}{% endall %}
+{% for q in [1, 2] %}{% wrap "u" %}{{ q }}{% asyncAll x in xs %}{{ x }}{% endall %}{% endwrap %}{{ loop.index }}{% endfor %}
+{% for x in xs %}{% include "kid.njk" %}{% endfor %}
+{% asyncAll x in xs %}{% switch x %}{% case "a" %}A{% default %}D{% endswitch %}{% endall %}
+{% endblock %}

@@ -1,0 +1,9 @@
+A{% if xs %}{% set t = "in" %}{% asyncAll x in xs %}{{ t }}{{ x }}{% set t = x %}{% endall %}{% endif %}{{ t }}
+B{% set n = 0 %}{% for x in xs %}{% set n = n + 1 %}{% asyncAll y in [1, 2] %}{% set n = n + 10 %}{{ n }},{% endall %}{{ n }};{% endfor %}{{ n }}
+C{% asyncAll x in xs %}{% if loop.first %}{% set s = "f" %}{% else %}{% set z = s %}{% endif %}[{{ s }}{{ z }}]{% endall %}[{{ s }}]
+D{% asyncAll r in rows %}{% if r.show %}{{ r.n }}{% asyncAll k in r.kids %}({{ k }}{{ loop.index }}/{{ loop.length }}{{ r.n }}){% else %}none{% endall %}{{ loop.index }}{% elif r.n %}hid{{ loop.index }}{% endif %};{% endall %}
+E{% for r in rows %}{% if r.show %}{% asyncAll k in r.kids %}{{ k }}{% endall %}{% elif r.n == "q" %}Q{% else %}no{% endif %}{{ loop.index }}{% endfor %}
+F{% set x = "o" %}{% asyncAll x in xs %}{{ x }}{% endall %}{{ x }}{% include "x.njk" %}
+G{% asyncAll x in xs %}{% set q %}{{ x }}!{% asyncAll y in [1] %}{{ y }}{% endall %}{% endset %}{{ q }}{% include "q.njk" %}{% endall %}
+H{% asyncAll x in xs %}{% for y in [1, 2] %}{{ x }}{{ y }}{{ loop.index }}{{ loop.length }}{% endfor %}{{ loop.length }} {% endall %}
+I{% asyncAll x in xs %}{% if x == "a" %}{% set late = "L" %}{% endif %}{{ late }}{% endall %}{% set late = "after" %}{{ late }}{% include "late.njk" %}

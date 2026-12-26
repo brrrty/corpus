@@ -1,0 +1,1 @@
+{% macro m(a, b=2) %}{% asyncAll x in a %}{{ x }}{{ b }}{{ caller() if caller }}{% endall %}{{ b }}{% endmacro %}

@@ -1,0 +1,2 @@
+[{% for output in [1, 2] %}<{{ output }}>{% asyncAll x in [7, 8] %}{{ x }}{% endall %}{% endfor %}]
+[{% asyncAll output in [1, 2] %}<{{ output }}>{% endall %}]
