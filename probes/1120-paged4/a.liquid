@@ -1,0 +1,8 @@
+---
+pagination: {data: n, size: 1, alias: x}
+n: [1, 2, 3]
+title: o
+tags: b
+permalink: "a/{{ x }}/"
+---
+{% add title %}{{ title }}{% if x == 3 %}{% for p in collections.t %}{{ p.templateContent }}{% endfor %}{% endif %}

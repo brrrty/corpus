@@ -4,6 +4,5 @@ n: [1, 2, 3]
 title: o
 tags: b
 permalink: "a/{{ x }}/"
-layout: l.liquid
 ---
 {% add title %}{{ title }}{% if x == 2 %}{% for p in collections.t %}{{ p.templateContent }}{% endfor %}{% endif %}
