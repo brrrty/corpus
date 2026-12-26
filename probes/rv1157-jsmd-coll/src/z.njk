@@ -1,0 +1,1 @@
+{% for p in collections.p %}{{ p.templateContent | safe }}|{{ p.content | safe }}|{{ p.rawInput | length }}{% endfor %}

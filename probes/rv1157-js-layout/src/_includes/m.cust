@@ -1,0 +1,4 @@
+---
+templateEngineOverride: njk
+---
+<i>{{ content | safe }}</i>

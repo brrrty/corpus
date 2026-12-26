@@ -1,0 +1,8 @@
+---
+layout: base.njk
+title: C
+templateEngineOverride: njk
+---
+ex *{{ title }}*
+---
+rest {{ page.excerpt }}

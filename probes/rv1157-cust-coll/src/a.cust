@@ -1,0 +1,7 @@
+---
+layout: base.njk
+title: C
+templateEngineOverride: njk,md
+tags: p
+---
+*{{ title }}*
