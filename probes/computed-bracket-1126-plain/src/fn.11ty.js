@@ -1,0 +1,1 @@
+module.exports = { data: { permalink: "fn.txt", date: "2020-02-01", eleventyComputed: { k: (d) => Object.keys(d.collections || {}).join(","), r: (d) => (d.collections.Red || []).length } }, render: (d) => `k=${d.k}\nr=${d.r}` };

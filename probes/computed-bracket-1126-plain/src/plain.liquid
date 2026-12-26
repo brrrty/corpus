@@ -1,0 +1,13 @@
+---
+date: 2020-02-01
+tag: Red
+permalink: plain-liquid.txt
+eleventyComputed:
+  n: "{{ collections[tag] | size }}"
+  k: "{{ collections | names }}"
+  d: "{{ collections.Red | size }}"
+---
+n={{ n }}
+k={{ k }}
+d={{ d }}
+body={{ collections[tag] | size }}

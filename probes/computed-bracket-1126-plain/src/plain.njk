@@ -1,0 +1,13 @@
+---
+date: 2020-02-01
+tag: Red
+permalink: plain-njk.txt
+eleventyComputed:
+  n: "{{ collections[tag] | length }}"
+  k: "{{ collections | names }}"
+  d: "{{ collections.Red | length }}"
+---
+n={{ n }}
+k={{ k }}
+d={{ d }}
+body={{ collections[tag] | length }}
