@@ -1,0 +1,4 @@
+---js
+{ pagination: { data: "collections.post", size: 1 }, permalink: (d) => `a/${d.pagination.pageNumber}/` }
+---
+rev
