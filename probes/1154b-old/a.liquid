@@ -1,0 +1,8 @@
+---
+title: Tt
+n: 2.50
+layout: l.liquid
+---
+{% info x %} {% me title n "q" missing %} {% pw n %}b{{ title }}{% assign z = 5 %}{% endpw %}{{ z }} {{ "/a/" | url }} {{ "A b" | slug }} {{ "x" | w }} {{ "x" | af }} {{ page.date | date: "%Y" | size }}
+{% for c in collections.all %}{{ c.url }}{{ c.data.title }} {% endfor %}{% assign p = collections.all | getPreviousCollectionItem: page %}{{ p.url }}
+{% render "r", a: title %}{% increment n2 %}{% increment n2 %}
