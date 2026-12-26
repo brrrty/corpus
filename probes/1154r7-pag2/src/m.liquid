@@ -1,0 +1,9 @@
+---
+tags: [t]
+title: o
+layout: l.liquid
+pagination: {data: n, size: 1, alias: x}
+n: [1, 2, 3]
+permalink: "m/{{ x }}/"
+---
+{% if x == 2 %}{% put title W %}{% endif %}{{ title }}
