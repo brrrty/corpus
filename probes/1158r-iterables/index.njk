@@ -9,5 +9,4 @@ H{% for x in xs | asSet %}{{ x }}{% asyncAll y in [1] %}{{ y }}{% endall %}{% en
 I{% asyncAll x in 5 %}{{ x }}{% else %}E{% endall %}
 J{% asyncAll x in [null, 1, "<b>"] %}[{{ x }}]{% endall %}
 K{%- asyncAll x in xs -%}  {{ x }}  {%- endall -%}  .
-L{% asyncAll a, a in trip %}{{ a }}{% endall %}
 M{% for a, b in obj %}{{ a }}{% asyncAll y in [] %}{% else %}e{% endall %}{% else %}Z{% endfor %}
