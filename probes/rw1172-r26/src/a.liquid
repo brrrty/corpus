@@ -1,0 +1,20 @@
+---
+date: 2020-02-01
+pagination:
+  data: "collections.every"
+  size: 2
+  alias: it
+permalink: "a{{ pagination.pageNumber }}-{{ collections.all | size }}.txt"
+eleventyComputed:
+  call: "{{ collections['all'] | urls }}"
+  cevery: "{{ collections['every'] | urls }}"
+  cRed: "{{ collections['Red'] | urls }}"
+  cZed: "{{ collections['Zed'] | urls }}"
+  creds: "{{ collections['reds'] | urls }}"
+---
+all={{ call }}
+every={{ cevery }}
+Red={{ cRed }}
+Zed={{ cZed }}
+reds={{ creds }}
+final={{ collections.all | urls }}

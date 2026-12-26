@@ -1,0 +1,24 @@
+---
+date: 2020-02-04
+pagination:
+  data: "collections.cats"
+  size: 1
+  alias: it
+permalink: "d{{ pagination.pageNumber }}-{{ collections.all | length }}.txt"
+eleventyExcludeFromCollections: true
+tags: [Zed]
+eleventyImport:
+  collections: [every, Blue]
+eleventyComputed:
+  call: "{{ collections['all'] | urls }}"
+  cevery: "{{ collections['every'] | urls }}"
+  cRed: "{{ collections['Red'] | urls }}"
+  cZed: "{{ collections['Zed'] | urls }}"
+  creds: "{{ collections['reds'] | urls }}"
+---
+all={{ call }}
+every={{ cevery }}
+Red={{ cRed }}
+Zed={{ cZed }}
+reds={{ creds }}
+final={{ collections.all | urls }}

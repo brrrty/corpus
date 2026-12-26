@@ -1,0 +1,21 @@
+---
+date: 2020-02-03
+pagination:
+  data: "collections.reds"
+  size: 1
+  alias: it
+permalink: "c{{ pagination.pageNumber }}-{{ collections.all | length }}.txt"
+tags: [Zed]
+eleventyComputed:
+  call: "{{ collections['all'] | urls }}"
+  cevery: "{{ collections['every'] | urls }}"
+  cRed: "{{ collections['Red'] | urls }}"
+  cZed: "{{ collections['Zed'] | urls }}"
+  creds: "{{ collections['reds'] | urls }}"
+---
+all={{ call }}
+every={{ cevery }}
+Red={{ cRed }}
+Zed={{ cZed }}
+reds={{ creds }}
+final={{ collections.all | urls }}
