@@ -1,0 +1,6 @@
+---
+permalink: list.txt
+eleventyExcludeFromCollections: true
+---
+{% for k, v in collections | dictsort %}{{ k }}:{% for p in v | sort(false, false, "url") %} {{ p.url }}{% endfor %}
+{% endfor %}

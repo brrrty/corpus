@@ -1,0 +1,11 @@
+---
+pagination:
+  data: collections
+  size: 1
+  alias: k
+  filter: [all]
+permalink: "tag/{{ k }}/"
+eleventyExcludeFromCollections: "true,"
+tags: [gen]
+---
+{% for p in collections[k] | sort(false, false, "url") %}{{ p.url }} {% endfor %}

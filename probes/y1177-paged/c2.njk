@@ -1,0 +1,12 @@
+---
+pagination:
+  data: items
+  size: 1
+  alias: it
+  addAllPagesToCollections: true
+permalink: "c2/{{ it }}/"
+tags: [u, w]
+eleventyComputed:
+  eleventyExcludeFromCollections: "{% if it == 'b' %}w{% endif %}"
+---
+x
