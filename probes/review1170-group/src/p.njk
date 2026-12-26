@@ -1,0 +1,1 @@
+{% from "meta.njk" import metadata, show, wrap %}{% import "meta.njk" as m %}{% for k, v in [metadata, show] | groupby("feed") %}[{{ k }}:{{ v | length }}]{% endfor %}

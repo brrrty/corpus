@@ -1,0 +1,1 @@
+{% from "meta.njk" import metadata, show, wrap %}{% import "meta.njk" as m %}{% set l = [metadata, show] %}[{{ l | selectattr("feed") | length }}][{{ l | rejectattr("feed") | length }}]

@@ -1,0 +1,1 @@
+{% from "meta.njk" import metadata, show, wrap %}{% import "meta.njk" as m %}{% for x in metadata.items %}{{ x }}{% else %}none{% endfor %}{% for k, v in m.metadata.items %}{{ k }}{% else %}none{% endfor %}{% set t = metadata.feed %}[{{ t }}][{{ metadata.feed | length }}][{{ metadata.feed | dump }}][{{ metadata.feed == undefined }}][{{ metadata.feed + "x" }}]

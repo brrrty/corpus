@@ -1,0 +1,1 @@
+{% from "meta.njk" import metadata, show, wrap %}{% import "meta.njk" as m %}{% set l = [metadata, m.metadata] %}[{{ l[0].feed }}][{{ l[1].feed }}]{% for f in l %}[{{ f.feed }}]{% endfor %}

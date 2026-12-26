@@ -1,0 +1,1 @@
+{% from "meta.njk" import metadata, show, wrap %}{% import "meta.njk" as m %}{% set o = {a: metadata, b: m.metadata} %}[{{ o.a.feed }}][{{ o.b.feed }}][{{ o["a"]["feed"] }}]

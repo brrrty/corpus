@@ -1,0 +1,3 @@
+{% macro metadata(card) %}M{{ metadata.feed }}{% endmacro %}
+{% macro show(x, k="z") %}<{{ x.feed }}|{{ x["title"] }}|{{ k.feed }}>{% endmacro %}
+{% macro wrap() %}[{{ caller.feed }}|{{ caller.feed.path }}|{{ caller() }}]{% endmacro %}
