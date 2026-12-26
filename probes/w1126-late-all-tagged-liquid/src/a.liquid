@@ -1,0 +1,16 @@
+---
+date: 2020-02-01
+pagination:
+  data: collections.all
+  size: 1000
+  alias: tag
+  filter: []
+permalink: "a.txt"
+eleventyExcludeFromCollections: true
+tags: [Zed]
+eleventyComputed:
+  v0: "{{ collections['all'] | urls }}"
+  v1: "{{ collections['every'] | urls }}"
+  v2: "{{ collections['Red'] | urls }}"
+---
+{{ v0 }} | {{ v1 }} | {{ v2 }} | {{ collections | names }}
