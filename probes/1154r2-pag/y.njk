@@ -1,0 +1,7 @@
+---
+pagination: {data: collections.t, size: 1, alias: q}
+permalink: "y/{{ pagination.pageNumber }}/index.html"
+eleventyComputed:
+  title: "{{ q.data.title }}"
+---
+{{ title }}{{ q.data.title }}
