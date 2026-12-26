@@ -1,0 +1,7 @@
+---
+permalink: list.txt
+eleventyExcludeFromCollections: true
+---
+all:{% for p in collections.all | sort(false, false, "url") %} {{ p.url }}{% endfor %}
+t:{% for p in collections.t | sort(false, false, "url") %} {{ p.url }}{% endfor %}
+f:{% for p in collections.f | sort(false, false, "url") %} {{ p.url }}{% endfor %}
