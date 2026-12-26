@@ -1,0 +1,7 @@
+---
+pagination:
+  data: collections.post
+  size: 2
+permalink: "a/{{ pagination.pageNumber }}/"
+---
+f

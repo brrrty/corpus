@@ -1,0 +1,4 @@
+---js
+{ eleventyComputed: { t: (d) => d.collections.post.map((p) => p.data.title).join() } }
+---
+{{ t }} {{ collections.post | titles }}
