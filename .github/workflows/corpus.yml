@@ -29,6 +29,10 @@ on:
         description: Set BRRRTY_JS_TRACE=1 but leave Node alone (no wrapper, no samples), so the worker runs as it does untraced
         type: boolean
         default: false
+      no_order_check:
+        description: Build with --no-order-check (only to measure; results are not for the chart)
+        type: boolean
+        default: false
       sample_after:
         description: With trace, seconds into Brrrty's build before the five CPU profiles start
         default: "138"
@@ -140,7 +144,15 @@ jobs:
           TRACE_ONLY: ${{ inputs.trace_only && '1' || '' }}
           SAMPLE_AFTER: ${{ inputs.sample_after || '138' }}
           TIME_LIMIT: ${{ inputs.time_limit || '2100' }}
+          NO_ORDER_CHECK: ${{ inputs.no_order_check && '1' || '' }}
         run: |
+          BRRRTY_BIN="$RUNNER_TEMP/bin/brrrty"
+          if [ -n "$NO_ORDER_CHECK" ]; then
+            mkdir -p "$RUNNER_TEMP/unchecked"
+            printf '#!/bin/sh\nif [ "$1" = build ]; then shift; set -- build --no-order-check "$@"; fi\nexec "%s" "$@"\n' "$BRRRTY_BIN" > "$RUNNER_TEMP/unchecked/brrrty"
+            chmod +x "$RUNNER_TEMP/unchecked/brrrty"
+            BRRRTY_BIN="$RUNNER_TEMP/unchecked/brrrty"
+          fi
           if [ -n "$TRACE_ONLY" ]; then
             export BRRRTY_JS_TRACE=1
           fi
@@ -172,7 +184,7 @@ jobs:
             ) &
           fi
           "$RUNNER_TEMP/bin/xtask" corpus --runner native \
-            --brrrty "$RUNNER_TEMP/bin/brrrty" \
+            --brrrty "$BRRRTY_BIN" \
             --list corpus/sites.toml --only "$REPO" \
             --sites-dir "$RUNNER_TEMP/sites" --work-dir "$RUNNER_TEMP/work" \
             --results "$RUNNER_TEMP/result.json" \
@@ -248,7 +260,7 @@ jobs:
     needs: [report]
     # always(): one site job dying (e.g. the runner killed) must not skip the
     # chart; report already merges whatever results came back.
-    if: ${{ always() && needs.report.result == 'success' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (inputs.site == '' && inputs.brrrty_ref == 'main')) }}
+    if: ${{ always() && needs.report.result == 'success' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (inputs.site == '' && inputs.brrrty_ref == 'main' && !inputs.no_order_check)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
