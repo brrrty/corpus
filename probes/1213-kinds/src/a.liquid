@@ -1,0 +1,9 @@
+---
+title: T
+---
+{%- a 1 -%} {% b "q" %} {% d title %}in {{ title }}{% endd %} {% e "z" %}{% a 2 %}{% ende %}
+{% liquid
+  assign k = 3
+  a k
+%}
+{% capture cc %}{% b "c" %}{% endcapture %}[{{ cc | upcase }}]
