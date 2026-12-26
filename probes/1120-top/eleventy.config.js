@@ -1,0 +1,6 @@
+module.exports = (c) => {
+  c.addLiquidTag("put", () => ({ parse(t) { [this.k, this.v] = t.args.split(" "); }, render(ctx) { ctx.environments[this.k] = this.v; return ""; } }));
+  c.addLiquidTag("putundef", () => ({ parse(t) { this.k = t.args; }, render(ctx) { ctx.environments[this.k] = undefined; return ""; } }));
+  c.addLiquidTag("del", () => ({ parse(t) { this.k = t.args; }, render(ctx) { delete ctx.environments[this.k]; return ""; } }));
+  c.addLiquidTag("hi", () => ({ render: () => "HI" }));
+};

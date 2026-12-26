@@ -1,0 +1,1 @@
+module.exports = (d) => `<${d.content}|${d.title}|${d.zed}>`;
