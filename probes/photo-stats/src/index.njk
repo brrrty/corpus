@@ -1,0 +1,3 @@
+{% for a in collections.apertures %}{{ a.readable }}={{ a.number }},{% endfor %}{% for a in collections.isos %}{{ a.readable }}={{ a.number }},{% endfor %}
+{% for p in collections.photos_in_galleries %}{{ p.url }}={{ p.data.origin.data.settings.aperture.number }},{% endfor %}
+{% for p in collections.unique_photos %}{{ p.url }},{% endfor %}
