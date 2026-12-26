@@ -1,0 +1,1 @@
+module.exports = { eleventyComputed: { prev: (d) => d.collections.t && d.collections.t[0] } };
