@@ -1,0 +1,4 @@
+---
+date: 2020-02-01
+---
+{% for p in collections.post %}{{ p.data.title }} {{ p.data.extra | join(' ') }} {{ p.data.direct }} {{ p.data.out }};{% endfor %}

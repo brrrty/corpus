@@ -1,0 +1,5 @@
+---
+date: 2020-02-01
+---
+{% for p in collections.all %}{{ p.url }}={{ p.data.back | join(' ') }}
+{% endfor %}

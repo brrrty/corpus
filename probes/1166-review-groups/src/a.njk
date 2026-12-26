@@ -1,0 +1,6 @@
+---
+date: 2020-02-01
+---
+{% for g in collections.grouped %}{% for p in g.items %}{{ p.data.back | join(' ') }};{% endfor %}{% endfor %}
+{% for p in collections.obj.g %}{{ p.data.back | join(' ') }};{% endfor %}
+{% for p in collections.rev %}{{ p.data.back | join(' ') }};{% endfor %}

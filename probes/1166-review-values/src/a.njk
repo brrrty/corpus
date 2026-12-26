@@ -1,0 +1,4 @@
+---
+date: 2020-02-01
+---
+{% for p in collections.post %}{{ p.data.u }}|{{ p.data.n }}|{{ p.data.d.toISOString() }}|{{ p.data.o | dump }}|{{ p.data.count }}|{{ p.data.title }}|{{ p.data['we ird'] }}|{{ p.data.item.url }}|{{ p.data.nan }};{% endfor %}
