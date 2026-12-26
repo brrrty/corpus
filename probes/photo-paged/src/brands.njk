@@ -1,0 +1,5 @@
+---
+pagination: { data: collections.brands, size: 1, alias: b, addAllPagesToCollections: true }
+permalink: "/b/{{ b.n }}.txt"
+---
+{{ b.n }} {% for p in collections.unique_photos | by_date %}{{ p.data.origin.data.title }}{{ p.data.origin.data.settings.iso.number }},{% endfor %}
