@@ -241,6 +241,7 @@ jobs:
           [ "${#files[@]}" -gt 0 ] || { echo "no result.json in any artifact"; exit 1; }
           "$RUNNER_TEMP/bin/xtask" corpus-merge --list corpus/sites.toml --out out/corpus.json "${files[@]}"
           "$RUNNER_TEMP/bin/xtask" corpus-report out/corpus.json > out/report.md
+          python3 -I corpus/scripts/progress.py --slowest out/corpus.json >> out/report.md
           {
             echo "# Corpus run: brrrty $(cat "$RUNNER_TEMP/bin/brrrty-commit.txt")"
             echo

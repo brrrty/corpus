@@ -2,6 +2,7 @@
 """Turn a merged corpus run into the compatibility chart.
 
     progress.py corpus.json history.csv compat.svg [--date=YYYY-MM-DD] [--walls=walls.json]
+    progress.py --slowest corpus.json
 
 Reads the merged results (a list of xtask SiteResult objects), puts each site
 in its furthest stage, appends or replaces today's row in history.csv, and
@@ -14,6 +15,11 @@ of its walls at the end of the previous day; a wall that is gone today counts
 as cleared, unless the site fell back a stage (then later walls are hidden,
 not cleared). Only hashes are stored, and no wall text reaches the SVG.
 
+Speed is counted on the byte-identical sites that were timed: a site's ratio
+is the median of Brrrty's build times over the median of 11ty's, both on the
+same host, so above 1 is slower than 11ty. --slowest prints the ten sites with
+the highest ratios, for the run's report.
+
 The results come from jobs that ran third-party code, so they are untrusted:
 only numbers and booleans are read from them, and no string from them reaches
 the SVG except a version number that must look like one.
@@ -24,6 +30,7 @@ import datetime
 import hashlib
 import json
 import re
+import statistics
 import sys
 
 STAGES = [
@@ -43,6 +50,9 @@ FIELDS = ["date", "brrrty", "sites", "excluded"] + [k for k, _ in STAGES] + [
     "walls_open",
     "walls_cleared",
     "walls_new",
+    "speed_timed",
+    "speed_slower",
+    "speed_median",
 ]
 RANK = {k: i for i, (k, _) in enumerate(STAGES)}
 
@@ -82,6 +92,35 @@ def stage(r):
     return "all"
 
 
+def build_time(r, key):
+    """The median of one tool's timed builds in ms, or 0 when there is none."""
+    v = get(r, "timing", key)
+    v = [n for n in map(num, v) if n] if isinstance(v, list) else []
+    return statistics.median(v) if v else 0
+
+
+def speeds(results):
+    """(ratio, 11ty ms, Brrrty ms, slug) of each byte-identical site with timings."""
+    out = []
+    for r in results:
+        if not isinstance(r, dict) or stage(r) != "identical":
+            continue
+        e, b = build_time(r, "eleventy_native_ms"), build_time(r, "brrrty_host_ms")
+        if e and b:
+            out.append((b / e, e, b, str(r.get("slug", ""))))
+    return out
+
+
+def slowest(results):
+    """Markdown: the ten byte-identical sites that are slowest against 11ty."""
+    rows = [s for s in speeds(results) if re.fullmatch(r"[A-Za-z0-9_.-]+", s[3])]
+    rows.sort(key=lambda s: (-s[0], s[3]))
+    out = ["", "## Slowest identical sites against 11ty", ""]
+    out += ["| site | 11ty | Brrrty | Brrrty / 11ty |", "|---|---|---|---|"]
+    out += [f"| {slug} | {e / 1000:.2f} s | {b / 1000:.2f} s | {ratio:.2f}x |" for ratio, e, b, slug in rows[:10]]
+    return "\n".join(out) + "\n"
+
+
 def summarize(results, date):
     row = {f: 0 for f in FIELDS}
     row["date"] = date
@@ -100,6 +139,10 @@ def summarize(results, date):
         m = re.fullmatch(r"brrrty (\d+\.\d+\.\d+)", str(r.get("brrrty", "")))
         if m:
             versions.add(m.group(1))
+    ratios = [s[0] for s in speeds(results)]
+    row["speed_timed"] = len(ratios)
+    row["speed_slower"] = sum(x > 1 for x in ratios)
+    row["speed_median"] = f"{statistics.median(ratios):.2f}" if ratios else ""
     row["brrrty"] = max(versions, key=lambda v: tuple(map(int, v.split(".")))) if versions else ""
     return row
 
@@ -180,10 +223,12 @@ def save_history(path, rows):
 
 
 def svg(history):
-    W, H = 760, 470
-    TOP = 330  # the stages part; the walls panel sits below it
     pad = 24
     last = history[-1]
+    speed = last.get("speed_median") or ""
+    down = 20 if speed else 0  # room for the speed line
+    W, H = 760, 470 + down
+    TOP = 330 + down  # the stages part; the walls panel sits below it
     n = lambda r, k: int(r.get(k) or 0)
     counted = sum(n(last, k) for k, _ in STAGES)
     pages_t, pages_i = n(last, "pages_total"), n(last, "pages_identical")
@@ -205,8 +250,12 @@ def svg(history):
            f" · pages byte-identical: {pages_i:,} of {pages_t:,} ({pct})")
     a(f'<text class="t2" x="{pad}" y="56" font-size="13">{sub}</text>')
 
+    if speed:
+        a(f'<text class="t2" x="{pad}" y="76" font-size="13">Build time on {n(last, "speed_timed")} timed identical sites: '
+          f'median {float(speed):.2f}x 11ty\'s · {n(last, "speed_slower")} of {n(last, "speed_timed")} slower</text>')
+
     # Today: one segmented bar, 2px gaps, 4px rounded ends.
-    x0, bw, by, bh = pad, W - 2 * pad, 72, 26
+    x0, bw, by, bh = pad, W - 2 * pad, 72 + down, 26
     x = x0
     segs = [(i, n(last, k)) for i, (k, _) in enumerate(STAGES) if n(last, k)]
     for j, (i, c) in enumerate(segs):
@@ -286,6 +335,13 @@ def svg(history):
 
 
 def main(argv):
+    if argv[:1] == ["--slowest"]:
+        with open(argv[1]) as f:
+            results = json.load(f)
+        if not isinstance(results, list):
+            raise SystemExit("expected a list of site results")
+        print(slowest(results), end="")
+        return
     args = [a for a in argv if not a.startswith("--")]
     date = datetime.date.today().isoformat()
     walls_path = None
