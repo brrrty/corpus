@@ -1,0 +1,1 @@
+module.exports = class { data() { return { layout: "base.njk" }; } render() { return this.d("j") + this.ds(); } };
