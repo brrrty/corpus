@@ -1,0 +1,5 @@
+A{% macro f(xs) %}{% asyncAll l_xs in [7, 8] %}{{ xs }}{{ l_xs }}{% endall %}{% endmacro %}{{ f("m") }}
+B{% macro g(a, b=1) %}{{ a }}{{ b }}{% endmacro %}{% asyncAll kwargs in [1, 2] %}{{ g(kwargs, b=3) }}{% endall %}
+C{% asyncAll output in [1, 2] %}{% set q %}{{ output }}!{% endset %}{{ q }}{% asyncAll y in [5] %}{{ output }}{{ y }}{% endall %}{% endall %}
+D{% asyncAll output in [1, 2] %}{% for y in [5, 6] %}{{ output }}{{ y }}{% endfor %}{% wrap "p" %}{{ output }}{% endwrap %}{% endall %}
+E{% macro h() %}{% for output in [1, 2] %}{{ output }}{% asyncAll y in [5] %}{{ y }}{% endall %}{% endfor %}{% endmacro %}{{ h() }}
