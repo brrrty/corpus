@@ -1,0 +1,4 @@
+---
+date: 2023-01-01
+---
+{% set q = collections.post | copy %}{{ q | byRank | titles }} {{ q | titles }} {{ collections.post | titles }}

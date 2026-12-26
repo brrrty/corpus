@@ -1,0 +1,4 @@
+---
+date: 2023-01-01
+---
+{% for p in collections.post %}{% assign d = p.data %}{% for n in d.nums.list %}{{ n }}{% endfor %} {% endfor %}
