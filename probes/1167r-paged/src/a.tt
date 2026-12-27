@@ -1,0 +1,8 @@
+---
+pagination:
+  data: collections.post
+  size: 1
+  alias: z
+permalink: "/pg/{{ pagination.pageNumber }}/"
+---
+rev
