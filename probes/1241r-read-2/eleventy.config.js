@@ -7,6 +7,7 @@ module.exports = (c) => {
     const all = data.collections.all;
     if (!all.length) return 0;
     const slug = data.page.fileSlug;
+    if (slug === "list") return 0;
     const on = (s) => all.find((p) => p.fileSlug === s).data;
     const add = (s) => { (on(s).seen ??= []).push(slug); };
     const steps = async (n) => { for (let i = 0; i < n; i++) await null; };
