@@ -1,0 +1,4 @@
+---
+eleventyExcludeFromCollections: true
+---
+{% for p in collections.post %}{{ p.fileSlug }}:{% for k, v in p.data.seen %}{{ k }}{% endfor %};{% endfor %}
