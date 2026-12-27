@@ -5,7 +5,9 @@ let contents = 0;
 module.exports = (c) => {
   c.addFilter("inContent", (name) => { contents++; calls.push(`content ${name}`); return `c:${name}`; });
   c.addFilter("inLayout", (name) => { calls.push(`layout ${name}`); return `after ${contents}`; });
-  c.addAsyncFilter && c.addAsyncFilter("slowContent", async (name) => {
+  // 11ty 1.x has no addAsyncFilter.
+  if (!c.addAsyncFilter) c.addFilter("slowContent", (name) => { contents++; calls.push(`content ${name}`); return `s:${name}`; });
+  else c.addAsyncFilter("slowContent", async (name) => {
     calls.push(`content-start ${name}`);
     await new Promise((r) => setTimeout(r, 200));
     contents++; calls.push(`content ${name}`); return `s:${name}`;
