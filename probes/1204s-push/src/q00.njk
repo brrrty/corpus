@@ -1,0 +1,1 @@
+{% set x = collections.post | tagged("x") | byRank %}{{ collections.post | tagged("x") | add | titles }};{{ x | titles }}

@@ -1,0 +1,1 @@
+module.exports = function () { const m = globalThis.__memo; m.x.sort((a, b) => (a.data.title < b.data.title ? -1 : 1)); return m.x.map((p) => p.data.title).join(); };

@@ -1,0 +1,1 @@
+{% set x = collections.post | tagged("x") | byRank %}{% sortit "title" %}{{ x[0].data.title }}{{ (x | last).data.title }}

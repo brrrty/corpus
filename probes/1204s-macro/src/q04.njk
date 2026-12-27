@@ -1,0 +1,1 @@
+{% macro m(l) %}{% sortit "title" %}{{ l | titles }}{% endmacro %}{{ m(collections.post | tagged("x") | byRank) }}
