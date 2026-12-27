@@ -1,0 +1,1 @@
+{% set x = collections.post | tagged("x") | byRank %}{% set o = { l: x } %}{{ o | saveIn }}
