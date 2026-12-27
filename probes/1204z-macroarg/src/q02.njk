@@ -1,0 +1,1 @@
+{% macro m() %}{{ "" | sortMemo("rank") }}{% endmacro %}{{ collections.post | tagged("x") | withText(m()) }}

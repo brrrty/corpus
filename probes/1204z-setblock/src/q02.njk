@@ -1,0 +1,1 @@
+{% set s %}{{ collections.post | tagged("x") | withText("" | sortMemo("rank")) }}{% endset %}{{ s }};{{ collections.post | tagged("x") | byTitle | withText(s) }}

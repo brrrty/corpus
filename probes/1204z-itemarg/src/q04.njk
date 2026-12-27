@@ -1,0 +1,1 @@
+{% for p in collections.post %}{{ collections.post | tagged("x") | withText(p.data.title | sortMemo("rank")) }};{% endfor %}
