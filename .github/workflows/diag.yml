@@ -13,7 +13,7 @@ on:
       commit:
         default: 39ce2706c2a48b99868dda2c41f881077f683b70
       node:
-        default: "26"
+        default: "24"
 
 permissions:
   contents: read
@@ -31,38 +31,45 @@ jobs:
         with:
           repository: brrrty/brrrty
           ref: ${{ inputs.brrrty_ref }}
+          fetch-depth: 0
           path: brrrty
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ inputs.node }}
-      - name: Build brrrty
+      - name: Build main and the branch
         working-directory: brrrty
-        run: cargo build --release --locked -p brrrty
-      - name: Site, patched plugin, build
+        run: |
+          cargo build --release --locked -p brrrty && cp target/release/brrrty "$RUNNER_TEMP/branch"
+          git checkout -q origin/main
+          cargo build --release --locked -p brrrty && cp target/release/brrrty "$RUNNER_TEMP/main"
+      - name: Time both and 11ty, in turns
         env:
           REPO: ${{ inputs.repo }}
           SHA: ${{ inputs.commit }}
         run: |
+          set +e
           git init -q site && cd site
           git fetch -q --depth 1 "https://github.com/$REPO.git" "$SHA" && git checkout -q FETCH_HEAD
           npm ci --no-audit --no-fund > "$RUNNER_TEMP/install.log" 2>&1
-          node "$GITHUB_WORKSPACE/corpus/diag/patch-pack11ty.mjs" node_modules/eleventy-plugin-pack11ty/_11ty/assets.js
-          "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" init --yes --dir . > "$RUNNER_TEMP/init.log" 2>&1 || true
-          SOURCE_DATE_EPOCH=1700000000 "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" build --quiet --output "$RUNNER_TEMP/out" > "$RUNNER_TEMP/build.log" 2>&1 || echo "exit=$?" >> "$RUNNER_TEMP/build.log"
-          grep -c DIAG "$RUNNER_TEMP/build.log" || true
-          rm -rf _site
-          npx @11ty/eleventy > "$RUNNER_TEMP/11ty.log" 2>&1 || echo "exit=$?" >> "$RUNNER_TEMP/11ty.log"
-          find _site -path '*11tydata*' > "$RUNNER_TEMP/11ty-11tydata-files.txt" 2>&1 || true
-          for f in $(find _site -path '*11tydata*' -type f | head -3); do echo "== $f" >> "$RUNNER_TEMP/11ty-11tydata-files.txt"; head -c 300 "$f" >> "$RUNNER_TEMP/11ty-11tydata-files.txt"; done
-          ls "$RUNNER_TEMP/out/assets/sass" 2>&1 | head -40 || true
+          "$RUNNER_TEMP/branch" init --yes --dir . > "$RUNNER_TEMP/init.log" 2>&1 || true
+          export SOURCE_DATE_EPOCH=1700000000
+          for i in 1 2 3 4 5; do
+            for v in main branch 11ty; do
+              rm -rf _site; sync
+              a=$(date +%s%3N)
+              if [ $v = 11ty ]; then npx @11ty/eleventy --quiet > "$RUNNER_TEMP/time-$v-$i.log" 2>&1
+              else BRRRTY_JS_TRACE=1 "$RUNNER_TEMP/$v" build --quiet > "$RUNNER_TEMP/time-$v-$i.log" 2>&1; fi
+              rc=$?
+              echo "$v $i $(( $(date +%s%3N) - a )) rc=$rc files=$(find _site -type f | wc -l) $(grep -h 'pages rendered\|check took\|in place\|build done\|written while' "$RUNNER_TEMP/time-$v-$i.log" | grep -o '[0-9.]* m\?s\b\|written while' | tr '\n' ' ')" | tee -a "$RUNNER_TEMP/times.txt"
+            done
+          done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: diag
           path: |
-            ${{ runner.temp }}/build.log
+            ${{ runner.temp }}/times.txt
+            ${{ runner.temp }}/time-*.log
             ${{ runner.temp }}/init.log
-            ${{ runner.temp }}/11ty.log
-            ${{ runner.temp }}/11ty-11tydata-files.txt
           retention-days: 1
