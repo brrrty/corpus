@@ -1,0 +1,1 @@
+{% for g in collections.post | groups | inTitle %}{{ g.items | titles }}{% endfor %}

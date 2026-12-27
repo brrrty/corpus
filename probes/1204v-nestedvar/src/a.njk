@@ -1,0 +1,1 @@
+{% set x = collections.post | groups %}{{ x[0].items | titles }};{{ collections.post | groups | inRank | show }};{{ x[0].items | titles }}

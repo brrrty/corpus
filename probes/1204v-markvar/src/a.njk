@@ -1,0 +1,1 @@
+{% set x = collections.post | objs %}{{ collections.post | objs | bump(1) | ns }};{{ x | ns }};{{ x[0].n }}
