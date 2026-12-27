@@ -1,0 +1,22 @@
+const memo = {}; let saved; let calls = 0;
+module.exports = function (c) {
+  const t = (a, b) => (a.data.title < b.data.title ? -1 : 1);
+  const by = (l) => l.sort((a, b) => b.data.rank - a.data.rank);
+  const sortMemo = (how) => { if (how === "rank") by(memo.x); else memo.x.sort(t); return ""; };
+  c.addFilter("byRank", by);
+  c.addFilter("titles", (l) => l.map((p) => p.data.title).join());
+  c.addFilter("tagged", (l, k) => (memo[k] ??= l.filter((p) => p.data.rank > 0)));
+  c.addFilter("byTitle", (l) => l.sort(t));
+  c.addFilter("withText", (l, s) => l.map((p) => p.data.title).join() + "/" + s);
+  c.addFilter("copy", (l) => { calls++; return l.slice(); });
+  c.addShortcode("sortit", sortMemo);
+  c.addShortcode("sortsafe", (how) => (memo.x ? sortMemo(how) : ""));
+  c.addShortcode("flipit", () => { memo.x.reverse(); return ""; });
+  c.addShortcode("show", () => memo.x.map((p) => p.data.title).join());
+  c.addAsyncShortcode("sortlater", async (how) => { await null; return sortMemo(how); });
+  c.addAsyncShortcode("sorttimer", async (how) => { await new Promise((r) => setTimeout(r, 5)); return sortMemo(how); });
+  c.addAsyncShortcode("notetimer", async (s) => { await new Promise((r) => setTimeout(r, 5)); calls++; return s; });
+  c.addPairedShortcode("sortpair", (body, how) => { sortMemo(how); return body; });
+  c.addGlobalData("sortglobal", () => sortMemo);
+  return { dir: { input: "src" } };
+};

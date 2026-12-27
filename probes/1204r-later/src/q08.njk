@@ -1,0 +1,1 @@
+{% set x = collections.post | tagged("x") | byRank %}{% sortlater "title" %}{{ x | titles }}
