@@ -1,0 +1,1 @@
+{% set x = collections.post | tagged("x") | byRank %}{% set o = collections.post | tagged("x") | wrap %}{{ collections.post | tagged("x") | byTitle | titles }};{{ x | titles }};{{ o.l | titles }}

@@ -1,0 +1,8 @@
+---
+pagination:
+  data: collections.post
+  size: 1
+  alias: it
+permalink: "pg/{{ pagination.pageNumber }}/"
+---
+{% set x = collections.post | tagged("x") | byRank %}{{ collections.post | tagged("x") | byTitle | titles }};{{ x | titles }};{{ it.data.title }}
