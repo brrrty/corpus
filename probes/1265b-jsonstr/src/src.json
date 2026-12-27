@@ -1,0 +1,1 @@
+{"eleventyComputed": {"n": "{{ 'yes' if [].lastItem else 'no' }}"}}
