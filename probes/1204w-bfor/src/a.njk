@@ -1,0 +1,1 @@
+{% for p in collections.post | tagged("x") | byTitle | reverse %}{{ p.data.title }}{% endfor %}
