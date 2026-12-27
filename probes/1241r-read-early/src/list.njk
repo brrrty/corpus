@@ -1,0 +1,4 @@
+---
+eleventyExcludeFromCollections: true
+---
+{% for p in collections.post %}{{ p.fileSlug }}={{ p.data.a }}:{{ p.data.seen | join(" ") if p.data.seen }};{% endfor %}
