@@ -1,0 +1,9 @@
+---
+layout: l.njk
+pagination:
+  data: items
+  size: 1
+items: [1, 2, 3]
+permalink: "p/{{ pagination.pageNumber }}/"
+---
+{{ pagination.items[0] | inContent }}

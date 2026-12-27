@@ -1,0 +1,4 @@
+---
+layout: l.njk
+---
+{% for p in collections.post %}{{ p.templateContent | safe }}{% endfor %}{{ "reader" | inContent }}
