@@ -54,12 +54,13 @@ jobs:
           npm ci --no-audit --no-fund > "$RUNNER_TEMP/install.log" 2>&1
           "$RUNNER_TEMP/branch" init --yes --dir . > "$RUNNER_TEMP/init.log" 2>&1 || true
           export SOURCE_DATE_EPOCH=1700000000
-          for i in 1 2 3 4 5; do
+          E="env -i PATH=$PATH HOME=$HOME TZ=UTC LANG=en_US.UTF-8 SOURCE_DATE_EPOCH=1700000000"
+          for i in 1 2 3; do
             for v in main branch 11ty; do
               rm -rf _site; sync
               a=$(date +%s%3N)
-              if [ $v = 11ty ]; then npx @11ty/eleventy --quiet > "$RUNNER_TEMP/time-$v-$i.log" 2>&1
-              else BRRRTY_JS_TRACE=1 "$RUNNER_TEMP/$v" build --quiet > "$RUNNER_TEMP/time-$v-$i.log" 2>&1; fi
+              if [ $v = 11ty ]; then $E npx @11ty/eleventy --quiet > "$RUNNER_TEMP/time-$v-$i.log" 2>&1
+              else $E BRRRTY_JS_TRACE=1 "$RUNNER_TEMP/$v" build --quiet > "$RUNNER_TEMP/time-$v-$i.log" 2>&1; fi
               rc=$?
               echo "$v $i $(( $(date +%s%3N) - a )) rc=$rc files=$(find _site -type f | wc -l) $(grep -h 'pages rendered\|check took\|in place\|build done\|written while' "$RUNNER_TEMP/time-$v-$i.log" | grep -o '[0-9.]* m\?s\b\|written while' | tr '\n' ' ')" | tee -a "$RUNNER_TEMP/times.txt"
             done
