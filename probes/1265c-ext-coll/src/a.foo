@@ -1,0 +1,4 @@
+---
+tags: t
+---
+typeof [1].lastItem
