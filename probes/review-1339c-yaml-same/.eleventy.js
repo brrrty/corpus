@@ -1,0 +1,1 @@
+module.exports = c => { c.setFrontMatterParsingOptions({engines:{yaml:s=>({z:'P:'+s.trim()})}}); c.addTemplate('_includes/l.njk','---\nz: VIRT\n---\n<v>{{ content | safe }}{{ z }}</v>',{}); return {templateFormats:['md','njk'],dir:{input:'src'}}; };
