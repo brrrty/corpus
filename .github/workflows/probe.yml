@@ -1,8 +1,0 @@
-name: Probe rerun
-on: workflow_dispatch
-permissions: {}
-jobs:
-  fail:
-    runs-on: ubuntu-24.04
-    steps:
-      - run: exit 1
