@@ -1,0 +1,1 @@
+module.exports = c => { c.addTemplate('_includes/l.njk','<v>{{ content | safe }}{{ z }}</v>',{}); c.addTemplate('_includes/m.njk','---js\n{ z: 1 }\n---\n<m>{{ content | safe }}{{ z }}</m>',{}); return {templateFormats:['md','njk'],dir:{input:'src'}}; };
