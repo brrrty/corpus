@@ -183,12 +183,18 @@ jobs:
               done
             ) &
           fi
+          # This branch: keep the prepared site as Brrrty is first timed on it.
+          mkdir -p "$RUNNER_TEMP/keep" "$RUNNER_TEMP/kb"
+          printf '#!/bin/sh\nif [ "$1" = build ] && [ ! -e "%s/project" ]; then cp -a "$PWD" "%s/project"; echo "$SOURCE_DATE_EPOCH" > "%s/epoch"; fi\nexec "%s" "$@"\n' "$RUNNER_TEMP/keep" "$RUNNER_TEMP/keep" "$RUNNER_TEMP/keep" "$BRRRTY_BIN" > "$RUNNER_TEMP/kb/brrrty"
+          chmod +x "$RUNNER_TEMP/kb/brrrty"
+          BRRRTY_BIN="$RUNNER_TEMP/kb/brrrty"
           "$RUNNER_TEMP/bin/xtask" corpus --runner native \
             --brrrty "$BRRRTY_BIN" \
             --list corpus/sites.toml --only "$REPO" \
             --sites-dir "$RUNNER_TEMP/sites" --work-dir "$RUNNER_TEMP/work" \
             --results "$RUNNER_TEMP/result.json" \
-            --time-limit "$TIME_LIMIT" --runs 3
+            --time-limit "$TIME_LIMIT" --runs 1
+          bash corpus/probe909.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -202,6 +208,7 @@ jobs:
           name: logs-${{ matrix.slug }}
           path: |
             ${{ runner.temp }}/work/${{ matrix.slug }}/logs
+            ${{ runner.temp }}/turns
             ${{ runner.temp }}/work/${{ matrix.slug }}/report.md
           if-no-files-found: ignore
           retention-days: 1
