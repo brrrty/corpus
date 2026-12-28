@@ -158,6 +158,14 @@ jobs:
           if [ -n "$TRACE_ONLY" ]; then
             export BRRRTY_JS_TRACE=1
           fi
+          # The runner can die with nothing uploaded; the job log survives. Say how memory goes.
+          (
+            while sleep 10; do
+              echo "MEM $(date +%T) avail $(free -m | awk '/Mem/{print $7}') swapfree $(free -m | awk '/Swap/{print $4}') disk $(df -m --output=avail "$RUNNER_TEMP" | tail -1) | $(ps -eo rss,etimes,comm --sort=-rss | awk 'NR>1&&NR<5{printf "%s:%dMB:%ss ",$3,$1/1024,$2}')"
+              f=$(ls -t "$RUNNER_TEMP"/work/*/logs/*.log 2>/dev/null | head -1)
+              [ -n "$f" ] && echo "LOG $(basename "$f") $(grep -aE '^(brrrty: phase|note: (progress|still|the replay))' "$f" | tail -1 | cut -c1-260)"
+            done
+          ) &
           if [ -n "$TRACE" ]; then
             export BRRRTY_JS_TRACE=1
             # A build that never ends: sample where brrrty is, three times.
