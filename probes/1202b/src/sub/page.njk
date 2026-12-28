@@ -1,0 +1,14 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+fromown: own
+eleventyComputed:
+  fromown: O {{ it }}
+  fromglobal: G {{ it }}
+  fromdir: D {{ it }}
+  fresh: N {{ it }}
+permalink: /b/{{ it }}/
+---
+[{{ fromown }}][{{ fromglobal }}][{{ fromdir }}][{{ fresh }}]

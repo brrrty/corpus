@@ -1,0 +1,1 @@
+module.exports = class { data() { return { title: "base" }; } render(data) { return `L[${data.title}|${({ ...data }).title}|${Object.keys(data).includes("title")}|${"title" in data}]\n${data.content}`; } };

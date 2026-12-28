@@ -1,0 +1,13 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+layout: l.njk
+eleventyComputed:
+  title: T {{ it }}
+  again: "A {{ title }}"
+  fn: x
+permalink: /njk/{{ it }}/
+---
+[{{ title }}][{{ again }}]

@@ -1,0 +1,20 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+num: 1
+flag: false
+name: own
+obj:
+  a: base
+  b: keep
+eleventyComputed:
+  num: 7
+  flag: true
+  name: n-{{ it }}
+  obj:
+    a: O {{ it }}
+permalink: /c/{{ it }}/{{ name }}x/
+---
+[{{ num }}][{{ flag }}][{{ name }}][{{ obj.a }}][{{ obj.b }}]
