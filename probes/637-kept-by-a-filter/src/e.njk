@@ -1,0 +1,1 @@
+{% set l = collections.post | tagged("o") %}{% for p in l %}{{ p.data.title }},{% endfor %}
