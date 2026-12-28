@@ -64,7 +64,7 @@ jobs:
               unchecked) $E BRRRTY_JS_TRACE=1 "$@" "$RUNNER_TEMP/main" build --no-order-check --quiet;;
             esac
           }
-          clean() { rm -rf _site .cache/brrrty node_modules/.cache/brrrty; sync; }
+          clean() { rm -rf _site "$HOME/.cache/brrrty"; sync; }
           for v in checked unchecked; do
             clean; run $v BRRRTY_NODE="$RUNNER_TEMP/node-$v" > "$RUNNER_TEMP/prof-$v.log" 2>&1
           done
