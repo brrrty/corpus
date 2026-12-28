@@ -1,0 +1,4 @@
+---
+layout: l.njk
+---
+{% set x = collections.post | tagged("x") | byRank %}{{ x | titles }}
