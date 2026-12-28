@@ -1,0 +1,12 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+arr: [a, b]
+copy: [c]
+obj:
+  k: v
+permalink: /late/{{ it }}/
+---
+arr={{ arr }} obj={{ obj.k }} copy={{ copy }} after={{ after }}

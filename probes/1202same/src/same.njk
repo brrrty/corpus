@@ -1,0 +1,19 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+layout: l.njk
+arr: [a, b]
+obj:
+  k: v
+ocopy:
+  k: v
+cond: [x]
+changed: [h]
+fmdate: 2020-01-02
+nan: .nan
+str: s
+permalink: /same/{{ it }}/
+---
+arr={{ arr }} obj={{ obj.k }} gobj={{ gobj.k }} dir={{ dir }} cond={{ cond }} copy={{ copy }} ocopy={{ ocopy.k }} when={{ when.getTime() if when else "" }} fmdate={{ fmdate.getTime() if fmdate else "" }} two1={{ two1 }} il={{ il }} changed={{ changed }} list={{ list }} nan={{ nan }} str={{ str }}
