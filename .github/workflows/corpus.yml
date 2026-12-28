@@ -18,7 +18,7 @@ on:
         required: true
         default: main
       site:
-        description: Only this site (owner/name); empty runs them all
+        description: Only these sites (owner/name, separated by spaces); empty runs them all
         required: false
         default: ""
       trace:
@@ -66,11 +66,13 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os, tomllib
           sites = tomllib.load(open("sites.toml", "rb"))["site"]
-          only = os.environ.get("ONLY", "").strip()
+          only = os.environ.get("ONLY", "").split()
           if only:
-              sites = [s for s in sites if only in (s["repo"], s["repo"].replace("/", "__"))]
-              if not sites:
-                  raise SystemExit(f"no site in sites.toml matches {only!r}")
+              names = lambda s: {s["repo"], s["repo"].replace("/", "__")}
+              for name in only:
+                  if not any(name in names(s) for s in sites):
+                      raise SystemExit(f"no site in sites.toml matches {name!r}")
+              sites = [s for s in sites if names(s) & set(only)]
           matrix = [
               {"repo": s["repo"], "slug": s["repo"].replace("/", "__"), "node": s.get("node", "24")}
               for s in sites
