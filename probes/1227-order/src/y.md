@@ -1,0 +1,4 @@
+---
+layout: y
+---
+page y
