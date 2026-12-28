@@ -1,0 +1,11 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+title: own
+eleventyComputed:
+  title: "T {{ it }}"
+permalink: /inc/{{ it }}/
+---
+{% include "inc.njk" %}{% import "mac.njk" as mm with context %}{{ mm.m(1) }}{% set z = title %}[{{ z }}]{% if title %}yes{% else %}no{% endif %}

@@ -1,0 +1,12 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+title: own
+eleventyComputed:
+  title: "T {{ it }}"
+  again: "A {{ title }}"
+permalink: /ext/{{ it }}/
+---
+[{{ title }}][{{ again }}]

@@ -1,0 +1,10 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+layout: l.njk
+eleventyComputed:
+  permalink: "/perm/{{ it }}/"
+---
+[{{ permalink }}][{{ page.url }}]
