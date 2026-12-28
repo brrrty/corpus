@@ -1,0 +1,13 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+arr: [a, b]
+obj:
+  k: v
+str: s
+cond: [x]
+permalink: /ident/{{ it }}/
+---
+[{{ arr | join(",") }}][{{ obj.k }}][{{ gobj.k }}][{{ str }}][{{ cond | join(",") }}][{{ copy | join(",") }}]

@@ -1,0 +1,11 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: title
+title: old
+eleventyComputed:
+  title: "A {{ title }}"
+permalink: /alias/{{ pagination.pageNumber }}/
+---
+[{{ title }}]

@@ -1,0 +1,11 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+layout: m.njk
+eleventyComputed:
+  title: T {{ it }}
+permalink: /chain/{{ it }}/
+---
+[{{ title }}]{% ctx %}

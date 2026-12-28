@@ -1,0 +1,11 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+a:
+b:
+c: x
+permalink: /nulls/{{ it }}/
+---
+[{{ a }}|{{ a === null }}|{{ a === undefined }}][{{ b }}][{{ c === null }}|{{ c === undefined }}]
