@@ -1,0 +1,12 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+who: old
+eleventyComputed:
+  who: new
+permalink:
+  "/pl/{{ it }}-{{ who }}/"
+---
+[{{ who }}]{% include "inc.njk" %}{% for k in [1] %}{% set who2 = who %}({{ who2 }}){% endfor %}

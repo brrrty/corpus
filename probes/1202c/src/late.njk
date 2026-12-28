@@ -1,0 +1,14 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+layout: l.njk
+count: old
+after: old
+eleventyComputed:
+  count: "{{ collections.posts | length }}"
+  after: "A{{ collections.posts | length }}{{ count }}"
+permalink: /late/{{ it }}/
+---
+[{{ count }}][{{ after }}]

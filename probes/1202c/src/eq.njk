@@ -1,0 +1,19 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+layout: l.njk
+same: keep
+n: 2
+b: true
+chg: old
+eleventyComputed:
+  title: base
+  same: keep
+  n: 2
+  b: true
+  chg: new
+permalink: /eq/{{ it }}/
+---
+[{{ same }}][{{ n }}][{{ b }}][{{ chg }}]
