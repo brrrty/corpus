@@ -39,7 +39,10 @@ jobs:
           node-version: ${{ inputs.node }}
       - name: Build brrrty
         working-directory: brrrty
-        run: cargo build --release --locked -p brrrty && cp target/release/brrrty "$RUNNER_TEMP/main"
+        run: |
+          cargo build --release --locked -p brrrty && cp target/release/brrrty "$RUNNER_TEMP/branch"
+          git checkout -q origin/main
+          cargo build --release --locked -p brrrty && cp target/release/brrrty "$RUNNER_TEMP/main"
       - name: Profile each, then time each in turns
         env:
           REPO: ${{ inputs.repo }}
@@ -51,7 +54,7 @@ jobs:
           npm ci --no-audit --no-fund > "$RUNNER_TEMP/install.log" 2>&1
           "$RUNNER_TEMP/main" init --yes --dir . > "$RUNNER_TEMP/init.log" 2>&1 || true
           E="env -i PATH=$PATH HOME=$HOME TZ=UTC LANG=en_US.UTF-8 SOURCE_DATE_EPOCH=1700000000"
-          for v in checked unchecked 11ty; do
+          for v in main branch 11ty; do
             mkdir -p "$RUNNER_TEMP/prof/$v"
             printf '#!/bin/sh\nexport PROF_DIR="%s"\nexec "%s" --require "%s" "$@"\n' "$RUNNER_TEMP/prof/$v" "$(command -v node)" "$GITHUB_WORKSPACE/corpus/diag/prof.cjs" > "$RUNNER_TEMP/node-$v"
             chmod +x "$RUNNER_TEMP/node-$v"
@@ -60,17 +63,15 @@ jobs:
             v=$1; shift
             case $v in
               11ty) $E "$@" npx @11ty/eleventy --quiet;;
-              checked) $E BRRRTY_JS_TRACE=1 "$@" "$RUNNER_TEMP/main" build --quiet;;
-              unchecked) $E BRRRTY_JS_TRACE=1 "$@" "$RUNNER_TEMP/main" build --no-order-check --quiet;;
+              *) $E BRRRTY_JS_TRACE=1 "$@" "$RUNNER_TEMP/$v" build --quiet;;
             esac
           }
           clean() { rm -rf _site "$HOME/.cache/brrrty"; sync; }
-          for v in checked unchecked; do
+          for v in branch; do
             clean; run $v BRRRTY_NODE="$RUNNER_TEMP/node-$v" > "$RUNNER_TEMP/prof-$v.log" 2>&1
           done
-          clean; $E "$RUNNER_TEMP/node-11ty" node_modules/@11ty/eleventy/cmd.cjs --quiet > "$RUNNER_TEMP/prof-11ty.log" 2>&1
           for i in 1 2 3; do
-            for v in checked unchecked 11ty; do
+            for v in main branch 11ty; do
               clean
               a=$(date +%s%3N)
               run $v > "$RUNNER_TEMP/time-$v-$i.log" 2>&1
