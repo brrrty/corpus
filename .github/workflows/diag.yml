@@ -9,9 +9,9 @@ on:
       brrrty_ref:
         default: main
       repo:
-        default: nhoizey/activites.nicolas-hoizey.com
+        default: cfjedimaster/raymondcamden2023
       commit:
-        default: 39ce2706c2a48b99868dda2c41f881077f683b70
+        default: e3261bb5ba31b540e1e741e85845a574daf14d17
       node:
         default: "24"
 
@@ -37,13 +37,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ inputs.node }}
-      - name: Build main and the branch
+      - name: Build brrrty
         working-directory: brrrty
-        run: |
-          cargo build --release --locked -p brrrty && cp target/release/brrrty "$RUNNER_TEMP/branch"
-          git checkout -q origin/main
-          cargo build --release --locked -p brrrty && cp target/release/brrrty "$RUNNER_TEMP/main"
-      - name: Time both and 11ty, in turns
+        run: cargo build --release --locked -p brrrty && cp target/release/brrrty "$RUNNER_TEMP/main"
+      - name: Profile each, then time each in turns
         env:
           REPO: ${{ inputs.repo }}
           SHA: ${{ inputs.commit }}
@@ -52,17 +49,33 @@ jobs:
           git init -q site && cd site
           git fetch -q --depth 1 "https://github.com/$REPO.git" "$SHA" && git checkout -q FETCH_HEAD
           npm ci --no-audit --no-fund > "$RUNNER_TEMP/install.log" 2>&1
-          "$RUNNER_TEMP/branch" init --yes --dir . > "$RUNNER_TEMP/init.log" 2>&1 || true
-          export SOURCE_DATE_EPOCH=1700000000
+          "$RUNNER_TEMP/main" init --yes --dir . > "$RUNNER_TEMP/init.log" 2>&1 || true
           E="env -i PATH=$PATH HOME=$HOME TZ=UTC LANG=en_US.UTF-8 SOURCE_DATE_EPOCH=1700000000"
+          for v in checked unchecked 11ty; do
+            mkdir -p "$RUNNER_TEMP/prof/$v"
+            printf '#!/bin/sh\nexport PROF_DIR="%s"\nexec "%s" --require "%s" "$@"\n' "$RUNNER_TEMP/prof/$v" "$(command -v node)" "$GITHUB_WORKSPACE/corpus/diag/prof.cjs" > "$RUNNER_TEMP/node-$v"
+            chmod +x "$RUNNER_TEMP/node-$v"
+          done
+          run() { # variant, extra env
+            v=$1; shift
+            case $v in
+              11ty) $E "$@" npx @11ty/eleventy --quiet;;
+              checked) $E BRRRTY_JS_TRACE=1 "$@" "$RUNNER_TEMP/main" build --quiet;;
+              unchecked) $E BRRRTY_JS_TRACE=1 "$@" "$RUNNER_TEMP/main" build --no-order-check --quiet;;
+            esac
+          }
+          clean() { rm -rf _site .cache/brrrty node_modules/.cache/brrrty; sync; }
+          for v in checked unchecked; do
+            clean; run $v BRRRTY_NODE="$RUNNER_TEMP/node-$v" > "$RUNNER_TEMP/prof-$v.log" 2>&1
+          done
+          clean; $E "$RUNNER_TEMP/node-11ty" node_modules/@11ty/eleventy/cmd.cjs --quiet > "$RUNNER_TEMP/prof-11ty.log" 2>&1
           for i in 1 2 3; do
-            for v in main branch 11ty; do
-              rm -rf _site; sync
+            for v in checked unchecked 11ty; do
+              clean
               a=$(date +%s%3N)
-              if [ $v = 11ty ]; then $E npx @11ty/eleventy --quiet > "$RUNNER_TEMP/time-$v-$i.log" 2>&1
-              else $E BRRRTY_JS_TRACE=1 "$RUNNER_TEMP/$v" build --quiet > "$RUNNER_TEMP/time-$v-$i.log" 2>&1; fi
+              run $v > "$RUNNER_TEMP/time-$v-$i.log" 2>&1
               rc=$?
-              echo "$v $i $(( $(date +%s%3N) - a )) rc=$rc files=$(find _site -type f | wc -l) $(grep -h 'pages rendered\|check took\|in place\|build done\|written while' "$RUNNER_TEMP/time-$v-$i.log" | grep -o '[0-9.]* m\?s\b\|written while' | tr '\n' ' ')" | tee -a "$RUNNER_TEMP/times.txt"
+              echo "$v $i $(( $(date +%s%3N) - a )) rc=$rc files=$(find _site -type f | wc -l)" | tee -a "$RUNNER_TEMP/times.txt"
             done
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -72,5 +85,7 @@ jobs:
           path: |
             ${{ runner.temp }}/times.txt
             ${{ runner.temp }}/time-*.log
+            ${{ runner.temp }}/prof-*.log
+            ${{ runner.temp }}/prof
             ${{ runner.temp }}/init.log
           retention-days: 1
