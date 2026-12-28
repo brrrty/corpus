@@ -9,7 +9,6 @@ module.exports = {
     fromlayout: async (d) => d.fromlayout,
     cond: (d) => (d.it === "p" ? d.cond : ["y"]),
     copy: (d) => [...d.copy],
-    ocopy: (d) => ({ ...d.ocopy }),
     when: (d) => d.when,
     fmdate: (d) => d.fmdate,
     two1: (d) => d.two2,
