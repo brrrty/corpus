@@ -4,5 +4,5 @@ module.exports = function (c) {
   c.addExtension("TXT", x);
   c.addTemplateFormats("Foo");
   c.addExtension("Foo", x);
-  return { templateFormats: [], dir: { input: "src" } };
+  return { templateFormats: ["md"], dir: { input: "src" } };
 };
