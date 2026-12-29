@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head><script webc:setup>
+const { runMode } = eleventy.env, { generator } = eleventy, links = collections.all.map((p) => p.url);
+</script><title @text="title || metadata.title"></title></head>
+<body>
+<site-header><nav slot="nav"><ul><script webc:type="js">
+[...links.map((l) => `<li><a href="${l}"${l == this.page.url ? ` aria-current="page"` : ``}>${l}</a></li>`), runMode == "serve" ? "<li>x</li>" : ``].join("");
+</script></ul></nav></site-header>
+<main @html="content"></main>
+<site-footer></site-footer>
+<script type="module" webc:keep @text="getBundle('js')"></script>
+</body>
+</html>
