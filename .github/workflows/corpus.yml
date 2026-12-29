@@ -201,8 +201,9 @@ jobs:
               --list corpus/sites.toml --only "$REPO" \
               --sites-dir "$RUNNER_TEMP/sites" --work-dir "$RUNNER_TEMP/work" \
               --results "$RUNNER_TEMP/result.json" \
-              --time-limit "$TIME_LIMIT" --runs 1 || true
+              --time-limit "$TIME_LIMIT" --runs 3 || true
             mkdir -p "$RUNNER_TEMP/turns/$turn"
+            cp "$RUNNER_TEMP/result.json" "$RUNNER_TEMP/turns/$turn/" || true
             cp -r "$RUNNER_TEMP"/work/*/logs "$RUNNER_TEMP"/work/*/report.md "$RUNNER_TEMP/turns/$turn/" || true
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
