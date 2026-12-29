@@ -1,0 +1,1 @@
+module.exports = (d) => d.page.date.getUTCFullYear() + '|' + d.content;

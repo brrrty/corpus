@@ -1,0 +1,4 @@
+---js
+{ eleventyComputed: { pick: (d) => d.collections.own[0] } }
+---
+{{ pick.date | setYear }}

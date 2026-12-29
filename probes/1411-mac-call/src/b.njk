@@ -1,0 +1,1 @@
+{% macro n() %}{{ caller() }}{% endmacro %}{% macro m(nums) %}{% call n() %}{{ nums.list }}{% endcall %}{% endmacro %}[{{ m() }}]
