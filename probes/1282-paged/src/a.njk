@@ -1,0 +1,9 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: item
+list: [b, c]
+permalink: "{{ item }}.html"
+---
+{{ item | remember }}{% if item == "b" %};{{ collections.other[0].templateContent }}{% endif %}
