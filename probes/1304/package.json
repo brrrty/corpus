@@ -1,0 +1,1 @@
+{ "type": "commonjs", "dependencies": { "@11ty/eleventy-plugin-webc": "0.11.0" } }
