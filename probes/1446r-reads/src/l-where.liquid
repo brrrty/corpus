@@ -1,0 +1,1 @@
+{% assign o = collections.post[0].data.origin %}[{% assign w = collections.post | where: 'data.origin.data.settings.iso.number', 3 %}{{ w.size }}]

@@ -1,0 +1,4 @@
+---js
+{ eleventyComputed: { t: (d) => { d.collections.post.length; return { ...d.site.meta }; } } }
+---
+[{{ t.extra }}|{{ t.title }}]

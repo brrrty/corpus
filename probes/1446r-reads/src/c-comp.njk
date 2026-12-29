@@ -1,0 +1,4 @@
+---js
+{ eleventyComputed: { t: (d) => "v" + d.collections.post[0].data.origin.data.settings.iso.number } }
+---
+[{{ t }}]
