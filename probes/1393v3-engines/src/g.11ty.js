@@ -1,0 +1,1 @@
+module.exports = class { data() { return { title: 'g' }; } render(d) { return d.title; } };

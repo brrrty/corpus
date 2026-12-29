@@ -1,0 +1,1 @@
+module.exports = { map: new Map([["k", "old"]]), when: new Date("2020-06-01T00:00:00Z"), cfg: new (class Cfg { constructor() { this.x = "old"; } })() };

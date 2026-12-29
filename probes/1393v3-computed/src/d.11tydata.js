@@ -1,0 +1,1 @@
+module.exports = { eleventyComputed: { rel: (d) => d.nums.list.join() } };
