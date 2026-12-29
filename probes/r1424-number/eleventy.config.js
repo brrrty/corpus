@@ -1,0 +1,1 @@
+module.exports = (c) => { c.addTransform("t", function (s) { return this.url === "/post/" ? 5 : s; }); c.addTransform("u", function (s) { return typeof s + ":" + s; }); return { dir: { input: "src" } }; };

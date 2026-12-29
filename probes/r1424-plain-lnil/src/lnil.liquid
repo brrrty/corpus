@@ -1,0 +1,5 @@
+---
+permalink: /lnil.xml
+eleventyExcludeFromCollections: true
+---
+{% for post in collections.post %}{{ post.content | renderTransforms: post.data.page, nil }}{% endfor %}

@@ -1,0 +1,5 @@
+---
+permalink: /macro.xml
+eleventyExcludeFromCollections: true
+---
+{% macro m(s) %}{{ s | renderTransforms | safe }}{% endmacro %}[{{ m("<b>q</b>") }}]

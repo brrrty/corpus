@@ -1,0 +1,1 @@
+module.exports = (c) => { c.addPlugin(c.resolvePlugin("@11ty/eleventy/id-attribute-plugin")); c.addPlugin(c.resolvePlugin("@11ty/eleventy/inputpath-to-url-plugin")); c.addTransform("a", function (s) { return s + "|" + this.baseHref; }); return { dir: { input: "src" } }; };

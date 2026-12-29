@@ -1,0 +1,1 @@
+module.exports = (c) => { c.htmlTransformer.addPosthtmlPlugin("html", (ctx) => (tree) => { tree.match({ tag: "p" }, (n) => { n.attrs = { ...n.attrs, "data-x": `${ctx.url} ${ctx.baseHref} ${ctx.page.fileSlug}` }; return n; }); }); return { dir: { input: "src" } }; };

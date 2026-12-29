@@ -1,0 +1,5 @@
+---
+permalink: /lassign.xml
+eleventyExcludeFromCollections: true
+---
+{% for post in collections.post %}{% assign x = post.content | renderTransforms: post.data.page %}{{ x }}{% endfor %}

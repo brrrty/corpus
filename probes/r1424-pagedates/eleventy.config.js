@@ -1,0 +1,1 @@
+module.exports = (c) => { c.addTransform("a", function (s) { return s + "|" + (this.page.date instanceof Date) + "|" + Object.keys(this).join() + "|" + Object.keys(this.page).join() + "|" + this.page.filePathStem; }); return { dir: { input: "src" } }; };

@@ -1,0 +1,5 @@
+---
+permalink: /undef.xml
+eleventyExcludeFromCollections: true
+---
+{% for post in collections.post %}{% set p = post.data.page %}{{ missing | renderTransforms(p) | safe }}{% endfor %}
