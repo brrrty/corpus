@@ -1,0 +1,4 @@
+---
+list: [&o { a: 1 }, *o]
+---
+{% put list.0 seen T %}{{ list[1].seen }}
