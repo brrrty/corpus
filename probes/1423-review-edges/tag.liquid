@@ -1,0 +1,33 @@
+---
+title: ""
+layout: l.liquid
+---
+{% hi %}nan:{% assign nan = "x" | plus: 1 %}{% if nan %}T{% else %}F{% endif %}[{{ nan | default: "D" }}]
+neg:{% if d.neg %}T{% else %}F{% endif %}[{{ d.neg | default: "D" }}]
+sp:{% if d.sp %}T{% else %}F{% endif %}[{{ d.sp | default: "D" }}]
+s0:{% if d.s0 %}T{% else %}F{% endif %}[{{ d.s0 | default: "D" }}]
+nul:{% if d.nul %}T{% else %}F{% endif %}[{{ d.nul | default: "D" }}]
+arr:{% if d.e %}T{% else %}F{% endif %}[{{ d.e | default: "D" }}]
+obj:{% if d.o %}T{% else %}F{% endif %}
+not:{% if not d.none %}T{% else %}F{% endif %}{% if not d.sp %}T{% else %}F{% endif %}{% if not d.zero and d.sp %}T{% else %}F{% endif %}
+filt:{% if d.none | append: "" %}T{% else %}F{% endif %}{% if d.e | size %}T{% else %}F{% endif %}{% if "ab" | size %}T{% else %}F{% endif %}
+eq:{% if d.none == false %}T{% else %}F{% endif %}{% if d.zero == false %}T{% else %}F{% endif %}{% if d.none == blank %}T{% else %}F{% endif %}{% if d.none == empty %}T{% else %}F{% endif %}{% if d.sp == blank %}T{% else %}F{% endif %}{% if d.zero == blank %}T{% else %}F{% endif %}{% if d.no == blank %}T{% else %}F{% endif %}
+nil:{% if nil %}T{% else %}F{% endif %}{% if nil == d.none %}T{% else %}F{% endif %}
+defdrop:[{{ empty | default: "D" }}][{{ blank | default: "D" }}]
+allow:[{{ d.zero | default: "D", allow_false: true }}][{{ d.none | default: "D", allow_false: true }}][{{ d.no | default: "D", allow_false: false }}]
+loop:{% for i in d.items %}{% if forloop.index0 %}T{% else %}F{% endif %}{% if forloop.first %}1{% endif %}{% if forloop %}x{% endif %}{% endfor %}
+tab:{% tablerow i in d.items cols: 2 %}{% if tablerowloop.col0 %}T{% else %}F{% endif %}{% endtablerow %}
+contains:{% if d.e contains "" %}T{% else %}F{% endif %}{% if d.none contains "" %}T{% else %}F{% endif %}
+where:{% assign w = d.items | where: "m.v" %}{% for i in w %}{{ i.n }}{% endfor %}
+where-e:{% assign w = d.items | where: "m.v", "" %}{% for i in w %}{{ i.n }}{% endfor %}
+where-f:{% assign w = d.items | where: "m.v", false %}{% for i in w %}{{ i.n }}{% endfor %}
+where-n:{% assign w = d.items | where: "m.v", nil %}{% for i in w %}{{ i.n }}{% endfor %}
+where-u:{% assign w = d.items | where: "m.v", nope %}{% for i in w %}{{ i.n }}{% endfor %}
+reject:{% assign w = d.items | reject: "m.v" %}{% for i in w %}{{ i.n }}{% endfor %}
+find:{% assign f = d.items | find: "m.v" %}{{ f.n }}[{{ d.items | find_index: "m.v" }}][{{ d.items | has: "m.v" }}]
+compact:{{ "a,,b" | split: "," | compact | size }}
+case:{% case d.none %}{% when "" %}T{% when 0 %}Z{% else %}F{% endcase %}{% case d.zero %}{% when false %}T{% else %}F{% endcase %}
+mix:{% if d.none or d.sp and d.zero %}T{% else %}F{% endif %}{% if d.zero and d.sp or d.sp %}T{% else %}F{% endif %}
+page:{% if page.date %}T{% else %}F{% endif %}{% if page.url %}T{% else %}F{% endif %}{% if collections.none %}T{% else %}F{% endif %}{% if collections.all %}T{% else %}F{% endif %}
+js:{% if d.none | same %}T{% else %}F{% endif %}[{{ "" | same | default: "D" }}][{{ 0 | same | default: "D" }}]
+inc:{% include "p", v: d.none %}{% include "p", v: 0 %}{% include "p" %}{% render "p", v: d.zero %}
