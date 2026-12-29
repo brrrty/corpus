@@ -1,8 +1,8 @@
 name: Diag
 
-# One site built several times with its own 11ty: as it is, and with its data files loading at
-# other speeds. Which pages differ says what 11ty's menus follow (brrrty#1142). Runs only on
-# Actions; the artifact is data.
+# One site's menu list as its own 11ty makes it, with its data files loading in many orders, to see
+# which siblings with the same `order` 11ty really swaps (brrrty#1142). Each build stops once the list
+# is made. Runs only on Actions; the artifact is data.
 
 on:
   workflow_dispatch:
@@ -24,26 +24,64 @@ jobs:
           git init -q site && cd site
           git fetch -q --depth 1 https://github.com/IGNF/cartes.gouv.fr-documentation.git 2b9055b8c37196f60fd26eb169f6b7ed2fa1e6ca && git checkout -q FETCH_HEAD
           npm ci --no-audit --no-fund > "$RUNNER_TEMP/out/install.log" 2>&1
-          python3 - <<'PY'
+          grep -n "getUserConfigCollection" -A14 node_modules/@11ty/eleventy/src/TemplateMap.js > "$RUNNER_TEMP/out/map.txt"
+          cat > "$RUNNER_TEMP/run.py" <<'PY'
+          import collections, concurrent.futures, glob, json, os, random, re, subprocess, sys
+          out = os.environ["RUNNER_TEMP"] + "/out"
           p = "node_modules/@11ty/eleventy/src/Util/Require.js"
           s = open(p).read()
           a = "promise = import(urlPath);"
           assert s.count(a) == 1
-          s = s.replace(a, """promise = process.env.LOAD_SEED && urlPath.includes(".11tydata.")
-          ? new Promise((r) => setTimeout(r, parseInt(__hash("md5").update(process.env.LOAD_SEED + urlPath).digest("hex").slice(0, 6), 16) % 400)).then(() => import(urlPath))
+          s = s.replace(a, """promise = urlPath.includes(".11tydata.")
+          ? new Promise((r) => setTimeout(r, __slow[Object.keys(__slow).find((k) => urlPath.includes(k))] || 0)).then(() => import(urlPath))
           : import(urlPath);""")
-          open(p, "w").write('import { createHash as __hash } from "node:crypto";\n' + s)
+          open(p, "w").write('const __slow = JSON.parse(process.env.SLOW || "{}");\n' + s)
+          p = "node_modules/@11ty/eleventy/src/TemplateMap.js"
+          s = open(p).read()
+          m = re.search(r"(let result = await [^;]*\(this\.collection\);)", s)
+          assert m, "the place that calls a config collection"
+          s = s.replace(m[1], m[1] + """
+          if (process.env.LIST_TO && name === "ignNavigation") {
+            __fs.writeFileSync(process.env.LIST_TO, JSON.stringify(result.map((p) => [p.inputPath, p.data.eleventyNavigation.key, p.data.eleventyNavigation.parent, p.data.eleventyNavigation.order])));
+            process.exit(0);
+          }""", 1)
+          open(p, "w").write('import __fs from "node:fs";\n' + s)
+          files = sorted("/" + f for f in glob.glob("content/**/*.11tydata.*", recursive=True))
+          random.seed(1142)
+          ways = [("plain", {})]
+          ways += [(f"first {f}", {g: 500 for g in files if g != f}) for f in files]
+          ways += [(f"last {f}", {f: 500}) for f in files]
+          ways += [(f"random {n}", {f: random.randrange(0, 12) * 60 for f in files}) for n in range(60)]
+          def one(at):
+              name, slow = ways[at]
+              to = f"{out}/list{at}.json"
+              r = subprocess.run(["npx", "@11ty/eleventy", "--quiet", f"--output=/tmp/site{at}"], env={**os.environ, "SLOW": json.dumps(slow), "LIST_TO": to}, capture_output=True, text=True)
+              if not os.path.exists(to):
+                  return name, None, (r.stdout + r.stderr)[-500:]
+              return name, json.load(open(to)), None
+          with concurrent.futures.ThreadPoolExecutor(3) as pool:
+              results = list(pool.map(one, range(len(ways))))
+          bad = [(n, e) for n, l, e in results if l is None]
+          seen = collections.defaultdict(lambda: collections.defaultdict(list))
+          orders = set()
+          for name, listed, _ in results:
+              if listed is None: continue
+              orders.add(json.dumps([l[0] for l in listed]))
+              groups = collections.defaultdict(list)
+              for path, key, parent, order in listed:
+                  groups[(str(parent), str(order))].append(path)
+              for g, paths in groups.items():
+                  if len(paths) > 1: seen[g][tuple(paths)].append(name)
+          with open(f"{out}/report.txt", "w") as f:
+              print(len(files), "data files,", len(ways), "builds,", len(bad), "failed,", len(orders), "different lists", file=f)
+              for b in bad[:3]: print(b, file=f)
+              for g, ways_seen in sorted(seen.items()):
+                  print("SWAPS" if len(ways_seen) > 1 else "fixed", g, len(ways_seen), file=f)
+                  for paths, names in ways_seen.items():
+                      print("   ", len(names), names[0], "|", " ".join(p.split("/ign/")[-1] for p in paths), file=f)
           PY
-          for run in plain1 plain2 seed1 seed2 seed3; do
-            seed=; case $run in seed*) seed=$run;; esac
-            LOAD_SEED=$seed SOURCE_DATE_EPOCH=1700000000 npx @11ty/eleventy --quiet > "$RUNNER_TEMP/out/$run.log" 2>&1 || echo "exit=$?" >> "$RUNNER_TEMP/out/$run.log"
-            (cd _site && find . -name '*.html' -type f | sort | xargs md5sum) > "$RUNNER_TEMP/out/$run.md5"
-            mkdir -p "$RUNNER_TEMP/html/$run" && (cd _site && find . -name '*.html' | cpio -pdm --quiet "$RUNNER_TEMP/html/$run")
-          done
-          cd "$RUNNER_TEMP/html"
-          for run in plain2 seed1 seed2 seed3; do diff -rq plain1 $run | sed "s/ and .*//" > "$RUNNER_TEMP/out/$run.differ" || true; done
-          for run in plain2 seed1; do diff -r -U0 plain1 $run | cut -c1-300 | head -c 300000 > "$RUNNER_TEMP/out/$run.diff" || true; done
-          wc -l "$RUNNER_TEMP"/out/*.differ "$RUNNER_TEMP"/out/*.md5
+          python3 "$RUNNER_TEMP/run.py"
+          head -c 3000 "$RUNNER_TEMP/out/report.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
