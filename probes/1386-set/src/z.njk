@@ -1,0 +1,1 @@
+{% for p in collections.post %}{% set i = p.data.origin.data.settings.iso %}[{{ p.fileSlug }}|{{ i.readable }}|{{ i.slug }}|{{ i.number }}|{{ i | names }}|{{ i | hasNumber }}|{{ i | dump | safe }}]{% endfor %}
