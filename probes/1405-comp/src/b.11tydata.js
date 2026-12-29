@@ -1,0 +1,1 @@
+module.exports = { eleventyComputed: { w: (d) => d.site.when } };

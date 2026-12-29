@@ -1,0 +1,1 @@
+module.exports = (d) => String(d.site.when.getUTCFullYear());
