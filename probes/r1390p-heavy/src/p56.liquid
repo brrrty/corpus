@@ -1,0 +1,5 @@
+---
+layout: l.liquid
+t: 56
+---
+{% hi %}{{ objs | sum }}{% for o in objs limit:50 %}{{ o | one }}{% endfor %}{{ box | cnt }}

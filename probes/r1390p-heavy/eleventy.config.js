@@ -1,0 +1,1 @@
+module.exports=(c)=>{c.addLiquidTag("hi",()=>({render:()=>"HI"}));c.addFilter("sum",(l)=>{let s=0;for(const o of l)s+=o.a+o.in.y.w;return s});c.addFilter("one",(o)=>o.t+o.in.z);const cn=(o)=>typeof o==="object"?Object.values(o).reduce((s,x)=>s+cn(x),0):1;c.addFilter("cnt",cn);return{dir:{input:"src"}}}
