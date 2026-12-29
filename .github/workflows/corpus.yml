@@ -94,7 +94,9 @@ jobs:
         working-directory: brrrty
         env:
           # A trace run keeps symbols so the stack samples have names.
-          CARGO_PROFILE_RELEASE_STRIP: ${{ inputs.trace && 'false' || 'true' }}
+          CARGO_PROFILE_RELEASE_STRIP: 'false'
+          CARGO_PROFILE_RELEASE_DEBUG: '1'
+          RUSTFLAGS: -C force-frame-pointers=yes
         run: |
           cargo build --release --locked -p brrrty -p xtask
           mkdir -p "$RUNNER_TEMP/bin"
@@ -110,7 +112,7 @@ jobs:
     name: ${{ matrix.repo }}
     needs: [plan, build]
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       max-parallel: 10
@@ -185,12 +187,28 @@ jobs:
               done
             ) &
           fi
+          (sudo apt-get update -qq && sudo apt-get install -y -qq linux-tools-common "linux-tools-$(uname -r)") > "$RUNNER_TEMP/perf-install.log" 2>&1 || true
+          sudo sysctl -w kernel.perf_event_paranoid=-1 kernel.kptr_restrict=0
+          mkdir -p "$RUNNER_TEMP/trace"
+          (
+            until pgrep -x brrrty > /dev/null; do sleep 1; done
+            pid=$(pgrep -x brrrty | head -1)
+            sudo perf record -F 199 -g -a -o "$RUNNER_TEMP/perf.data" -- tail --pid="$pid" -f /dev/null > "$RUNNER_TEMP/trace/record.log" 2>&1
+            sudo perf report -i "$RUNNER_TEMP/perf.data" --no-children -g none --sort comm --stdio > "$RUNNER_TEMP/trace/comm.txt" 2>&1
+            sudo perf report -i "$RUNNER_TEMP/perf.data" --no-children -g none --comm brrrty --sort symbol --percent-limit 0.2 --stdio > "$RUNNER_TEMP/trace/self.txt" 2>&1
+            sudo perf report -i "$RUNNER_TEMP/perf.data" --children -g none --comm brrrty --sort symbol --percent-limit 0.5 --stdio > "$RUNNER_TEMP/trace/children.txt" 2>&1
+            sudo perf report -i "$RUNNER_TEMP/perf.data" --no-children -g caller,0.5,callee --max-stack 12 --comm brrrty --sort symbol --percent-limit 1 --stdio > "$RUNNER_TEMP/trace/callers.txt" 2>&1
+            touch "$RUNNER_TEMP/trace/done"
+          ) &
+          perfjob=$!
+          export BRRRTY_JS_TRACE=1
           "$RUNNER_TEMP/bin/xtask" corpus --runner native \
             --brrrty "$BRRRTY_BIN" \
             --list corpus/sites.toml --only "$REPO" \
             --sites-dir "$RUNNER_TEMP/sites" --work-dir "$RUNNER_TEMP/work" \
             --results "$RUNNER_TEMP/result.json" \
             --time-limit "$TIME_LIMIT" --runs 3
+          wait $perfjob || true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -208,7 +226,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 1
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always() && inputs.trace
+        if: always()
         with:
           name: trace-${{ matrix.slug }}
           path: ${{ runner.temp }}/trace
