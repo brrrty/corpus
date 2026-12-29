@@ -1,0 +1,8 @@
+---
+title: Hi
+---
+<p><script webc:type="js">typeof type + type("x");</script></p>
+<p @text="typeof type"></p>
+<p @text="this.told()"></p>
+<p @text="told()"></p>
+<p><script webc:type="js">this.told();</script></p>
