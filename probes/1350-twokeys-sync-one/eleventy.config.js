@@ -1,0 +1,6 @@
+module.exports = (c) => {
+  let last;
+  c.addGlobalData("eleventyComputed.a", () => (data) => { if (!data.collections.all.length) return ""; last = data.page.fileSlug; return last; });
+  c.addGlobalData("eleventyComputed.b", () => (data) => { if (!data.collections.all.length) return ""; return last; });
+  return { dir: { input: "src" } };
+};
