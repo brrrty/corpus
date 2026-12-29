@@ -1,0 +1,1 @@
+module.exports = (d) => { d.collections.post[0].data.title = 'x'; return ''; };

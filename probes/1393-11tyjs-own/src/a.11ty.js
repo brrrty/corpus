@@ -1,0 +1,1 @@
+module.exports = class { data() { return { mine: [3,1,2] }; } render(d) { return d.mine.sort().join(); } };
