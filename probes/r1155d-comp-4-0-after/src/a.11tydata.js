@@ -1,0 +1,1 @@
+module.exports = { eleventyComputed: { cc: (d) => { globalThis.K ??= d.box; return 1; } } };

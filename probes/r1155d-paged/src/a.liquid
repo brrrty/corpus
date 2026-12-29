@@ -1,0 +1,5 @@
+---
+pagination: { data: objs, size: 1, alias: o }
+permalink: "a/{{ o.a }}/"
+---
+{{ o | seen }}{{ objs | cp: o }}{{ pagination.items[0] | is: o }}

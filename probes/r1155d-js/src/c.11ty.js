@@ -1,0 +1,1 @@
+module.exports = function (d) { return this.seen(d.objs[1]); };

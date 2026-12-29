@@ -1,0 +1,4 @@
+---
+date: 2030-01-01
+---
+{% for p in collections.t %}{{ p.data.own[0] | seen }}{{ p.data.own | cp: p.data.own[0] }}{{ p.data.objs | cp: objs[1] }}{{ collections.t | cp: p }}{% endfor %}

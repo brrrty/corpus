@@ -1,0 +1,1 @@
+{% assign l = 1 | mk %}{{ l[0] | seen }}{{ l[0] | seen }}{{ l | cp: l[1] }}{% assign r = objs | rev %}{{ r[0] | seen }}{{ objs | cp: r[0] }}

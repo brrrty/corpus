@@ -1,0 +1,1 @@
+module.exports = { in: Object.freeze({ a: 1 }) };

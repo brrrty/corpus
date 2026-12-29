@@ -1,0 +1,4 @@
+module.exports = function (c) {
+c.addLiquidTag("set", () => ({ parse(t) { this.p = t.args.trim().split(" "); }, render(ctx) { const [o, k, v] = this.p; let x = ctx.getSync([o]); x[k] = v; return ""; } })); const get = () => String(globalThis.K?.().seen); c.addFilter("kg", get); 
+return { dir: { input: "src" } };
+};

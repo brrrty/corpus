@@ -1,0 +1,1 @@
+module.exports = function (d) { return [this.seen(d.objs[1]), this.cp(d.objs, d.objs[1]), this.is(d.box.in, d.box.in)].join(); };

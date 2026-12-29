@@ -1,0 +1,1 @@
+module.exports = { eleventyComputed: { first: (d) => d.objs[0], mybox: (d) => d.box } };

@@ -1,0 +1,4 @@
+---
+own: [{ a: 1 }, { a: 2 }]
+---
+{% for o in own %}{{ own | idx: o }};{% endfor %}
