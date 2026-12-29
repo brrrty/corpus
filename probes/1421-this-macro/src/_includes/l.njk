@@ -1,0 +1,1 @@
+{% macro m() %}{{ page.date | year }}{% endmacro %}{% from 'm.njk' import y %}{{ y(page) }}|{{ content | safe }}
