@@ -4,9 +4,6 @@ pagination:
   size: 1
   alias: it
 title: own
-eleventyComputed:
-  title: T {{ it }}
-permalink: /webc/
 ---
 <p @text="`${title}|${$data.title}|${({ ...$data }).title}|${Object.keys($data).includes('title')}`"></p>
 <script webc:type="js">`${title}|${typeof $data === "object" ? $data.title : "nodata"}|${({ ...this }).title}|${Object.keys(this).includes("title")}`</script>
