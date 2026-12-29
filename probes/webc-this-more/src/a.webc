@@ -1,0 +1,9 @@
+---
+title: Hi
+items: [a, b]
+---
+<p @text="items.map(function (i) { return i + this.title; }).join()"></p>
+<p @text="title = 'New'; [title, this.title].join()"></p>
+<p @text="title"></p>
+<p><script webc:type="js">title = 'New'; [title, this.title].join();</script></p>
+<my-c label="L"></my-c>

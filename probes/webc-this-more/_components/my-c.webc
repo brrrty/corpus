@@ -1,0 +1,2 @@
+<p @text="label = 'M'; label"></p>
+<p @text="[1].map(function () { return this.label; }).join()"></p>
