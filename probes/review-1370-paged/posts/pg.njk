@@ -1,0 +1,12 @@
+---
+title: Paged
+list: [x, y]
+pagination:
+  data: list
+  size: 1
+  alias: it
+permalink: "/pg/{{ it }}/"
+eleventyComputed:
+  own: "{{ it }}{{ collections.copies.length }}"
+---
+{{ total }} {{ own }}
