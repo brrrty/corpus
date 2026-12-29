@@ -1,0 +1,4 @@
+---
+permalink: list.html
+---
+{% for x in collections.all %}{% if x.data.keep %}{{ x.data.seen | join(',') }}{% endif %}{% endfor %}

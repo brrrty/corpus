@@ -1,0 +1,1 @@
+module.exports = { data: { eleventyExcludeFromCollections: true }, render: () => 'x' };
