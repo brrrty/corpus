@@ -1,0 +1,7 @@
+---
+title: Hi
+items: [a, b]
+tag: data
+url: /data/
+---
+<my-c tag="P" url="U"></my-c>

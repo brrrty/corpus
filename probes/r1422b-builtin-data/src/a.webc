@@ -1,0 +1,7 @@
+---
+title: Hi
+items: [a, b]
+tag: data
+url: /data/
+---
+<p @text="typeof url"></p><p @text="typeof slugify"></p><p @text="typeof log"></p><p @text="typeof tag"></p>

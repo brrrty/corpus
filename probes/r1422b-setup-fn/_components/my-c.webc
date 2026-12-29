@@ -1,0 +1,2 @@
+<script webc:setup>function hi(s) { return tag(s) + site.name; }
+const f = (s) => hi(s);</script><p @text="f(1)"></p><p @text="hi(2)"></p>

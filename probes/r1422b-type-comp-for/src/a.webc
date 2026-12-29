@@ -1,0 +1,7 @@
+---
+title: Hi
+items: [a, b]
+tag: data
+url: /data/
+---
+<script webc:type="js" webc:for="i of items">`<my-c label="${i}"></my-c>`;</script>

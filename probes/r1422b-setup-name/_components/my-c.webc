@@ -1,0 +1,1 @@
+<script webc:setup>const tag = "S";</script><p @text="typeof tag"></p>

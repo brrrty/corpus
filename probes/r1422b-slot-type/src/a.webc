@@ -1,0 +1,7 @@
+---
+title: Hi
+items: [a, b]
+tag: data
+url: /data/
+---
+<my-c label="L"><script webc:type="js">[typeof label, title].join();</script></my-c>

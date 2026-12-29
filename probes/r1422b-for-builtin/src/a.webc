@@ -1,0 +1,7 @@
+---
+title: Hi
+items: [a, b]
+tag: data
+url: /data/
+---
+<p webc:for="url of items" @text="url"></p>
