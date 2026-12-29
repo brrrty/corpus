@@ -1,0 +1,12 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+obj: text
+eleventyComputed:
+  obj:
+    a: O {{ it }}
+permalink: /prim/{{ it }}/
+---
+[{{ obj.a }}]

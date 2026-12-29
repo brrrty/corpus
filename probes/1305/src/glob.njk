@@ -1,0 +1,11 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+eleventyComputed:
+  g:
+    a: G {{ it }}
+permalink: /glob/{{ it }}/
+---
+[{{ g.a }}][{{ g.b }}]

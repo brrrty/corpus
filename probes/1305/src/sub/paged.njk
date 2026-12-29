@@ -1,0 +1,11 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+eleventyComputed:
+  d:
+    a: D {{ it }}
+permalink: /dir/{{ it }}/
+---
+[{{ d.a }}]

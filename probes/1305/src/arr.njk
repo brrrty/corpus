@@ -1,0 +1,12 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+arr: [x, y]
+eleventyComputed:
+  arr:
+    "0": A {{ it }}
+permalink: /arr/{{ it }}/
+---
+[{{ arr[0] }}][{{ arr[1] }}]

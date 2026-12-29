@@ -1,0 +1,12 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+obj: {a: base}
+eleventyComputed:
+  obj:
+    a: constant
+permalink: /const/{{ it }}-{{ obj.a }}/
+---
+[{{ obj.a }}]
