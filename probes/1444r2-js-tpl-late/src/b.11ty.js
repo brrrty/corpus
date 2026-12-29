@@ -1,0 +1,1 @@
+module.exports = class { data() { return {}; } render(d) { return this.count("b") + ";" + d.collections.other[0].templateContent; } };
