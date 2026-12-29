@@ -1,0 +1,1 @@
+module.exports = (c) => { c.addFilter("m", (l) => { l[0].data.mark = "new"; return "k"; }); c.addFilter("m2", (l) => { l[1].data.mark = "new2"; return "k"; }); c.addFilter("marks", (l) => l.map((p) => p.data.mark || "").join()); return { dir: { input: "src" } }; };
