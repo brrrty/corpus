@@ -1,0 +1,5 @@
+---
+pagination: { data: collections.own, size: 1, alias: p }
+permalink: "a{{ pagination.pageNumber }}/"
+---
+{% if pagination.pageNumber == 0 %}{{ p.date | setYear }}{% endif %}
