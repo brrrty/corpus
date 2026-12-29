@@ -1,0 +1,12 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+layout: l.njk
+eleventyComputed:
+  obj:
+    a: "{{ it }}"
+permalink: /{{ it }}/
+---
+[{{ obj.a }}][{{ obj.b }}][{{ t }}]

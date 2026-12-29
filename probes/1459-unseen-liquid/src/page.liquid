@@ -1,0 +1,15 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+obj:
+  a: base
+  b: keep
+eleventyComputed:
+  t: "{% if obj.a == 'base' %}old{% else %}new{% endif %}"
+  obj:
+    a: same
+permalink: /{{ it }}/
+---
+[{{ obj.a }}][{{ obj.b }}][{{ t }}]
