@@ -1,0 +1,8 @@
+---
+date: 2024-01-01
+---
+order: {{ collections.menu | byOrder }}
+parent: {% for p in collections.menu %}{% if p.data.order == 4 %}{{ p.url }}{% endif %}{% endfor %}
+tie: {{ collections.menu | byRank }}
+cut: {{ collections.cut | byOrder }}
+as added: {% for p in collections.menu %}{{ p.url }} {% endfor %}
