@@ -1,0 +1,1 @@
+module.exports = (c) => { c.addBundle("css", { bundleHtmlContentFromSelector: "style" }); c.addBundle("js", { delayed: true }); c.addTransform("a", function (s) { return s + "|" + this.url + " " + this.baseHref; }); return { dir: { input: "src" } }; };

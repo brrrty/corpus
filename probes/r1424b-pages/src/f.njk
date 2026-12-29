@@ -1,0 +1,9 @@
+---
+pagination:
+  data: d
+  size: 1
+  alias: n
+d: [1, 2]
+permalink: "/p/{{ n }}/"
+---
+{{ "v" | renderTransforms | safe }}{{ n }}

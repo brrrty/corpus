@@ -1,0 +1,1 @@
+module.exports = async (c) => { const { IdAttributePlugin, InputPathToUrlTransformPlugin } = await import("@11ty/eleventy"); c.addPlugin(IdAttributePlugin); c.addPlugin(InputPathToUrlTransformPlugin); c.addTransform("a", function (s) { return s + "|" + this.url + " " + this.baseHref; }); return { dir: { input: "src" } }; };

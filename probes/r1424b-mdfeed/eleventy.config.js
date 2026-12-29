@@ -1,0 +1,1 @@
+module.exports = (c) => { c.addTransform("a", function (s) { return s + "|" + this.url + " " + this.baseHref; }); c.addPlugin(c.resolvePlugin("@11ty/eleventy/html-base-plugin")); return { dir: { input: "src" } }; };
