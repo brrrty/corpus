@@ -1,0 +1,12 @@
+---
+pagination: { data: list, size: 1, alias: it }
+a: own
+b: own
+c: own
+d: own
+eleventyComputed:
+  a: A {{ it }}
+  c: C {{ b | length }}
+permalink: /mixn/{{ it }}/
+---
+{{ a }}/{{ b }}/{{ c }}/{{ d }}

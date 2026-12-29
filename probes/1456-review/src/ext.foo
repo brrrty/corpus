@@ -1,0 +1,6 @@
+---
+pagination: { data: list, size: 1, alias: it, filter: [q] }
+title: own
+permalink: /ext/index.html
+---
+ext
