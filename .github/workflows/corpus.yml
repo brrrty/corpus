@@ -72,7 +72,7 @@ jobs:
               for name in only:
                   if not any(name in names(s) for s in sites):
                       raise SystemExit(f"no site in sites.toml matches {name!r}")
-              sites = [s for s in sites if names(s) & set(only)]
+              sites = sorted((s for s in sites if names(s) & set(only)), key=lambda s: min(only.index(n) for n in names(s) if n in only))
           matrix = [
               {"repo": s["repo"], "slug": s["repo"].replace("/", "__"), "node": s.get("node", "24")}
               for s in sites
@@ -100,7 +100,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/bin"
           cp target/release/brrrty target/release/xtask "$RUNNER_TEMP/bin/"
           git rev-parse HEAD > "$RUNNER_TEMP/bin/brrrty-commit.txt"
-          git fetch -q --depth 1 https://github.com/brrrty/brrrty.git main
+          git fetch -q --depth 1 https://github.com/brrrty/brrrty.git 2ed8e0ec976ebcaa37bdf68930fe82f0348e5a1b
           git checkout -q FETCH_HEAD
           cargo build --release --locked -p brrrty
           cp target/release/brrrty "$RUNNER_TEMP/bin/brrrty-main"
@@ -114,7 +114,7 @@ jobs:
     name: ${{ matrix.repo }}
     needs: [plan, build]
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 80
     strategy:
       fail-fast: false
       max-parallel: 10
@@ -191,7 +191,10 @@ jobs:
           fi
           # This branch: main and the ref in turn on one runner, so their times can be compared.
           mkdir -p "$RUNNER_TEMP/turns"
-          for turn in 1-main 2-ref 3-main 4-ref; do
+          turns="1-main 2-ref 3-main 4-ref"
+          # The slowest sites get one turn each, so the job ends in time.
+          case " nhoizey/activites.nicolas-hoizey.com querkmachine/beeps.website starshaped/aubreysambor.com benjifs/benji DFE-Digital/bat-design-history j0k3r/blog 09ashishkapoor/jaikhyapaparampara si/11ty strngx/samachardaily dapierce/dapierce.github.io jocile/digitalgarden jthingelstad/weekly.thingelstad.com cfjedimaster/raymondcamden2023 cezaraugusto/cezaraugusto.com sombriks/sombriks-hq j0k3r/wildtrip-blog PrincessPandaSource/PrincessPandaLover-official-website KiwiKilian/kilianfinger.com kplawver/lawvernet HappyStinson/elevate-with-nordling trongthanh/thanh.im " in *" $REPO "*) turns="1-main 2-ref" ;; esac
+          for turn in $turns; do
             case "$turn" in *main) bin="$RUNNER_TEMP/bin/brrrty-main" ;; *) bin="$BRRRTY_BIN" ;; esac
             # The binary goes by the same name in both.
             mkdir -p "$RUNNER_TEMP/bin-$turn" && cp "$bin" "$RUNNER_TEMP/bin-$turn/brrrty"
