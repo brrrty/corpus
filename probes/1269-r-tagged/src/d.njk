@@ -1,0 +1,4 @@
+---
+tags: first
+---
+{{ page.url | note('c') }}{% for p in collections.post %}{{ p.templateContent | length }}{% endfor %}

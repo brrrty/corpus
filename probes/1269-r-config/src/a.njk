@@ -1,0 +1,4 @@
+---
+t: 1
+---
+{{ page.url | note('c') }}{% for p in collections.k %}{{ p.templateContent | length }}{% endfor %}

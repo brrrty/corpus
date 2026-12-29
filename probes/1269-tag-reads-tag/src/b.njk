@@ -1,4 +1,0 @@
----
-tags: post
----
-{{ page.url | note('c') }}{% for p in collections.post %}{% if p.url != page.url %}{{ p.templateContent | length }}{% endif %}{% endfor %}
