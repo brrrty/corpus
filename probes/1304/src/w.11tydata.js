@@ -1,1 +1,1 @@
-module.exports = { eleventyComputed: { title: (d) => "T " + d.it }, permalink: "/webc/" };
+module.exports = { eleventyComputed: { title: (d) => "T " + d.it } };
