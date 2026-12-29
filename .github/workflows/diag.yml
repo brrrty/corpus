@@ -1,19 +1,11 @@
 name: Diag
 
-# A diagnostic build of one site with Brrrty, with extra logging patched into its
-# plugin in node_modules. Runs only on Actions; the artifact is data.
+# One site built several times with its own 11ty: as it is, and with its data files loading at
+# other speeds. Which pages differ says what 11ty's menus follow (brrrty#1142). Runs only on
+# Actions; the artifact is data.
 
 on:
   workflow_dispatch:
-    inputs:
-      brrrty_ref:
-        default: main
-      repo:
-        default: nhoizey/activites.nicolas-hoizey.com
-      commit:
-        default: 39ce2706c2a48b99868dda2c41f881077f683b70
-      node:
-        default: "26"
 
 permissions:
   contents: read
@@ -21,48 +13,40 @@ permissions:
 jobs:
   diag:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          path: corpus
-          persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: brrrty/brrrty
-          ref: ${{ inputs.brrrty_ref }}
-          path: brrrty
-          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: ${{ inputs.node }}
-      - name: Build brrrty
-        working-directory: brrrty
-        run: cargo build --release --locked -p brrrty
-      - name: Site, patched plugin, build
-        env:
-          REPO: ${{ inputs.repo }}
-          SHA: ${{ inputs.commit }}
+          node-version: "24"
+      - name: Build
         run: |
+          mkdir -p "$RUNNER_TEMP/out"
           git init -q site && cd site
-          git fetch -q --depth 1 "https://github.com/$REPO.git" "$SHA" && git checkout -q FETCH_HEAD
-          npm ci --no-audit --no-fund > "$RUNNER_TEMP/install.log" 2>&1
-          node "$GITHUB_WORKSPACE/corpus/diag/patch-pack11ty.mjs" node_modules/eleventy-plugin-pack11ty/_11ty/assets.js
-          "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" init --yes --dir . > "$RUNNER_TEMP/init.log" 2>&1 || true
-          SOURCE_DATE_EPOCH=1700000000 "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" build --quiet --output "$RUNNER_TEMP/out" > "$RUNNER_TEMP/build.log" 2>&1 || echo "exit=$?" >> "$RUNNER_TEMP/build.log"
-          grep -c DIAG "$RUNNER_TEMP/build.log" || true
-          rm -rf _site
-          npx @11ty/eleventy > "$RUNNER_TEMP/11ty.log" 2>&1 || echo "exit=$?" >> "$RUNNER_TEMP/11ty.log"
-          find _site -path '*11tydata*' > "$RUNNER_TEMP/11ty-11tydata-files.txt" 2>&1 || true
-          for f in $(find _site -path '*11tydata*' -type f | head -3); do echo "== $f" >> "$RUNNER_TEMP/11ty-11tydata-files.txt"; head -c 300 "$f" >> "$RUNNER_TEMP/11ty-11tydata-files.txt"; done
-          ls "$RUNNER_TEMP/out/assets/sass" 2>&1 | head -40 || true
+          git fetch -q --depth 1 https://github.com/IGNF/cartes.gouv.fr-documentation.git 2b9055b8c37196f60fd26eb169f6b7ed2fa1e6ca && git checkout -q FETCH_HEAD
+          npm ci --no-audit --no-fund > "$RUNNER_TEMP/out/install.log" 2>&1
+          python3 - <<'PY'
+          p = "node_modules/@11ty/eleventy/src/Util/Require.js"
+          s = open(p).read()
+          a = "promise = import(urlPath);"
+          assert s.count(a) == 1
+          s = s.replace(a, """promise = process.env.LOAD_SEED && urlPath.includes(".11tydata.")
+          ? new Promise((r) => setTimeout(r, parseInt(__hash("md5").update(process.env.LOAD_SEED + urlPath).digest("hex").slice(0, 6), 16) % 400)).then(() => import(urlPath))
+          : import(urlPath);""")
+          open(p, "w").write('import { createHash as __hash } from "node:crypto";\n' + s)
+          PY
+          for run in plain1 plain2 seed1 seed2 seed3; do
+            seed=; case $run in seed*) seed=$run;; esac
+            LOAD_SEED=$seed SOURCE_DATE_EPOCH=1700000000 npx @11ty/eleventy --quiet > "$RUNNER_TEMP/out/$run.log" 2>&1 || echo "exit=$?" >> "$RUNNER_TEMP/out/$run.log"
+            (cd _site && find . -name '*.html' -type f | sort | xargs md5sum) > "$RUNNER_TEMP/out/$run.md5"
+            mkdir -p "$RUNNER_TEMP/html/$run" && (cd _site && find . -name '*.html' | cpio -pdm --quiet "$RUNNER_TEMP/html/$run")
+          done
+          cd "$RUNNER_TEMP/html"
+          for run in plain2 seed1 seed2 seed3; do diff -rq plain1 $run | sed "s/ and .*//" > "$RUNNER_TEMP/out/$run.differ" || true; done
+          for run in plain2 seed1; do diff -r -U0 plain1 $run | cut -c1-300 | head -c 300000 > "$RUNNER_TEMP/out/$run.diff" || true; done
+          wc -l "$RUNNER_TEMP"/out/*.differ "$RUNNER_TEMP"/out/*.md5
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: diag
-          path: |
-            ${{ runner.temp }}/build.log
-            ${{ runner.temp }}/init.log
-            ${{ runner.temp }}/11ty.log
-            ${{ runner.temp }}/11ty-11tydata-files.txt
+          path: ${{ runner.temp }}/out
           retention-days: 1
