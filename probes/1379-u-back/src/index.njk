@@ -1,0 +1,4 @@
+---
+date: 2024-01-01
+---
+{% for p in collections.en %}{% if p.data.order == 4 %}{{ p.url }} -> {{ collections.fr[loop.index0].url }}{% endif %}{% endfor %}
