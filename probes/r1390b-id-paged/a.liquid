@@ -1,0 +1,7 @@
+---
+pagination: {data: n, size: 1, alias: x}
+n: [1,2,3]
+own: {a: 1}
+permalink: "p{{ x }}/"
+---
+{{ box | cnt }}{{ own | cnt }}{{ box.list | cnt }}

@@ -1,0 +1,1 @@
+module.exports={cc:(d)=>{globalThis.K??=d.box;return 1;}};

@@ -1,0 +1,1 @@
+const one={a:1};module.exports={comp:()=>one,al:(d)=>d.box,nw:(d)=>({b:d.box})};

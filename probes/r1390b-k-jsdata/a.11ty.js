@@ -1,0 +1,1 @@
+module.exports={data:{layout:"w.liquid"},render(d){globalThis.K=d;return "x";}};

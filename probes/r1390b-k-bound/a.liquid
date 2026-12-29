@@ -1,0 +1,4 @@
+---
+mine: {list: [{a: 1}]}
+---
+{{ mine | keep }}{% set mine.list.0 seen M %}{{ mine.list[0].seen }}
