@@ -1,0 +1,5 @@
+---
+eleventyComputed:
+  t: "x{{ page.fileSlug }}"
+---
+{{ t }}{{ "b" | remember }};{{ collections.other[0].templateContent }}
