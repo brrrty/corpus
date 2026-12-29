@@ -1,0 +1,1 @@
+{{ objs[0] | first }}{% for o in objs %}{{ objs | idx(o) }};{% endfor %}{{ content | safe }}

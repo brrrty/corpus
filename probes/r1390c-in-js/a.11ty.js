@@ -1,0 +1,1 @@
+module.exports=function(d){return d.objs.map(o=>this.idx(d.objs,o)+this.eq(d.objs[0],o)).join();};

@@ -1,0 +1,4 @@
+---js
+{ eleventyComputed: { cc: (d) => { globalThis.K ??= d.box; return 1; } } }
+---
+{% set box seen M %}{{ box.seen }}

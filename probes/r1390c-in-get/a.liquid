@@ -1,0 +1,1 @@
+{% assign x = objs | find: 2 %}{{ objs | idx: x }}{{ objs[1] | eq: x }}{% assign y = box | get: "in" %}{{ box.in | eq: y }}{% assign z = objs[1] | get: "in" %}{{ objs[1].in | eq: z }}{% assign w = fr | get: "l" %}{{ fr.l | eq: w }}{{ fr.l[0] | eq: w[0] }}

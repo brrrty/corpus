@@ -1,0 +1,1 @@
+module.exports={permalink:(d)=>{globalThis.K??=d.box;return "a/index.html";}};

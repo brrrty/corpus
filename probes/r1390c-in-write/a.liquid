@@ -1,0 +1,4 @@
+---
+mine: [{a: 1},{a: 2}]
+---
+{% set mine.1 seen M %}{% for o in mine %}{{ mine | idx: o }}{{ o.seen }};{% endfor %}

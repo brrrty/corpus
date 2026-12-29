@@ -1,0 +1,1 @@
+module.exports=Object.freeze({a:1,l:[Object.freeze({a:5})]});

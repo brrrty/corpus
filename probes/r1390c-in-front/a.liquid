@@ -1,0 +1,4 @@
+---
+mine: [{a: 1},{a: 2}]
+---
+{% for o in mine %}{{ mine | idx: o }};{% endfor %}
