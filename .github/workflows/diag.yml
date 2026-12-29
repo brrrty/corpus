@@ -20,23 +20,12 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24"
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: brrrty/brrrty
-          ref: probe/1142-kept-trace
-          path: brrrty
-          persist-credentials: false
-      - run: cd brrrty && cargo build --release --locked -p brrrty
       - run: |
-          mkdir -p "$RUNNER_TEMP/out"
-          git init -q site && cd site
-          git fetch -q --depth 1 https://github.com/IGNF/cartes.gouv.fr-documentation.git 2b9055b8c37196f60fd26eb169f6b7ed2fa1e6ca && git checkout -q FETCH_HEAD
-          npm ci --no-audit --no-fund > "$RUNNER_TEMP/out/install.log" 2>&1
-          B="$GITHUB_WORKSPACE/brrrty/target/release/brrrty"
-          "$B" init --yes --dir . > "$RUNNER_TEMP/out/init.log" 2>&1 || true
-          "$B" build --output "$RUNNER_TEMP/site-out" > "$RUNNER_TEMP/out/build.log" 2>&1 || echo "exit=$?"
-          grep -h KEPT "$RUNNER_TEMP/out/build.log" > "$RUNNER_TEMP/out/kept.txt" || true
-          grep "KEPT list" "$RUNNER_TEMP/out/kept.txt" || true
+          mkdir -p "$RUNNER_TEMP/out" "$RUNNER_TEMP/tool" && cd "$RUNNER_TEMP/tool" && npm init -y > /dev/null
+          npm install --no-audit --no-fund @11ty/eleventy@3.1.8
+          cd "$GITHUB_WORKSPACE"
+          python3 diag/1142-kept/gen.py "$RUNNER_TEMP/sites"
+          python3 diag/1142-kept/run.py | tee "$RUNNER_TEMP/out/report.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
