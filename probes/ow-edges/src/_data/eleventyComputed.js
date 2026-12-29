@@ -1,0 +1,1 @@
+const shared = { a: 1 }; module.exports = { comp: () => shared, alias: (d) => d.box };

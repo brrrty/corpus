@@ -1,0 +1,1 @@
+const one = { a: 1 }; module.exports = { x: one, y: one };

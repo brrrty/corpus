@@ -1,0 +1,7 @@
+---
+pagination: { data: objs2, size: 1, alias: x }
+objs2: [{ n: 1 }, { n: 2 }]
+own: { a: 1 }
+permalink: "paged/{{ x.n }}/"
+---
+{{ box.seen }}{{ own.seen }}{{ x.seen }}{% put own seen P %}{% put box seen P %}{% put x seen P %}{{ box.seen }}{{ own.seen }}{{ x.seen }}
