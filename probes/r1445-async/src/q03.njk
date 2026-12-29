@@ -1,0 +1,1 @@
+{% for p in collections.post | slowTagged('x') %}{{ p.data.title }},{% endfor %}
