@@ -1,0 +1,10 @@
+<!doctype html>
+<html>
+<head>
+<script webc:setup>
+  const url = here();
+</script>
+<title>t</title>
+</head>
+<body><p @text="url"></p><main @html="content"></main></body>
+</html>
