@@ -1,0 +1,4 @@
+---
+title: Hi
+---
+<p @text="Object.keys(this).includes('title')"></p><p @text="({...this}).title"></p><p @text="Object.hasOwn(this, 'title')"></p><p @text="this.hasOwnProperty('title')"></p>

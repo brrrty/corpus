@@ -1,0 +1,4 @@
+---
+title: Hi
+---
+<p><script webc:type="js">['title' in this, 'nope' in this, Object.keys(this).includes('title'), Object.hasOwn(this, 'title'), ({...this}).title].join("|");</script></p>

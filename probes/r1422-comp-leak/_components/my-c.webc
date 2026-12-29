@@ -1,0 +1,1 @@
+<p @text="n = (typeof n === 'undefined' ? 0 : n) + 1"></p>

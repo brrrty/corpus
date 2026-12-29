@@ -1,0 +1,1 @@
+<script webc:setup>const s = 'subtitle' in this; const k = Object.keys(this).includes('subtitle');</script><p @text="[s, k].join()"></p>

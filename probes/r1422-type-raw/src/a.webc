@@ -1,0 +1,4 @@
+---
+title: Hi
+---
+<template webc:raw><script webc:type="js">1 + 1;</script></template><div webc:raw><script webc:type="js">1 + 1;</script></div>

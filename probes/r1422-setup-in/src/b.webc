@@ -1,0 +1,5 @@
+---
+title: B
+subtitle: S
+---
+<script webc:setup>const nope = 'nope' in this; const ti = 'title' in this; const k = Object.keys(this).includes('site');</script><p @text="[nope, ti, k].join()"></p>

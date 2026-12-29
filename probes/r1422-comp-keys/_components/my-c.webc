@@ -1,0 +1,1 @@
+<p @text="Object.keys(this).includes('label')"></p><p @text="Object.keys(this).includes('urls')"></p><p @text="this.hasOwnProperty('nope')"></p>

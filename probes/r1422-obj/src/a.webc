@@ -1,0 +1,4 @@
+---
+title: Hi
+---
+<my-c :@x="{a: 1}" :@y="({a: 1})"></my-c><p @attributes="({class: 'k'})">x</p>

@@ -1,0 +1,4 @@
+---
+title: Hi
+---
+<p><script webc:type="js">null;</script></p><p><script webc:type="js">0;</script></p><p><script webc:type="js">Promise.resolve("later");</script></p><p><script webc:type="js" webc:nokeep>"<my-c></my-c>";</script></p><p><script webc:type="js"> </script></p>

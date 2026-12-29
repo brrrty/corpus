@@ -1,0 +1,1 @@
+<p @text="function f() { return 1 } f()"></p><p @text="typeof f"></p>

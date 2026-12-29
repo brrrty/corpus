@@ -1,0 +1,1 @@
+<p @text="'label' in this"></p><p @text="'nope' in this"></p><p @text="'title' in this"></p>
