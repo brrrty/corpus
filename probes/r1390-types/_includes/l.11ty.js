@@ -1,0 +1,1 @@
+module.exports=(d)=>Object.keys(d.fn).map(k=>k+':'+(typeof d.fn[k]=='function'?d.fn[k]():Object.is(d.fn[k],-0)?'-0':String(d.fn[k]))).join()+d.own.d.toISOString()+d.content;

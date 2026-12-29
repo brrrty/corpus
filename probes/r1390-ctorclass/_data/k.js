@@ -1,0 +1,1 @@
+class K{constructor(){this.v=1}};module.exports={in:new K()};

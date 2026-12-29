@@ -1,0 +1,1 @@
+module.exports={n:NaN,z:-0,u:undefined,nul:null,f(){return 'called'},d:new Date(0),re:/x/g,big:10n};

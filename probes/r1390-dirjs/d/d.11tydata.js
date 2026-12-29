@@ -1,0 +1,1 @@
+const o={v:1};module.exports=()=>({fold:o});

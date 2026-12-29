@@ -1,0 +1,5 @@
+---
+layout: l.liquid
+box: {own: 1, deep: {o: 1}}
+---
+{% set box.deep seen M %}{{ box | js }}

@@ -1,0 +1,1 @@
+module.exports={eleventyComputed:{wrap:(d)=>[d.box,1]}};

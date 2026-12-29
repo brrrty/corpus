@@ -1,0 +1,4 @@
+---
+box: {lay: 1, deep: {l: 1}}
+---
+{{ box | js }}{% set box.deep more L %}{{ box | js }}{{ content }}
