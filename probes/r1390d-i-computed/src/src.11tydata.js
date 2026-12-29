@@ -1,0 +1,1 @@
+module.exports = { eleventyComputed: { cc: (d) => d.objs[1], cb: (d) => d.box.in, cl: (d) => d.objs.filter((o) => o.a > 1) } };

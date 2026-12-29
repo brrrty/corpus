@@ -1,0 +1,4 @@
+---
+ll: [{a: 1}, {a: 2}]
+---
+{% for o in ll %}{{ ll | idx: o }};{% endfor %}{{ ll[0] | seen }}

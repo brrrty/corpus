@@ -1,0 +1,1 @@
+{% set box seen M %}{{ box | js }}|{{ box | ks }}|{{ box | sp }}|{{ box | fi }}|{{ box | has: "seen" }}|{% for k in box %}{{ k[0] }}={{ k[1] | js }};{% endfor %}

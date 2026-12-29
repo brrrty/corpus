@@ -1,0 +1,5 @@
+---
+pagination: { data: objs, size: 2 }
+permalink: "a/{{ pagination.pageNumber }}/"
+---
+{% for o in pagination.items %}{{ pagination.items | idx: o }};{{ objs | idx: o }}{% endfor %}

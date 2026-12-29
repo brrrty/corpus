@@ -1,0 +1,5 @@
+---
+pagination: { data: objs, size: 1, alias: o }
+permalink: "b/{{ pagination.pageNumber }}/"
+---
+{{ objs | idx(o) }}{{ objs | nxt(o) }}

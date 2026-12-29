@@ -1,0 +1,1 @@
+{% for o in objs | reverse %}{{ objs | idx(o) }};{% endfor %}{% set f = objs | flt %}{{ objs | idx(f[0]) }}{% for o in f %}{{ f | idx(o) }}{% endfor %}{{ objs | first | is(objs[0]) }}

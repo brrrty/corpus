@@ -1,0 +1,1 @@
+const o = { a: 1 }; module.exports = { l: [o, o], one: o, two: { three: o } };

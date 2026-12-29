@@ -1,0 +1,1 @@
+module.exports = { data: { own: [{ a: 1 }, { a: 2 }] }, render(d) { return [this.idx(d.objs, d.objs[1]), this.sc(d.own, d.own[1]), this.is(d.box, d.box), d.objs.indexOf(d.objs[2]), this.seen(d.objs[1]), this.rev(d.objs).indexOf(d.objs[2]), this.is(this.flt(d.objs)[0], d.objs[1])].join(); } };

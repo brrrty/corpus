@@ -1,0 +1,1 @@
+let k; module.exports = { eleventyComputed: { cc: (d) => [d.box], late: (d) => () => d.box.seen } };

@@ -1,0 +1,1 @@
+{% assign r = objs | rev %}{% for o in r %}{{ objs | idx: o }};{% endfor %}{% assign s = objs | sort: "a" %}{% for o in s %}{{ objs | idx: o }};{% endfor %}{% assign w = objs | where: "a", 2 %}{{ objs | idx: w[0] }}{% assign f = objs | flt %}{{ objs | idx: f[0] }}{{ f | idx: objs[2] }}

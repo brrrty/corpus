@@ -1,0 +1,1 @@
+module.exports = { eleventyComputed: { cc: (d) => d.box.in, t: (d) => d.box.a + 1 } };

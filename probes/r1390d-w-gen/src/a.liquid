@@ -1,0 +1,5 @@
+---
+own: [{a: 1}, {a: 2}]
+hero: {t: 1}
+---
+{% push hero %}{% top z 3 %}{{ z }}{{ t }}{% endpush %}{{ hero | js }}{% for o in own %}{% push o %}{% top z 4 %}{{ z }}{% endpush %}{% endfor %}{{ own | js }}{{ z }}

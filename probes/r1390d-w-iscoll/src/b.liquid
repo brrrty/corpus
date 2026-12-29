@@ -1,0 +1,5 @@
+---
+order: 1
+tags: q
+---
+{% for p in collections.s %}{{ p.data.order }}{{ p.url }}{% endfor %}{% for p in collections.q %}{{ p.data.tags }}{% endfor %}
