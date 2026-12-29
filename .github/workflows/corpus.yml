@@ -191,9 +191,9 @@ jobs:
           fi
           # This branch: main and the ref in turn on one runner, so their times can be compared.
           mkdir -p "$RUNNER_TEMP/turns"
-          turns="1-main 2-ref 3-main 4-ref"
+          turns="1-ref 2-main 3-ref 4-main 5-ref 6-main"; runs=3
           # The slowest sites get one turn each, so the job ends in time.
-          case " nhoizey/activites.nicolas-hoizey.com querkmachine/beeps.website starshaped/aubreysambor.com benjifs/benji DFE-Digital/bat-design-history j0k3r/blog 09ashishkapoor/jaikhyapaparampara si/11ty strngx/samachardaily dapierce/dapierce.github.io jocile/digitalgarden jthingelstad/weekly.thingelstad.com cfjedimaster/raymondcamden2023 cezaraugusto/cezaraugusto.com sombriks/sombriks-hq j0k3r/wildtrip-blog PrincessPandaSource/PrincessPandaLover-official-website KiwiKilian/kilianfinger.com kplawver/lawvernet HappyStinson/elevate-with-nordling trongthanh/thanh.im " in *" $REPO "*) turns="1-main 2-ref" ;; esac
+          case " nhoizey/activites.nicolas-hoizey.com querkmachine/beeps.website starshaped/aubreysambor.com benjifs/benji DFE-Digital/bat-design-history j0k3r/blog 09ashishkapoor/jaikhyapaparampara si/11ty strngx/samachardaily dapierce/dapierce.github.io jocile/digitalgarden jthingelstad/weekly.thingelstad.com cfjedimaster/raymondcamden2023 cezaraugusto/cezaraugusto.com sombriks/sombriks-hq j0k3r/wildtrip-blog PrincessPandaSource/PrincessPandaLover-official-website KiwiKilian/kilianfinger.com kplawver/lawvernet HappyStinson/elevate-with-nordling trongthanh/thanh.im " in *" $REPO "*) turns="1-ref 2-main"; runs=2 ;; esac
           for turn in $turns; do
             case "$turn" in *main) bin="$RUNNER_TEMP/bin/brrrty-main" ;; *) bin="$BRRRTY_BIN" ;; esac
             # The binary goes by the same name in both.
@@ -204,7 +204,7 @@ jobs:
               --list corpus/sites.toml --only "$REPO" \
               --sites-dir "$RUNNER_TEMP/sites" --work-dir "$RUNNER_TEMP/work" \
               --results "$RUNNER_TEMP/result.json" \
-              --time-limit "$TIME_LIMIT" --runs 3 || true
+              --time-limit "$TIME_LIMIT" --runs "$runs" || true
             mkdir -p "$RUNNER_TEMP/turns/$turn"
             cp "$RUNNER_TEMP/result.json" "$RUNNER_TEMP/turns/$turn/" || true
             cp -r "$RUNNER_TEMP"/work/*/logs "$RUNNER_TEMP"/work/*/report.md "$RUNNER_TEMP/turns/$turn/" || true
