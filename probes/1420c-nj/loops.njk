@@ -1,0 +1,4 @@
+---
+t: T
+---
+{% for i in [1,2] %}{% set z = i %}{{ "z" | get }}{{ "i" | get }}{% endfor %}{% if true %}{% set y = 1 %}{% endif %}{{ "" | keys }}{{ "z" | get }}{{ "t" | gv }}

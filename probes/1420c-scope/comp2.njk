@@ -1,0 +1,7 @@
+---
+eleventyComputed:
+  c1: "{{ z }}!"
+  c2: "{{ 'z' | get }}"
+z: Z
+---
+{{ "" | keys }}{{ "c1" | get }}{{ "c2" | get }}

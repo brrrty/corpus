@@ -1,0 +1,5 @@
+---
+xs: [{a: 1},{a: 2}]
+t: T
+---
+{% assign r = xs | where_exp: "i", "i.a == 2" %}{{ r.size }}{% for i in xs %}{{ "t" | get }}{% endfor %}{% if t %}{% assign k = "t" | get %}{{ k }}{% endif %}{% layout none %}

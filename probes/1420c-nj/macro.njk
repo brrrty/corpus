@@ -1,0 +1,4 @@
+---
+t: T
+---
+{% import "mac.njk" as k %}{{ k.m(1) }}{% import "mac.njk" as j with context %}{{ j.m(2) }}{{ "t" | get }}
