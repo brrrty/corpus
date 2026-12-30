@@ -1,0 +1,12 @@
+import m from "node:module";
+import { pathToFileURL } from "node:url";
+const [, , mode, name] = process.argv;
+let n = 0;
+const hooks = {};
+if (mode === "resolve" || mode === "both") hooks.resolve = (s, c, next) => (n++, next(s, c));
+if (mode === "load" || mode === "both") hooks.load = (u, c, next) => (n++, next(u, c));
+if (mode !== "none") m.registerHooks(hooks);
+const a = performance.now();
+await import(pathToFileURL(process.cwd() + "/eleventy.config.js"));
+console.log(name, Math.round((performance.now() - a) * 1000), "calls=" + n);
+process.exit(0);
