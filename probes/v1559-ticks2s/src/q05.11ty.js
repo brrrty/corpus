@@ -1,0 +1,1 @@
+module.exports = class { data() { return { x: 1 }; } async render(d) { const o = []; const mark = (n) => { let p = Promise.resolve(); for (let i = 0; i < n; i++) p = p.then(() => {}); return p.then(() => o.push(n)); }; const own = [0,1,2,3,4,5].map(mark); await Promise.all([this.cached(d.collections.post).then(() => o.push('F')), ...own]); return o.join(); } };
