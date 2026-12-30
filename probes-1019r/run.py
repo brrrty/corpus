@@ -17,9 +17,29 @@ dated = {"b.liquid": page("l.md"), "c.liquid": page("m.liquid"), "d.md": page()}
 M, J = "j.11ty.mjs", "j.11ty.js"
 G = "date: git Last Modified\n"
 gitd = {"b.liquid": page("l.md", G), "c.liquid": page("m.liquid", G), "d.md": page("", G)}
+TIMER = SLEEP + ESM
+IMP = "import '../lib/h.mjs';\n" + ESM
+ALL = """import h from "../lib/h.mjs"; import c from "../lib/c.cjs"; import { sep } from "node:path"; import p from "some-package";
+import j from "../lib/j.json" with { type: "json" };
+export default (data) => h + c + sep + p + j.k + data.content;
+"""
+TREE = {"lib/h.mjs": "import './i.mjs';\nexport default 'h';\n", "lib/i.mjs": "import './h.mjs';\nexport const f = async () => { await 1; };\n",
+  "lib/c.cjs": "module.exports = 'c';\n", "lib/j.json": '{"k":1}',
+  "node_modules/some-package/package.json": '{"name":"some-package","exports":{"import":"./i.mjs","require":"./r.cjs"}}',
+  "node_modules/some-package/i.mjs": "export default 'p';\n", "node_modules/some-package/r.cjs": "module.exports = 1;\n"}
+BARE = {"lib/h.mjs": "await (new Promise((r) => setTimeout(r, 200)));\n"}
+DATA = {"e.11tydata.js": "module.exports = { k: 1 };\n", "e.md": page()}
 CASES = {
-  "text-git": gitd,
-  "same-kind-git": {f"{n}.md": page("", G) for n in "abcdef"},
+  "imports-all": {**undated, **TREE, I+M: ALL, "a.liquid": page(M)},
+  "imports-bare-await": {**undated, **BARE, I+M: IMP, "a.liquid": page(M)},
+  "timer-dated": {**dated, I+M: TIMER, "a.liquid": page(M)},
+  "text-jsdata": {**dated, **DATA, "a.liquid": page("m.liquid")},
+  "plain-jsdata": {**dated, **DATA, I+J: CJS, "a.liquid": page(J)},
+  "import-jsdata": {**dated, **DATA, **TREE, I+M: ALL, "a.liquid": page(M)},
+  "timer-jsdata": {**dated, **DATA, I+M: TIMER, "a.liquid": page(M)},
+  "plain-own-jsdata": {**dated, **DATA, I+J: CJS, "e.md": page(J), "a.liquid": page(J)},
+  "import-own-jsdata": {**dated, **DATA, **TREE, I+M: ALL, "e.md": page(M), "f.md": page()},
+  "timer-jsdata-slow": {**dated, I+M: TIMER, "a.liquid": page(M), "e.md": page(), "e.11tydata.js": "module.exports = async () => { " + SLEEP.replace("200", "400").strip() + " return { k: 1 }; };\n"},
 }
 def write(root, files):
     files = {**text, **files}
