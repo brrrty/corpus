@@ -1,0 +1,1 @@
+module.exports = class { data(){return {date:"2020-01-01"}} render(d){ return d.a.join(","); } };

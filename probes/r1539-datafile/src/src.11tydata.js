@@ -1,0 +1,1 @@
+const list=[]; module.exports = { tags:"post", eleventyComputed: { a: (data) => { list.push(data.page.fileSlug); return list; } } };

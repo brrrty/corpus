@@ -1,0 +1,7 @@
+---
+date: 2020-01-01
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  a: x
+---
+{% for p in collections.post %}{{ p.data.a.v }};{% endfor %}

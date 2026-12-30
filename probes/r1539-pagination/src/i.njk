@@ -1,0 +1,8 @@
+---
+pagination:
+  data: collections.post
+  size: 2
+  alias: ps
+permalink: "/i{{ pagination.pageNumber }}/"
+---
+{% for p in ps %}{{ p.data.a | join(",") }};{% endfor %}
