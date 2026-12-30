@@ -1,5 +1,5 @@
 """How 11ty orders pages with JavaScript layouts: original fixtures, each built many times.
-usage: python3 run.py ELEVENTY_DIR BUILDS WORK"""
+usage: python3 run.py ELEVENTY_DIR BUILDS WORK KIND"""
 import collections, json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 tool, builds, work = os.path.abspath(sys.argv[1]), int(sys.argv[2]), os.path.abspath(sys.argv[3])
@@ -76,13 +76,15 @@ def build(root, n):
         return "FAILED " + (r.stdout + r.stderr)[:200].replace("\n", " | ")
 
 for kind, (typ, x, esm) in KINDS.items():
+    if kind != sys.argv[4]:
+        continue
     for name, files in cases(x, esm).items():
         root = os.path.join(work, kind, name)
         write(root, files, typ, esm)
         # The earlier outputs aren't inputs.
         with open(os.path.join(root, ".gitignore"), "w") as f:
             f.write("_site*\n")
-        with ThreadPoolExecutor(1 if name != "two" else 4) as pool:
+        with ThreadPoolExecutor(1) as pool:
             got = collections.Counter(pool.map(lambda n: build(root, n), range(builds)))
         for order, n in got.most_common(6):
             print(f"{kind:12} {name:16} {n:3}x {order}", flush=True)
