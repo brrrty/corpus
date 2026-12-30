@@ -29,7 +29,7 @@ if (isMainThread) {
   (async () => {
     for (;;) {
       // Short windows first, so a build of a few seconds leaves profiles too.
-      await new Promise((r) => setTimeout(r, tries++ < 10 ? 1000 : 10000));
+      await new Promise((r) => setTimeout(r, 2000));
       const profile = await stop();
       if (profile) {
         n++;

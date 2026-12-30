@@ -57,11 +57,10 @@ jobs:
             ENC_LOG="$D/$name.enc" /usr/bin/time -v -o "$D/$name.time" "$@" > "$D/$name.log" 2>&1 || echo "exit=$?" >> "$D/$name.log"
             date +%s%3N > "$D/$name.end"
           }
-          run 11ty-a node node_modules/@11ty/eleventy/cmd.cjs
           "$B" init --yes --dir . > "$D/init.log" 2>&1 || true
+          export PROF_DIR="$D/prof"; mkdir -p "$PROF_DIR"
+          export NODE_OPTIONS="--require $GITHUB_WORKSPACE/corpus/prof.cjs"
           run brrrty env BRRRTY_JS_TRACE=1 "$B" build --output _site
-          run brrrty-nocheck env BRRRTY_JS_TRACE=1 "$B" build --no-order-check --output _site
-          run 11ty-b node node_modules/@11ty/eleventy/cmd.cjs
           grep -h "Elapsed\|User time\|System time" "$D"/*.time
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
