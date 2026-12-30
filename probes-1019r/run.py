@@ -18,10 +18,8 @@ M, J = "j.11ty.mjs", "j.11ty.js"
 G = "date: git Last Modified\n"
 gitd = {"b.liquid": page("l.md", G), "c.liquid": page("m.liquid", G), "d.md": page("", G)}
 CASES = {
-  "import-waits-undated": {I+M: "import h from '../lib/h.mjs';\nexport default (d) => h + d.content;\n", "lib/h.mjs": SLEEP + "export default 'h';\n", "a.liquid": page(M), **undated},
-  "sleep-git": {I+M: SLEEP + ESM, "a.liquid": page(M), **gitd},
-  "asyncdata-git": {I+J: ASYNC, "a.liquid": page(J), **gitd},
-  "plain-git": {I+J: CJS, "a.liquid": page(J), **gitd},
+  "text-git": gitd,
+  "same-kind-git": {f"{n}.md": page("", G) for n in "abcdef"},
 }
 def write(root, files):
     files = {**text, **files}
