@@ -27,21 +27,14 @@ CD="module.exports = { k: 1 };\n"
 MD="import h from './lib/h.mjs';\nexport default { k: h };\n"
 a={"a.liquid": page(M)}
 def lay(name,src): return {I+name: src}
+TD = SLEEP + "export default { k: 1 };\n"
 CASES = {
- "known-undated": {**undated, "a.liquid": page(J), **lay(J,CJS)},
- "esm-undated": {**undated, **a, **lay(M,ESM)},
- "import-undated": {**undated, **a, **lay(M,IMP), **HM},
- "chain-undated": {**undated, **a, **lay(M,IMP), **CH},
- "timer-undated": {**undated, **a, **lay(M,SLEEP+ESM)},
- "import-cjsdata": {**DT, **a, **lay(M,IMP), **HM, "e.11tydata.js": CD},
- "known-chaindata": {**DT, **a, **lay(M,ESM), **CH, "e.11tydata.mjs": MD},
- "import-chaindata": {**DT, **a, **lay(M,"import h from '../lib/8.mjs';\n"+ESM), **CH, "e.11tydata.mjs": MD},
- "chain-chaindata": {**DT, **a, **lay(M,IMP), **CH, "e.11tydata.mjs": MD},
- "chain-owndata": {**DT, **a, "a2.md": page(M), **lay(M,IMP), **CH, "a2.11tydata.js": CD},
- "known-timerdata": {**DT, **a, **lay(M,ESM), "e.11tydata.mjs": SLEEP+"export default { k: 1 };\n"},
- "import-timerdata": {**DT, **a, **lay(M,IMP), **HM, "e.11tydata.mjs": SLEEP+"export default { k: 1 };\n"},
- "timer-globaldata": {**undated, **dated, **a, **lay(M,SLEEP+ESM), "_data/g.js": "module.exports = async () => 1;\n"},
- "deepdir-chain": {"a.liquid": page(M), "x/y/e.md": page("m.liquid"), "d.md": page(), **lay(M,IMP), **CH},
+ "text-timerdata": {"b.liquid": page("l.md"), "d.md": page(), "e.md": page(), "e.11tydata.mjs": TD},
+ "bare-timerdata": {"b.md": page(), "d.md": page(), "a.md": page(), "a.11tydata.mjs": TD},
+ "bare-asyncdata": {"b.md": page(), "d.md": page(), "a.md": page(), "a.11tydata.js": "module.exports = async () => { " + SLEEP.strip() + " return { k: 1 }; };\n"},
+ "text-quickdata": {"b.liquid": page("l.md"), "d.md": page(), "e.md": page(), "e.11tydata.mjs": "export default { k: 1 };\n"},
+ "text-dated": {**dated, "f.html": page("k.html")},
+ "js-dated": {**dated, "a.liquid": page(J), I+J: CJS},
 }
 def write(root, files):
     files = {**text, **files}
