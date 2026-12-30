@@ -22,16 +22,6 @@ for i in $(seq "$RUNS"); do
   rm -rf "$RUNNER_TEMP/out11"; t eleventy node $E11 --quiet --output="$RUNNER_TEMP/out11"
   for kv in $BINS; do rm -rf "$RUNNER_TEMP/out-${kv%%=*}"; b "${kv%%=*}" "${kv#*=}" edit; done
 done
-# Loading the config alone, by what is hooked.
-for i in $(seq "$RUNS"); do
-  for m in none resolve load both; do
-    for c in nocache cache; do
-      if [ $c = cache ]; then export NODE_COMPILE_CACHE="$RUNNER_TEMP/ncc"; else unset NODE_COMPILE_CACHE; fi
-      node "$HERE/load.mjs" $m "load-$c-$m" >> "$OUT/times.txt" 2>> "$OUT/load.err"
-    done
-  done
-done
-unset NODE_COMPILE_CACHE
 # 11ty's own steps, and full CPU profiles of both sides.
 DEBUG='Eleventy*' node $E11 --quiet --output="$RUNNER_TEMP/out11" > "$OUT/eleventy-debug.log" 2>&1
 mkdir -p "$OUT/prof-eleventy"
