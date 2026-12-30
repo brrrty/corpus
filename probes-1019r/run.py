@@ -17,9 +17,31 @@ dated = {"b.liquid": page("l.md"), "c.liquid": page("m.liquid"), "d.md": page()}
 M, J = "j.11ty.mjs", "j.11ty.js"
 G = "date: git Last Modified\n"
 gitd = {"b.liquid": page("l.md", G), "c.liquid": page("m.liquid", G), "d.md": page("", G)}
+H="../lib/h.mjs"
+LH="lib/h.mjs"
+IMP="import h from \"../lib/h.mjs\";\nexport default (d) => h + d.content;\n"
+HM={LH:"export default 'h';\n"}
+CH={LH:"import './1.mjs';\nexport default 'h';\n", **{f"lib/{i}.mjs": f"import './{i+1}.mjs';\n" for i in range(1,8)}, "lib/8.mjs":"export default 1;\n"}
+DT={"b.liquid": page("l.md"), "d.md": page(), "e.md": page()}
+CD="module.exports = { k: 1 };\n"
+MD="import h from './lib/h.mjs';\nexport default { k: h };\n"
+a={"a.liquid": page(M)}
+def lay(name,src): return {I+name: src}
 CASES = {
-  "text-git": gitd,
-  "same-kind-git": {f"{n}.md": page("", G) for n in "abcdef"},
+ "known-undated": {**undated, "a.liquid": page(J), **lay(J,CJS)},
+ "esm-undated": {**undated, **a, **lay(M,ESM)},
+ "import-undated": {**undated, **a, **lay(M,IMP), **HM},
+ "chain-undated": {**undated, **a, **lay(M,IMP), **CH},
+ "timer-undated": {**undated, **a, **lay(M,SLEEP+ESM)},
+ "import-cjsdata": {**DT, **a, **lay(M,IMP), **HM, "e.11tydata.js": CD},
+ "known-chaindata": {**DT, **a, **lay(M,ESM), **CH, "e.11tydata.mjs": MD},
+ "import-chaindata": {**DT, **a, **lay(M,"import h from '../lib/8.mjs';\n"+ESM), **CH, "e.11tydata.mjs": MD},
+ "chain-chaindata": {**DT, **a, **lay(M,IMP), **CH, "e.11tydata.mjs": MD},
+ "chain-owndata": {**DT, **a, "a2.md": page(M), **lay(M,IMP), **CH, "a2.11tydata.js": CD},
+ "known-timerdata": {**DT, **a, **lay(M,ESM), "e.11tydata.mjs": SLEEP+"export default { k: 1 };\n"},
+ "import-timerdata": {**DT, **a, **lay(M,IMP), **HM, "e.11tydata.mjs": SLEEP+"export default { k: 1 };\n"},
+ "timer-globaldata": {**undated, **dated, **a, **lay(M,SLEEP+ESM), "_data/g.js": "module.exports = async () => 1;\n"},
+ "deepdir-chain": {"a.liquid": page(M), "x/y/e.md": page("m.liquid"), "d.md": page(), **lay(M,IMP), **CH},
 }
 def write(root, files):
     files = {**text, **files}
