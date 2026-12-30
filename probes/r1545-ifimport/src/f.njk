@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro m() %}a{% if true %}b{% from "top.njk" import p %}{{ p() }}c{% endif %}d{% endmacro %}[{{ m() }}]Z

@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro m() %}a{{ true or (1 | bad) }}b{% endmacro %}[{{ m() }}]Z

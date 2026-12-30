@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro m() %}a{% macro n() %}N{{ 1 | later }}{% endmacro %}{% if true %}{{ n() }}{% endif %}d{% endmacro %}[{{ m() }}]Z

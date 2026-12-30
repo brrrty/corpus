@@ -1,4 +1,0 @@
----
-permalink: /philip/table/
----
-hi

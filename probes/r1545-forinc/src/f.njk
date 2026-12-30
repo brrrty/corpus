@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro m() %}a{% for i in [1,2] %}b{{ i }}{% include "inc.njk" %}c{% endfor %}d{% endmacro %}[{{ m() }}]Z

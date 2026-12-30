@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro m() %}a{% for k in [1,2,3] %}b{{ k }}{% if k == 2 %}{{ k | later }}{% endif %}c{% endfor %}d{% endmacro %}[{{ m() }}]Z

@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro m() %}a{% asyncAll k in [1] %}b{% include "inc.njk" %}c{% endall %}d{% endmacro %}[{{ m() }}]Z

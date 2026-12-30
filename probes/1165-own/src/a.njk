@@ -1,1 +1,0 @@
-{% for p in collections.dated %}{{ p.label }} {% endfor %}|{% for p in collections.sorted %}{{ p.year }} {% endfor %}|{% for p in collections.post %}{{ p.label }} {{ p.year }} {{ p.meta.slug }} {{ p.meta.tags | join(",") }} {{ p.data.label }};{% endfor %}|{% for p in collections.all %}{{ p.year }},{% endfor %}|{{ collections.later | join(" ") }}

@@ -1,2 +1,0 @@
-<!doctype html>
-<html><body><b @text="same(title)"></b><main @html="content"></main><my-foot></my-foot></body></html>

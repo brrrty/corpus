@@ -1,6 +1,0 @@
-{% assign names = "error,type,odd,empty,text,number,zero,no,nothing,nul,object,list" | split: "," %}
-{% for n in names %}{{ n }}: [{{ n | rejects }}] [{{ n | returns }}] [{{ n | late }}] kind [{{ n | rejects | kind }}] ok [{{ n | rejects | ok }}]
-{% assign v = n | rejects %}assigned [{{ v }}] message [{{ v.message }}] name [{{ v.name }}] code [{{ v.code }}] size [{{ v.size }}] if [{% if v %}y{% else %}n{% endif %}] eq [{% if v == n %}y{% else %}n{% endif %}] contains [{% if v contains "e" %}y{% else %}n{% endif %}]
-up [{{ n | rejects | upcase }}] append [{{ n | rejects | append: "z" }}] arg [{{ "a" | append: v }}] default [{{ n | rejects | default: "d" }}] json [{{ n | rejects | json }}] strip [{{ n | rejects | strip_html }}] sizef [{{ n | rejects | size }}] escape [{{ n | rejects | escape }}] first [{{ n | rejects | first }}] join [{{ n | rejects | join: "-" }}]
-for [{% for x in v %}({{ x }}){% endfor %}] capture {% capture q %}{{ v }}{% endcapture %}[{{ q }}]
-{% endfor %}
