@@ -1,0 +1,1 @@
+const h=require("./_data/h.js");module.exports=class{data(){return {title:h.get()}}render(d){h.set("a");return "["+d.title.own+"|"+String(d.title[Symbol.for("s")])+"|"+d.title.a+"]"}}
