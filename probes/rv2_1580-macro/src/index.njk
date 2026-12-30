@@ -1,0 +1,1 @@
+{% macro q(l) %}{{ l | f }}{{ (l | last).data.meta.links.get('a') }}{% endmacro %}{{ q(collections.post) }}

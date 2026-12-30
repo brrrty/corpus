@@ -1,0 +1,1 @@
+{% set o = collections.post | f %}{{ o.url }}{{ o.data.meta.links.size }}{% for a,b in o.data.meta.links %}{{ a }}{{ b }}{% endfor %}

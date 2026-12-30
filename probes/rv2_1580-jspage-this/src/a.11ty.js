@@ -1,0 +1,1 @@
+module.exports=class{ data(){return {permalink:'/a.html'};} render(d){ return this.g(d.collections.post)+String(d.meta.links.size); } };

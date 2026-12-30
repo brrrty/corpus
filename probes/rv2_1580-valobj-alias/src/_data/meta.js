@@ -1,0 +1,1 @@
+const v={n:1}; module.exports={links:new Map([['a',v]]),o:{v}};

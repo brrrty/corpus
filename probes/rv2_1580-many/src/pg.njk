@@ -1,0 +1,8 @@
+---
+pagination:
+  data: nums
+  size: 1
+  alias: n
+permalink: '/{{ n }}.html'
+---
+{{ collections.post | f }}{{ collections.post | reverse | f }}{{ meta.links.size }}{{ meta.links.x }}
