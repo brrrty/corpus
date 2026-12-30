@@ -36,5 +36,13 @@ for kv in $BINS; do
   rm -f "$OUT/prof-$n"/*; printf '\n\nProfiled again.\n' >> "$PAGE"
   BRRRTY_JS_TRACE=1 BRRRTY_NODE="$RUNNER_TEMP/nw-$n" b "$n" "${kv#*=}" profiled; cp "$OUT/last-$n-profiled.log" "$OUT/trace-$n-profiled.log"
 done
+# Where Brrrty's own process is: samples of all its threads, by phase.
+if command -v perf > /dev/null; then
+  B=${BINS##*=}; n=new
+  sudo sysctl -qw kernel.perf_event_paranoid=-1 kernel.kptr_restrict=0
+  printf '\n\nPerf.\n' >> "$PAGE"
+  XDG_CACHE_HOME="$RUNNER_TEMP/cache-$n" BRRRTY_JS_FREEZE_CLOCK=1 perf record -q -F 5000 -g --call-graph dwarf,16384 --no-inherit -o "$RUNNER_TEMP/perf.data" "$B" build --quiet --output "$RUNNER_TEMP/out-$n" > /dev/null 2> "$OUT/perf-record.log"
+  perf script -i "$RUNNER_TEMP/perf.data" -F comm,tid,time,ip,sym 2> /dev/null | gzip > "$OUT/perf.txt.gz"
+fi
 cp "$RUNNER_TEMP/page" "$PAGE"
 python3 -I "$HERE/sum.py" "$OUT/times.txt" | tee "$OUT/summary.txt"
