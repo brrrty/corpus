@@ -1,0 +1,4 @@
+module.exports = (c) => {
+  c.addFilter("put", (l) => { for (const p of l) { p.data = { ...p.data, title: "new" }; } return "x"; });
+  return { dir: { input: "src" } };
+};
