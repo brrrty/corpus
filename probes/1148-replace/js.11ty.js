@@ -1,1 +1,1 @@
-module.exports = class { async render(d) { return [this.uni(1), await this.asy(1), this.jsf(1), this.sc(), this.pair("x"), "gdata=" + d.gdata, "latecoll=" + (d.collections.latecoll || []).length].join(" "); } };
+module.exports = class { async render(d) { return [this.uni(1), this.asy ? await this.asy(1) : "-", this.jsf(1), this.sc(), this.pair("x"), "gdata=" + d.gdata, "latecoll=" + (d.collections.latecoll || []).length].join(" "); } };
