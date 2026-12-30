@@ -1,0 +1,1 @@
+module.exports = (c) => { c.addTemplate("v.njk", "early {{ page.url }}"); c.on("eleventy.config", () => { c.addTemplate("w.njk", "late"); c.addTemplate("_includes/l.njk", "late{{ content }}"); c.addPreprocessor("d", "njk", (data, s) => s + "PRE"); }); };

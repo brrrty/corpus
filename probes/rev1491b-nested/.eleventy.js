@@ -1,0 +1,1 @@
+module.exports = (c) => { c.on("eleventy.config", () => { c.addPlugin((p) => { p.addCollection("a", () => [1]); p.addPlugin((q) => q.addCollection("b", () => [1])); p.addPlugin((q) => q.addCollection("d", () => [1]), { immediate: true }); }, { immediate: true }); }); };

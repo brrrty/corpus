@@ -1,0 +1,1 @@
+module.exports = (c) => { c.on("eleventy.before", () => { c.setWatchThrottleWaitTime(10); c.setChokidarConfig({}); c.setWatchJavaScriptDependencies(false); c.setConcurrency && c.setConcurrency(2); c.setServerOptions({}); c.addWatchTarget("x"); }); };

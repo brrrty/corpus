@@ -1,0 +1,1 @@
+module.exports = (c) => { c.addShortcode("reg", () => { c.addFilter("x", () => "late"); c.addTransform("t", (h) => h + "T"); c.addGlobalData("g", 1); c.setQuietMode(true); return "r" + c.getFilter("x")(); }); };
