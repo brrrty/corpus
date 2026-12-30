@@ -1,0 +1,1 @@
+module.exports={links:new Map(Array.from({length:3000},(_,i)=>['k'+i,i]))};

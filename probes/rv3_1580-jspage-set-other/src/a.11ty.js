@@ -1,0 +1,1 @@
+module.exports=class{ data(){return {permalink:'/a.html'};} render(d){ d.meta.links.set('z',1); return String(d.meta.links.size); } };
