@@ -1,0 +1,21 @@
+module.exports = (c) => {
+  let kept = "", seen = "good", n = 0;
+  c.addFilter("push9", (l) => { l.push(9); return ""; });
+  c.addFilter("push9l", (l) => { l.push(9); return l; });
+  c.addFilter("push9t", (l) => { l.push(9); return "t"; });
+  c.addFilter("keep", (x) => { kept += `<${x}>`; return ""; });
+  c.addFilter("kept", () => kept);
+  c.addFilter("check", (x) => { if (x === undefined || x === "") seen = "bad"; return ""; });
+  c.addFilter("seen", () => seen);
+  c.addFilter("count", (x) => { n++; return ""; });
+  c.addFilter("counted", () => n);
+  c.addPairedShortcode("around", (text) => text);
+  let count = 0;
+  c.addFilter("cut", function (l) { count = 1; try { this.env.x; } catch (e) { throw e; } count = 2; return ""; });
+  c.addFilter("counted2", () => count);
+  c.addFilter("long", (l) => { if (l.length !== 4) seen = "bad"; return ""; });
+  c.addFilter("listLong", (o) => { if (o.list.length !== 4) seen = "bad"; return ""; });
+  c.addFilter("four", (n) => { if (n !== 4) seen = "bad"; return ""; });
+  c.addFilter("two", (n) => { if (n !== 2) seen = "bad"; return ""; });
+  return { dir: { input: "src" } };
+};
