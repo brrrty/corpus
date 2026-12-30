@@ -18,14 +18,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kind: [js, js-module, cjs]
+        kind: [js, js-commonjs, cjs]
         on:
-          - { node: "24", version: "3.1.8" }
-          - { node: "22", version: "3.1.8" }
-          - { node: "26", version: "3.1.8" }
           - { node: "24", version: "2.0.1" }
+          - { node: "22", version: "2.0.1" }
           - { node: "24", version: "1.0.2" }
-          - { node: "24", version: "4.0.0-alpha.12" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -42,7 +39,7 @@ jobs:
           node --version
           mkdir -p "$RUNNER_TEMP/tool"
           (cd "$RUNNER_TEMP/tool" && npm init -y >/dev/null && npm install --no-audit --no-fund "@11ty/eleventy@$VERSION" >/dev/null)
-          python3 probes-1019/run.py "$RUNNER_TEMP/tool/node_modules/@11ty/eleventy" "$BUILDS" "$RUNNER_TEMP/work" "$KIND" | tee "$RUNNER_TEMP/orders.txt"
+          python3 probes-1019/run2.py "$RUNNER_TEMP/tool/node_modules/@11ty/eleventy" "$BUILDS" "$RUNNER_TEMP/work" "$KIND" | tee "$RUNNER_TEMP/orders.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: orders-${{ matrix.kind }}-${{ matrix.on.version }}-node${{ matrix.on.node }}
