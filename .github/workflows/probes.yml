@@ -1,22 +1,9 @@
 name: Probes
 
-# Runs real 11ty on tiny original fixtures in probes/ and uploads what it
-# wrote, so Brrrty's tickets can be settled against 11ty's real behaviour.
-# The fixtures are ours; 11ty is installed from npm here only. Read-only
-# contents, no secrets, no caches. Readers treat the artifact as untrusted data.
+# Runs real 11ty on tiny original fixtures and prints what it wrote (this branch: review of brrrty#1487).
 
 on:
   workflow_dispatch:
-    inputs:
-      version:
-        description: "@11ty/eleventy version"
-        default: 3.1.8
-      node:
-        description: "Node major"
-        default: "22"
-      probe:
-        description: Only directories under probes/ that start with this; empty runs all
-        default: ""
 
 permissions:
   contents: read
@@ -24,45 +11,24 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        on:
+          - { node: "24", version: "3.1.8" }
+          - { node: "22", version: "3.1.8" }
+          - { node: "24", version: "4.0.0-alpha.12" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: ${{ inputs.node }}
-      - name: Install 11ty
-        env:
-          VERSION: ${{ inputs.version }}
+          node-version: ${{ matrix.on.node }}
+      - env:
+          VERSION: ${{ matrix.on.version }}
         run: |
           mkdir -p "$RUNNER_TEMP/tool"
-          cd "$RUNNER_TEMP/tool"
-          npm init -y >/dev/null
-          npm install --no-audit --no-fund "@11ty/eleventy@$VERSION"
-      - name: Run probes
-        env:
-          ONLY: ${{ inputs.probe }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/out"
-          # 3.x ships cmd.cjs; older versions cmd.js.
-          CMD="$RUNNER_TEMP/tool/node_modules/@11ty/eleventy/cmd.cjs"
-          [ -f "$CMD" ] || CMD="$RUNNER_TEMP/tool/node_modules/@11ty/eleventy/cmd.js"
-          for d in probes/*/; do
-            name=$(basename "$d")
-            if [ -n "$ONLY" ] && [[ "$name" != "$ONLY"* ]]; then continue; fi
-            work="$RUNNER_TEMP/work/$name"
-            mkdir -p "$work"
-            cp -r "$d". "$work"/
-            if grep -q '"dependencies"' "$work/package.json"; then (cd "$work" && npm install --no-audit --no-fund >install.log 2>&1 || true); fi
-            (cd "$work" && node "$CMD" > build.log 2>&1; echo "exit=$?" >> build.log) || true
-            mkdir -p "$RUNNER_TEMP/out/$name"
-            (cd "$work" && cp -r _site build.log *.log "$RUNNER_TEMP/out/$name"/ 2>/dev/null) || true
-            (cd "$RUNNER_TEMP/out/$name" && find . -type f | sort > files.txt)
-          done
-          cat "$RUNNER_TEMP"/out/*/build.log
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: probes
-          path: ${{ runner.temp }}/out
-          retention-days: 7
+          (cd "$RUNNER_TEMP/tool" && npm init -y >/dev/null && npm install --no-audit --no-fund "@11ty/eleventy@$VERSION" >/dev/null)
+          python3 probes-1019r/run.py 8 "$RUNNER_TEMP/work" "$VERSION" node "$RUNNER_TEMP/tool/node_modules/@11ty/eleventy/cmd.cjs"
