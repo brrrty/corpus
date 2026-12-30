@@ -1,22 +1,13 @@
 name: Probes
 
-# Runs real 11ty on tiny original fixtures in probes/ and uploads what it
-# wrote, so Brrrty's tickets can be settled against 11ty's real behaviour.
-# The fixtures are ours; 11ty is installed from npm here only. Read-only
-# contents, no secrets, no caches. Readers treat the artifact as untrusted data.
+# A timing of Brrrty against 11ty on our own fixture, on one machine. Read-only
+# contents, no secrets, no caches.
 
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: "@11ty/eleventy version"
         default: 3.1.8
-      node:
-        description: "Node major"
-        default: "22"
-      probe:
-        description: Only directories under probes/ that start with this; empty runs all
-        default: ""
 
 permissions:
   contents: read
@@ -24,45 +15,50 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: brrrty/brrrty
+          ref: perf/1161-shared-data-not-walked
+          fetch-depth: 2
+          path: brrrty
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: ${{ inputs.node }}
-      - name: Install 11ty
+          node-version: "24"
+      - name: Build brrrty, with the fix and without it
+        working-directory: brrrty
+        run: |
+          cargo build --release --locked -p brrrty
+          cp target/release/brrrty "$RUNNER_TEMP/after"
+          git fetch -q --depth 1 origin main
+          git checkout -q origin/main
+          cargo build --release --locked -p brrrty
+          cp target/release/brrrty "$RUNNER_TEMP/before"
+      - name: Time
         env:
           VERSION: ${{ inputs.version }}
         run: |
-          mkdir -p "$RUNNER_TEMP/tool"
-          cd "$RUNNER_TEMP/tool"
-          npm init -y >/dev/null
-          npm install --no-audit --no-fund "@11ty/eleventy@$VERSION"
-      - name: Run probes
-        env:
-          ONLY: ${{ inputs.probe }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/out"
-          # 3.x ships cmd.cjs; older versions cmd.js.
-          CMD="$RUNNER_TEMP/tool/node_modules/@11ty/eleventy/cmd.cjs"
-          [ -f "$CMD" ] || CMD="$RUNNER_TEMP/tool/node_modules/@11ty/eleventy/cmd.js"
-          for d in probes/*/; do
-            name=$(basename "$d")
-            if [ -n "$ONLY" ] && [[ "$name" != "$ONLY"* ]]; then continue; fi
-            work="$RUNNER_TEMP/work/$name"
-            mkdir -p "$work"
-            cp -r "$d". "$work"/
-            if grep -q '"dependencies"' "$work/package.json"; then (cd "$work" && npm install --no-audit --no-fund >install.log 2>&1 || true); fi
-            (cd "$work" && node "$CMD" > build.log 2>&1; echo "exit=$?" >> build.log) || true
-            mkdir -p "$RUNNER_TEMP/out/$name"
-            (cd "$work" && cp -r _site build.log *.log "$RUNNER_TEMP/out/$name"/ 2>/dev/null) || true
-            (cd "$RUNNER_TEMP/out/$name" && find . -type f | sort > files.txt)
+          mkdir -p "$RUNNER_TEMP/out" "$RUNNER_TEMP/tool"
+          (cd "$RUNNER_TEMP/tool" && npm init -y >/dev/null && npm install --no-audit --no-fund "@11ty/eleventy@$VERSION" nunjucks liquidjs)
+          W="$RUNNER_TEMP/work"
+          make() { rm -rf "$W/$1"; mkdir -p "$W/$1"; cp -r probes/1154f-perf/. "$W/$1"; echo 'config.set_js_config("node");' > "$W/$1/brrrty.config.rhai"; ln -s "$RUNNER_TEMP/tool/node_modules" "$W/$1/node_modules"; }
+          make liquid
+          make njk
+          rm "$W/njk/_includes/l.liquid"
+          printf '<{{ content | safe }}>\n' > "$W/njk/_includes/l.njk"
+          sed -i 's/^layout: l.liquid$/layout: l.njk/' "$W"/njk/*.md
+          echo 'const nunjucks=require("nunjucks");module.exports=(c)=>{c.setLibrary("njk",new nunjucks.Environment(new nunjucks.FileSystemLoader("_includes")))}' > "$W/njk/eleventy.config.js"
+          ms() { local a b; a=$(date +%s%N); "${@:2}" > "$RUNNER_TEMP/out/$1.log" 2>&1; b=$(date +%s%N); echo "$1 $(( (b-a)/1000000 ))" | tee -a "$RUNNER_TEMP/out/times.txt"; }
+          for s in liquid njk; do
+            cd "$W/$s"
+            for i in 1 2 3 4 5; do
+              rm -rf _site; ms "$s-11ty" node node_modules/@11ty/eleventy/cmd.cjs; rm -rf "$RUNNER_TEMP/$s-11ty"; mv _site "$RUNNER_TEMP/$s-11ty"
+              ms "$s-after" "$RUNNER_TEMP/after" build; diff -r _site "$RUNNER_TEMP/$s-11ty" && echo "$s-after identical $(find _site -type f | wc -l)"; rm -rf _site
+              ms "$s-before" "$RUNNER_TEMP/before" build; rm -rf _site
+            done
           done
-          cat "$RUNNER_TEMP"/out/*/build.log
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: probes
-          path: ${{ runner.temp }}/out
-          retention-days: 7
