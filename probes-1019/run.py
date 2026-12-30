@@ -45,6 +45,9 @@ def cases(x, esm):
         "undated-own": {**text, **one, "a.liquid": page(J, ""), "a2.liquid": page(J), "a3.liquid": page(J, ""), **rest},
         "undated-all": {**text, **one, "a.liquid": page(J, ""), "a2.liquid": page(J, ""), "b.liquid": page("l.md", ""), "d.md": page("", "")},
         "config-loads-it": {**text, **one, "a.liquid": page(J), **rest, "LOADS": f"./_includes/{J}"},
+        **({"deep": {**text, inc + J: "import h from './h1.mjs';\nexport default (d) => h + d.content;\n", inc + "h1.mjs": "export { default } from './h2.mjs';\n", inc + "h2.mjs": "import 'node:fs'; export { default } from './h3.mjs';\n", inc + "h3.mjs": "export default 'h';\n", "a.liquid": page(J), **rest},
+            "tla": {**text, inc + J: "const h = await Promise.resolve('h');\nexport default (d) => h + d.content;\n", "a.liquid": page(J), **rest},
+            "tla-disk": {**text, inc + J: "import fs from 'node:fs/promises';\nconst h = await fs.readFile('package.json', 'utf8');\nexport default (d) => h.length + d.content;\n", "a.liquid": page(J), **rest}} if esm else {}),
         "helper": {**text, inc + J: ("import h from './h.%s';\nexport default (d) => h + d.content;\n" % ("mjs" if x.endswith("mjs") else "js") if esm else "const h = require('./h.%s');\nmodule.exports = (d) => h + d.content;\n" % ("cjs" if x.endswith("cjs") else "js")),
                    inc + ("h.mjs" if x.endswith("mjs") else "h.cjs" if x.endswith("cjs") else "h.js"): "export default 'h';\n" if esm else "module.exports = 'h';\n", "a.liquid": page(J), **rest},
     }
@@ -84,7 +87,9 @@ for kind, (typ, x, esm) in KINDS.items():
         # The earlier outputs aren't inputs.
         with open(os.path.join(root, ".gitignore"), "w") as f:
             f.write("_site*\n")
-        with ThreadPoolExecutor(1) as pool:
-            got = collections.Counter(pool.map(lambda n: build(root, n), range(builds)))
-        for order, n in got.most_common(6):
-            print(f"{kind:12} {name:16} {n:3}x {order}", flush=True)
+        env = {**os.environ, "ELEVENTY_DIR": tool}
+        ev = lambda: subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "events.mjs"), root, "-v"], capture_output=True, text=True, env=env)
+        first, second = ev(), ev()
+        lines = [l for l in first.stdout.splitlines() if "getTemplateLayoutMap" not in l and "getData" not in l]
+        print(f"== {kind} {name} steady={first.stdout == second.stdout} {first.stderr[:300]}")
+        print("\n".join(lines), flush=True)
