@@ -1,0 +1,9 @@
+---
+date: 2024-01-01
+layout: l.njk
+pagination:
+  data: collections.t
+  size: 1
+permalink: /l/{{ pagination.pageNumber }}/
+---
+{{ pagination.items[0].url | from }}
