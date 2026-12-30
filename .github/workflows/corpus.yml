@@ -164,6 +164,8 @@ jobs:
               echo "MEM $(date +%T) avail $(free -m | awk '/Mem/{print $7}') swapfree $(free -m | awk '/Swap/{print $4}') disk $(df -m --output=avail "$RUNNER_TEMP" | tail -1) | $(ps -eo rss,etimes,comm --sort=-rss | awk 'NR>1&&NR<5{printf "%s:%dMB:%ss ",$3,$1/1024,$2}')"
               f=$(ls -t "$RUNNER_TEMP"/work/*/logs/*.log 2>/dev/null | head -1)
               [ -n "$f" ] && echo "LOG $(basename "$f") $(grep -aE '^(brrrty: phase|note: (progress|still|the replay))' "$f" | tail -1 | cut -c1-260)"
+              [ -n "$f" ] && grep -ah 'MEM[XYZ]' "$f" | tail -4 | cut -c1-900
+              if [ "$(free -m | awk '/Mem/{print $7}')" -lt 1500 ]; then echo "MEM low: stopping brrrty"; pkill -KILL -x brrrty; fi
             done
           ) &
           if [ -n "$TRACE" ]; then
