@@ -30,27 +30,29 @@ def cases(x, esm):
     rest = {"b.liquid": page("l.md"), "c.liquid": page("m.liquid"), "d.md": page()}
     two = {**one, inc + f"i.{x}": js(x, esm)}
     big = "// " + "x" * 300000 + "\n"
-    return {
-        "single": {**text, **one, "a.liquid": page(J), **rest},
-        "single-many": {**text, **one, "a.liquid": page(J), "a2.md": page(J), "a3.html": page(J), "e/a4.liquid": page(J), **rest},
-        "spellings": {**text, **one, "a.liquid": page("j"), "a2.liquid": page(J), "a3.md": page("j"), **rest},
-        "parent": {**text, **one, inc + "p.liquid": f"---\nlayout: {J}\n---\n<l>{{{{ content }}}}</l>\n",
-                   inc + "q.md": f"---\nlayout: {J}\n---\n<l>{{{{ content }}}}</l>\n",
-                   "a.liquid": page("q.md"), "a1.liquid": page("p.liquid"), "a2.liquid": page(J), "a3.liquid": page("q.md"), **rest},
-        "js-chain": {**text, **one, inc + f"i.{x}": js(x, esm, J), "a.liquid": page(f"i.{x}"), "a2.liquid": page(J), "a3.md": page(f"i.{x}"), **rest},
-        "text-above": {**text, inc + J: js(x, esm, "m.liquid"), "a.liquid": page(J), **rest},
-        "two": {**text, **two, "a.liquid": page(J), "a1.liquid": page(f"i.{x}"), "a2.liquid": page(J), "a3.liquid": page(f"i.{x}"), **rest},
-        "two-big-first": {**text, **two, inc + J: big + js(x, esm), "a.liquid": page(J), "a1.liquid": page(f"i.{x}"), "a2.liquid": page(J), **rest},
-        "undated-others": {**text, **one, "a.liquid": page(J), "b.liquid": page("l.md", ""), "c.liquid": page("m.liquid", ""), "d.md": page("", ""), "e.md": page("", "")},
-        "undated-own": {**text, **one, "a.liquid": page(J, ""), "a2.liquid": page(J), "a3.liquid": page(J, ""), **rest},
-        "undated-all": {**text, **one, "a.liquid": page(J, ""), "a2.liquid": page(J, ""), "b.liquid": page("l.md", ""), "d.md": page("", "")},
-        "config-loads-it": {**text, **one, "a.liquid": page(J), **rest, "LOADS": f"./_includes/{J}"},
-        **({"deep": {**text, inc + J: "import h from './h1.mjs';\nexport default (d) => h + d.content;\n", inc + "h1.mjs": "export { default } from './h2.mjs';\n", inc + "h2.mjs": "import 'node:fs'; export { default } from './h3.mjs';\n", inc + "h3.mjs": "export default 'h';\n", "a.liquid": page(J), **rest},
-            "tla": {**text, inc + J: "const h = await Promise.resolve('h');\nexport default (d) => h + d.content;\n", "a.liquid": page(J), **rest},
-            "tla-disk": {**text, inc + J: "import fs from 'node:fs/promises';\nconst h = await fs.readFile('package.json', 'utf8');\nexport default (d) => h.length + d.content;\n", "a.liquid": page(J), **rest}} if esm else {}),
-        "helper": {**text, inc + J: ("import h from './h.%s';\nexport default (d) => h + d.content;\n" % ("mjs" if x.endswith("mjs") else "js") if esm else "const h = require('./h.%s');\nmodule.exports = (d) => h + d.content;\n" % ("cjs" if x.endswith("cjs") else "js")),
-                   inc + ("h.mjs" if x.endswith("mjs") else "h.cjs" if x.endswith("cjs") else "h.js"): "export default 'h';\n" if esm else "module.exports = 'h';\n", "a.liquid": page(J), **rest},
+    V = (lambda body, data: f"export const data = {data};\nexport const render = {body};\n") if esm else (lambda body, data: f"exports.data = {data};\nexports.render = {body};\n")
+    R = "(d) => d.content"
+    C = "class { data() { return { k: 1 }; } render(d) { return d.content; } }"
+    one_of = lambda t, **more: {**text, inc + J: t, "a.liquid": page(J), **{inc + k.replace("_", "."): v for k, v in more.items()}, **rest}
+    out = {
+        "single": one_of(js(x, esm)),
+        "data-object": one_of(V(R, "{ k: 1 }")),
+        "data-function": one_of(V(R, "() => ({ k: 1 })")),
+        "data-async": one_of(V(R, "async () => ({ k: 1 })")),
+        "data-promise": one_of(V(R, "Promise.resolve({ k: 1 })")),
+        "class": one_of(("export default " if esm else "module.exports = ") + C + ";\n"),
+        "async-render": one_of(("export default " if esm else "module.exports = ") + "async (d) => d.content;\n"),
     }
+    if esm:
+        out |= {
+            "builtin": one_of("import fs from 'node:fs';\nexport default (d) => typeof fs + d.content;\n"),
+            "bare-builtin": one_of("import fs from 'fs';\nexport default (d) => typeof fs + d.content;\n"),
+            "helper": one_of("import h from './h.mjs';\nexport default (d) => h + d.content;\n", h_mjs="export default 'h';\n"),
+            "cjs-helper": one_of("import h from './h.cjs';\nexport default (d) => h + d.content;\n", h_cjs="module.exports = 'h';\n"),
+            "two-helpers": one_of("import h from './h.mjs';\nimport g from './g.mjs';\nexport default (d) => h + g + d.content;\n", h_mjs="export default 'h';\n", g_mjs="export default 'h';\n"),
+            "dynamic": one_of("export default async (d) => (await import('./h.mjs')).default + d.content;\n", h_mjs="export default 'h';\n"),
+        }
+    return out
 
 def write(root, files, kind, esm):
     esm_config = kind == "module"
