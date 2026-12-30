@@ -1,0 +1,1 @@
+let k;module.exports=(c)=>{c.addFilter('mk',()=>new Date(NaN));c.addFilter('keep',(d)=>{k=d;return 'k';});c.addFilter('poke',()=>{k.setTime(0);return 'p';});c.addFilter("f", (d) => { const y = d.getUTCFullYear(); d.setTime(0); return y; });c.addFilter("y", (d) => d.getUTCFullYear());return { dir: { input: "src" } };};

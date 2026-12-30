@@ -1,0 +1,1 @@
+module.exports=(c)=>{c.addFilter('mk',()=>new Date(NaN));c.addShortcode('s',(d)=>{const y=d.getUTCFullYear();d.setFullYear(2020);return ''+y;});c.addFilter("f", (d) => { const y = d.getUTCFullYear(); d.setTime(0); return y; });c.addFilter("y", (d) => d.getUTCFullYear());return { dir: { input: "src" } };};

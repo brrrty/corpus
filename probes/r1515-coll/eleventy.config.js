@@ -1,0 +1,1 @@
+module.exports=(c)=>{c.addCollection('ps',(api)=>{const l=api.getFilteredByTag('p');for(const i of l)i.data.when.setTime(0);return l;});c.addFilter("f", (d) => { const y = d.getUTCFullYear(); d.setTime(0); return y; });c.addFilter("y", (d) => d.getUTCFullYear());return { dir: { input: "src" } };};
