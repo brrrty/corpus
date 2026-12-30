@@ -1,0 +1,5 @@
+---
+permalink: /setblock.xml
+eleventyExcludeFromCollections: true
+---
+{% macro m() %}a{% set z %}b{{ "x" | later }}c{% endset %}d{{ z }}e{% endmacro %}[{{ m() }}]Z

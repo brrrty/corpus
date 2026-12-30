@@ -1,0 +1,5 @@
+---
+permalink: /twice.xml
+eleventyExcludeFromCollections: true
+---
+{% macro m(s) %}<{{ s | later }}>{% endmacro %}[{{ m("a") }}{{ "z" | later }}{{ m("b") }}]Z

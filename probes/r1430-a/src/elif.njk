@@ -1,0 +1,5 @@
+---
+permalink: /elif.xml
+eleventyExcludeFromCollections: true
+---
+{% macro m() %}a{% if false %}b{% elif "x" | later %}d{% endif %}c{% endmacro %}[{{ m() }}]Z

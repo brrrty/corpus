@@ -1,6 +1,0 @@
-<ul><script webc:type="js">
-const prev = getPreviousCollectionItem(collection, post), next = getNextCollectionItem(collection, post),
-  back = prev !== undefined ? `<li>Previous <a href="${prev.url}">${prev.data.title}</a></li>` : ``,
-  fwd = next !== undefined ? `<li>Next <a href="${next.url}">${next.data.title}</a></li>` : ``;
-[back, fwd].join("\n");
-</script></ul>

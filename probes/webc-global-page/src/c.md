@@ -1,4 +1,0 @@
----
-layout: plain.webc
----
-c

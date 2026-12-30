@@ -1,9 +1,0 @@
-{% extends "layouts/base.njk" %}
-{% block content %}
-{% currentMonth %} length=[{{ boxes.length }}] dump=[{{ boxes | dump }}]
-<ul>
-	{% for box in boxes %}
-		<li>{{ box.name }}</li>
-	{% endfor %}
-	</ul>
-{% endblock %}

@@ -1,0 +1,5 @@
+---
+permalink: /filterblock.xml
+eleventyExcludeFromCollections: true
+---
+{% macro m() %}a{% filter upper %}b{{ "x" | later }}c{% endfilter %}d{% endmacro %}[{{ m() }}]Z

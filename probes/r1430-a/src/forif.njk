@@ -1,0 +1,5 @@
+---
+permalink: /forif.xml
+eleventyExcludeFromCollections: true
+---
+{% macro m() %}a{% for i in [1,2] %}b{% if i == 2 %}{{ "x" | later }}{% endif %}{% endfor %}d{% endmacro %}[{{ m() }}]Z

@@ -1,4 +1,0 @@
----
-title: One
----
-Total: {{ total }}
