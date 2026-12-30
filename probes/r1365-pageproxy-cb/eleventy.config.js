@@ -1,0 +1,1 @@
+module.exports=(c)=>{ c.addCollection("a",(api)=>{ const l = api.getFilteredByTag("post"); for (const p of l) { p.data = { ...p.data, page: new Proxy({...p.data.page},{get(){throw new Error("g")},getOwnPropertyDescriptor(){throw new Error("d")}}) }; } return l; }); return { dir: { input: "src" } }; };

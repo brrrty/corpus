@@ -1,0 +1,1 @@
+module.exports=(c)=>{ c.addCollection("a",(api)=>{ const l = api.getFilteredByTag("post"); for (const p of l) { const old=p.data; p.data = { ...old, dk: 1 }; p.data = old; } return l; }); return { dir: { input: "src" } }; };

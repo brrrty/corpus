@@ -1,0 +1,1 @@
+module.exports=(c)=>{ c.addFilter("put",(all)=>{ const l = all; for (const p of l) { if (p===l[0]) { const x=l[0].data; l[0].data=l[1].data; l[1].data=x; } } return "x"; }); return { dir: { input: "src" } }; };

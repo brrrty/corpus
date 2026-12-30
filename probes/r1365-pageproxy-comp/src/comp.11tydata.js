@@ -1,0 +1,1 @@
+module.exports={eleventyComputed:{t:(d)=>{ const l = d.collections.post; for (const p of l) { p.data = { ...p.data, page: new Proxy({...p.data.page},{get(){throw new Error("g")},getOwnPropertyDescriptor(){throw new Error("d")}}) }; } return "x"; }}};

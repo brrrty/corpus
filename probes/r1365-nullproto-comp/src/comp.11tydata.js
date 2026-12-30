@@ -1,0 +1,1 @@
+module.exports={eleventyComputed:{t:(d)=>{ const l = d.collections.post; for (const p of l) { p.data = Object.assign(Object.create(null), p.data, { dk: 1 }); } return "x"; }}};

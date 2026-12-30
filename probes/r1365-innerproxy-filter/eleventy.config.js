@@ -1,0 +1,1 @@
+module.exports=(c)=>{ c.addFilter("put",(all)=>{ const l = all; for (const p of l) { p.data = { ...p.data, meta: new Proxy({n:9},{ownKeys(){throw new Error("k")}}) }; } return "x"; }); return { dir: { input: "src" } }; };

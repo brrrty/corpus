@@ -1,0 +1,1 @@
+module.exports={eleventyComputed:{t:(d)=>{ const l = d.collections.post; for (const p of l) { if (p===l[0]) { const x=l[0].data; l[0].data=l[1].data; l[1].data=x; } } return "x"; }}};
