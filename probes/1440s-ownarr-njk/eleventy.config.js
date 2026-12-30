@@ -1,0 +1,28 @@
+module.exports = (c) => {
+  let seen = "good", stored = null;
+  const bad = (x) => { if (seen === "good") seen = `bad:${x}`; return ""; };
+  c.addFilter("push9", (l) => { l.push(9); return ""; });
+  c.addFilter("push9map", (l) => { l.push(9); return new Map([[1, 2]]); });
+  c.addFilter("sortmap", (l) => { l.sort(); return new Map([[1, 2]]); });
+  c.addAsyncFilter("apush", async (l) => { await null; l.push(9); return ""; });
+  c.addFilter("setOwn", (l) => { l[0].data.mark = "new"; return ""; });
+  c.addFilter("pushOwn", (l) => { l[0].data.arr.push(9); return ""; });
+  c.addFilter("setItemPage", (l) => { l[0].page.fileSlug = "new"; return ""; });
+  c.addFilter("setDataPage", (l) => { l[0].data.page.fileSlug = "new"; return ""; });
+  c.addFilter("setSlug", (p) => { p.fileSlug = "new"; return ""; });
+  c.addFilter("ctxSet", function () { this.ctx.mark = "new"; return ""; });
+  c.addFilter("setList", (o) => { o.list = [1, 2, 3, 4]; return ""; });
+  c.addFilter("rev", (l) => { l.reverse(); return ""; });
+  c.addFilter("store", (l) => { stored = l; return ""; });
+  c.addFilter("storedFour", () => stored.length === 4 ? "" : bad(stored.length));
+  c.addFilter("isNew", (x) => x === "new" ? "" : bad(x));
+  c.addFilter("one", (x) => x === 1 ? "" : bad(x));
+  c.addFilter("four", (x) => x === 4 ? "" : bad(x));
+  c.addFilter("long", (l) => l.length === 4 ? "" : bad(l.length));
+  c.addFilter("marked", (l) => l[0].data.mark === "new" ? "" : bad(l[0].data.mark));
+  c.addFilter("notA", (x) => x !== "/a/" ? "" : bad(x));
+  c.addFilter("thisSlug", function () { return this.page.fileSlug === "new" ? "" : bad(this.page.fileSlug); });
+  c.addShortcode("scSlug", function () { return this.page.fileSlug === "new" ? "" : bad(this.page.fileSlug); });
+  c.addFilter("seen", () => seen);
+  return { dir: { input: "src" } };
+};
