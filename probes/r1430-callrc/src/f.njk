@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro w() %}({{ caller() }}){% endmacro %}[{% call w() %}a{{ "q" | renderContent("njk") }}c{% endcall %}]Z
