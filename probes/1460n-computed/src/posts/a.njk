@@ -1,0 +1,10 @@
+---
+date: 2024-01-01
+tags: post
+refs:
+  - url: [/x/, /y/]
+    author:
+      name: Ann
+      url: [/ann/, /ann2/]
+---
+{{ reply.name }} {{ reply.url }} {{ refs[0].url | join(",") }} {{ refs[0].author.url }}
