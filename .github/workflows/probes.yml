@@ -55,10 +55,15 @@ jobs:
           echo 'const nunjucks=require("nunjucks");module.exports=(c)=>{c.setLibrary("njk",new nunjucks.Environment(new nunjucks.FileSystemLoader("_includes")))}' > "$W/njk/eleventy.config.js"
           ms() { local a b; a=$(date +%s%N); "${@:2}" > "$RUNNER_TEMP/out/$1.log" 2>&1; b=$(date +%s%N); echo "$1 $(( (b-a)/1000000 ))" | tee -a "$RUNNER_TEMP/out/times.txt"; }
           for s in liquid njk; do
+            cp -r "$W/$s" "$W/$s-norows" && echo '[]' > "$W/$s-norows/_data/big.json"
+          done
+          for s in liquid njk liquid-norows njk-norows; do
             cd "$W/$s"
             for i in 1 2 3 4 5; do
               rm -rf _site; ms "$s-11ty" node node_modules/@11ty/eleventy/cmd.cjs; rm -rf "$RUNNER_TEMP/$s-11ty"; mv _site "$RUNNER_TEMP/$s-11ty"
               ms "$s-after" "$RUNNER_TEMP/after" build; diff -r _site "$RUNNER_TEMP/$s-11ty" && echo "$s-after identical $(find _site -type f | wc -l)"; rm -rf _site
               ms "$s-before" "$RUNNER_TEMP/before" build; rm -rf _site
+              ms "$s-after-nocheck" "$RUNNER_TEMP/after" build --no-order-check; rm -rf _site
             done
+            BRRRTY_JS_TRACE=1 "$RUNNER_TEMP/after" build 2>&1 | grep -v '^note:   ' | sed "s/^/TRACE $s /"; rm -rf _site
           done
