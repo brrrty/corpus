@@ -1,0 +1,1 @@
+module.exports = class { data() { return { x: 1 }; } async render(d) { const o = []; const a = this.later(d.collections.post).then(() => o.push('filter')); const b = Promise.resolve().then(() => {}).then(() => o.push('own')); await Promise.all([a, b]); return o.join(); } };
