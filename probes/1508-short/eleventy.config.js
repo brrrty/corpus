@@ -1,5 +1,5 @@
 module.exports = (c) => {
-  c.addCollection("tied", (api) => api.getSortedByDate().filter((p) => p.url === "/p/one/"));
+  c.addCollection("tied", (api) => { for (const p of api.getSortedByDate()) p.k = 1; return [1]; });
   let m;
   const posts = (api) => m ??= api.getFilteredByTag("post");
   c.addCollection("a", (api) => posts(api));
