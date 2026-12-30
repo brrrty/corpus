@@ -1,1 +1,0 @@
-module.exports = (c) => { c.addBundle("css", { bundleHtmlContentFromSelector: "style" }); c.addTransform("noop", (content) => content.replace("x", "y")); return { dir: { input: ".", output: "_site" } }; };

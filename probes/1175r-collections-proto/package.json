@@ -1,1 +1,0 @@
-{ "private": true, "type": "commonjs", "dependencies": { "@11ty/eleventy-plugin-ejs": "1.0.0", "ejs": "3.1.10" } }

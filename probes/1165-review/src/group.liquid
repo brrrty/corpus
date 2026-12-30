@@ -1,4 +1,0 @@
----
-permalink: /group-liquid.html
----
-{% assign g = collections.post | group_by: "year" %}{% for y in g %}{{ y.name }}:{{ y.items.size }} {% endfor %}{% assign w = collections.post | where: "year", 2021 %}{{ w.size }} {% assign s = collections.post | sort: "label" | reverse %}{% for p in s %}{{ p.label }}{% endfor %} {{ collections.post | map: "year" | join: "," }}

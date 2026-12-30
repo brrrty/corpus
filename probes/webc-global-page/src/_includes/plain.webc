@@ -1,2 +1,0 @@
-<!doctype html>
-<html><body><main @html="content"></main><my-foot></my-foot></body></html>

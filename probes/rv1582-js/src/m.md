@@ -1,0 +1,1 @@
+x {{ nums.list | join: "," }}

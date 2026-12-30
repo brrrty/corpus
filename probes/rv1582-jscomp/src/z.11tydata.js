@@ -1,0 +1,1 @@
+module.exports = { eleventyComputed: { k: (d) => { d.nums.list.push(9); return "k"; } } };

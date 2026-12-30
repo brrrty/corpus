@@ -1,4 +1,0 @@
----
-permalink: /a/b
----
-hello
