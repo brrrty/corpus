@@ -1,0 +1,1 @@
+module.exports=(c)=>{const f=()=>{c.addFilter("u",()=>"late")};c.on("eleventy.config",f);c.on("eleventy.config",()=>{c.on("eleventy.before",()=>{c.addTransform("z",h=>h+"Z")});c.addTransform("z",h=>h+"Z")});c.addFilter("u",()=>"e")}

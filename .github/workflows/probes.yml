@@ -24,7 +24,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,6 +32,15 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ inputs.node }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: brrrty/brrrty
+          ref: fix/1148-late-registrations
+          path: brrrty
+          persist-credentials: false
+      - name: Build brrrty
+        working-directory: brrrty
+        run: cargo build --locked -p brrrty
       - name: Install 11ty
         env:
           VERSION: ${{ inputs.version }}
@@ -39,7 +48,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/tool"
           cd "$RUNNER_TEMP/tool"
           npm init -y >/dev/null
-          npm install --no-audit --no-fund "@11ty/eleventy@$VERSION"
+          npm install --no-audit --no-fund "@11ty/eleventy@$VERSION" @11ty/eleventy-plugin-syntaxhighlight@5 @11ty/eleventy-plugin-rss@2
       - name: Run probes
         env:
           ONLY: ${{ inputs.probe }}
@@ -55,9 +64,14 @@ jobs:
             mkdir -p "$work"
             cp -r "$d". "$work"/
             if grep -q '"dependencies"' "$work/package.json"; then (cd "$work" && npm install --no-audit --no-fund >install.log 2>&1 || true); fi
+            ln -sfn "$RUNNER_TEMP/tool/node_modules" "$work/node_modules"
+            rm -rf "$work-b"; cp -r "$work" "$work-b"; echo 'config.set_js_config("node");' > "$work-b/brrrty.config.rhai"
+            (cd "$work-b" && "$GITHUB_WORKSPACE/brrrty/target/debug/brrrty" build > brrrty.log 2>&1; echo "exit=$?" >> brrrty.log) || true
             (cd "$work" && node "$CMD" > build.log 2>&1; echo "exit=$?" >> build.log) || true
             mkdir -p "$RUNNER_TEMP/out/$name"
             (cd "$work" && cp -r _site build.log *.log "$RUNNER_TEMP/out/$name"/ 2>/dev/null) || true
+            cp "$work-b/brrrty.log" "$RUNNER_TEMP/out/$name/" ; cp -r "$work-b/_site" "$RUNNER_TEMP/out/$name/_brrrty" 2>/dev/null || true
+            if diff -r "$work/_site" "$work-b/_site" > "$RUNNER_TEMP/out/$name/diff.txt" 2>&1; then echo "SAME $name"; else echo "DIFFERS $name"; fi
             (cd "$RUNNER_TEMP/out/$name" && find . -type f | sort > files.txt)
           done
           cat "$RUNNER_TEMP"/out/*/build.log

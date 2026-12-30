@@ -1,0 +1,1 @@
+module.exports=(c)=>{c.addShortcode("s",()=>Object.keys(c.getShortcodes()).join()+"|"+c.getFilter("u")());c.addFilter("u",()=>"early");c.on("eleventy.config",()=>{c.addFilter("u",()=>"late");c.addShortcode("n",()=>"n")})}
