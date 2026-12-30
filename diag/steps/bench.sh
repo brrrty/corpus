@@ -41,8 +41,8 @@ if command -v perf > /dev/null; then
   B=${BINS##*=}; n=new
   sudo sysctl -qw kernel.perf_event_paranoid=-1 kernel.kptr_restrict=0
   printf '\n\nPerf.\n' >> "$PAGE"
-  XDG_CACHE_HOME="$RUNNER_TEMP/cache-$n" BRRRTY_JS_FREEZE_CLOCK=1 perf record -q -F 5000 -g --call-graph dwarf,16384 --no-inherit -o "$RUNNER_TEMP/perf.data" "$B" build --quiet --output "$RUNNER_TEMP/out-$n" > /dev/null 2> "$OUT/perf-record.log"
-  perf script -i "$RUNNER_TEMP/perf.data" -F comm,tid,time,ip,sym 2> /dev/null | gzip > "$OUT/perf.txt.gz"
+  XDG_CACHE_HOME="$RUNNER_TEMP/cache-$n" BRRRTY_JS_FREEZE_CLOCK=1 perf record -q -F 5000 -g --call-graph dwarf,16384 -o "$RUNNER_TEMP/perf.data" "$B" build --quiet --output "$RUNNER_TEMP/out-$n" > /dev/null 2> "$OUT/perf-record.log"
+  perf script -i "$RUNNER_TEMP/perf.data" -F comm,pid,tid,time,ip,sym --pid "$(perf script -i "$RUNNER_TEMP/perf.data" -F pid 2> /dev/null | head -1 | tr -d ' ')" 2> /dev/null | gzip > "$OUT/perf.txt.gz"
 fi
 cp "$RUNNER_TEMP/page" "$PAGE"
 python3 -I "$HERE/sum.py" "$OUT/times.txt" | tee "$OUT/summary.txt"
