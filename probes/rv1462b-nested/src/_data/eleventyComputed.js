@@ -1,0 +1,1 @@
+module.exports={meta:{x:(d)=>JSON.stringify((d.collections.note||[]).map((v)=>[typeof v.data.meta, v.data.meta && v.data.meta.x === undefined ? 'undef' : v.data.meta && v.data.meta.x]))}, graph:(d)=>d.meta.x};

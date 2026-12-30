@@ -1,0 +1,1 @@
+module.exports={graph: async (d)=>{ if (d.title==='c') await new Promise((r)=>setTimeout(r,5)); else await null; return d.title+JSON.stringify((d.collections.note||[]).map((v)=>v.data.graph === '')); }};

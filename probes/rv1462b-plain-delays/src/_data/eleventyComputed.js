@@ -1,0 +1,1 @@
+module.exports={early: async (d)=>{ for (let i=0;i<9;i++) await null; return d.title; }, graph: async (d)=>{ await null; return d.early+JSON.stringify((d.collections.note||[]).map((v)=>v.data.graph === '')); }};
