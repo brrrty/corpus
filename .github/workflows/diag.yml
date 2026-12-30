@@ -1,6 +1,6 @@
 name: Diag
 
-# Probe for brrrty#1490: times several Brrrty commits on one runner per site.
+# Probe for brrrty#1313 (from brrrty#1490's): times several Brrrty commits on one runner per site.
 on:
   workflow_dispatch:
     inputs:
@@ -11,6 +11,9 @@ on:
         default: "small Micah-T/micah-torcellini binyamin/eleventy-garden trailangeles/trailangeles tylergaw/tylergaw.com"
       rounds:
         default: "20"
+      flags:
+        description: more arguments for every build
+        default: ""
 
 permissions:
   contents: read
@@ -88,6 +91,7 @@ jobs:
         env:
           SITE: ${{ matrix.site }}
           ROUNDS: ${{ inputs.rounds }}
+          BUILD_FLAGS: ${{ inputs.flags }}
         run: |
           chmod -R +x "$RUNNER_TEMP/bin"
           mapfile -t bins < <(find "$RUNNER_TEMP/bin" -maxdepth 1 -type f | sort)

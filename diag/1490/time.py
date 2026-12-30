@@ -18,7 +18,7 @@ def build(b, kind, keep=False):
     out = tmp / "out"; shutil.rmtree(out, ignore_errors=True)
     env = {**os.environ, "XDG_CACHE_HOME": str(tmp / "cache")}
     t = time.perf_counter()
-    p = subprocess.run(["unshare", "-rn", b, "build", "--quiet", "--output", str(out)], cwd=site, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    p = subprocess.run(["unshare", "-rn", b, "build", *os.environ.get("BUILD_FLAGS", "").split(), "--quiet", "--output", str(out)], cwd=site, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     if kind: times[b, kind].append((time.perf_counter() - t) * 1000)
     if p.returncode: print("exit", p.returncode, os.path.basename(b), kind)
     if keep: shutil.copytree(out, tmp / ("kept-" + os.path.basename(b)))
