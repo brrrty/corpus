@@ -7,8 +7,8 @@ on:
   workflow_dispatch:
     inputs:
       refs:
-        description: brrrty/brrrty refs, separated by spaces
-        default: v0.2.210 main
+        description: brrrty/brrrty refs, a JSON list
+        default: '["v0.2.210", "main"]'
       runs:
         default: "10"
 
@@ -19,27 +19,26 @@ jobs:
   bin:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    strategy:
+      matrix:
+        ref: ${{ fromJSON(inputs.refs) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: brrrty/brrrty
-          fetch-depth: 0
+          ref: ${{ matrix.ref }}
           persist-credentials: false
-      - name: Build each version
+      - name: Build it
         env:
-          REFS: ${{ inputs.refs }}
+          REF: ${{ matrix.ref }}
+          AT: ${{ strategy.job-index }}
         run: |
+          cargo build --release --locked -p brrrty
           mkdir -p "$RUNNER_TEMP/bin"
-          n=0
-          for ref in $REFS; do
-            git checkout -q "$(git rev-parse "origin/$ref" 2>/dev/null || git rev-parse "$ref")"
-            cargo build --release --locked -p brrrty
-            cp target/release/brrrty "$RUNNER_TEMP/bin/$n-$(echo "$ref" | tr / _)"
-            n=$((n + 1))
-          done
+          cp target/release/brrrty "$RUNNER_TEMP/bin/$AT-$(echo "$REF" | tr / _)"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: bins
+          name: bin-${{ strategy.job-index }}
           path: ${{ runner.temp }}/bin
           retention-days: 1
   time:
@@ -63,7 +62,8 @@ jobs:
           node-version: "24"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: bins
+          pattern: bin-*
+          merge-multiple: true
           path: ${{ runner.temp }}/bin
       - name: Build after an edit, in turn
         env:
