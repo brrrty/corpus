@@ -50,8 +50,14 @@ jobs:
       matrix:
         include:
           - { repo: iDiagoValeta/La-Terminal, sha: c0f4025d245dc3a22ac1124dc4cb37269cff22f1, slug: terminal }
-          - { repo: tylergaw/tylergaw.com, sha: ba078afc88d57371612ef714ea92f4206dc7522e, slug: tylergaw }
-          - { repo: dylankenneally/http-statuses, sha: 2031781da332b00959735da383904650a8a01b1c, slug: statuses }
+          - { repo: tylergaw/tylergaw.com, sha: ba078afc88d57371612ef714ea92f4206dc7522e, slug: tylergaw1 }
+          - { repo: tylergaw/tylergaw.com, sha: ba078afc88d57371612ef714ea92f4206dc7522e, slug: tylergaw2 }
+          - { repo: tylergaw/tylergaw.com, sha: ba078afc88d57371612ef714ea92f4206dc7522e, slug: tylergaw3 }
+          - { repo: dylankenneally/http-statuses, sha: 2031781da332b00959735da383904650a8a01b1c, slug: statuses1 }
+          - { repo: dylankenneally/http-statuses, sha: 2031781da332b00959735da383904650a8a01b1c, slug: statuses2 }
+          - { repo: dylankenneally/http-statuses, sha: 2031781da332b00959735da383904650a8a01b1c, slug: statuses3 }
+          - { repo: dylankenneally/http-statuses, sha: 2031781da332b00959735da383904650a8a01b1c, slug: statuses4 }
+          - { repo: dylankenneally/http-statuses, sha: 2031781da332b00959735da383904650a8a01b1c, slug: statuses5 }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
