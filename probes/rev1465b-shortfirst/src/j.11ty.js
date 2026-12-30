@@ -1,0 +1,1 @@
+export default function () { return this.htmlBaseUrl("/a/") + " " + this.addPathPrefixToFullUrl("https://x.org/a/"); }

@@ -1,0 +1,1 @@
+export default async function () { return await this.htmlBaseUrl("/a/"); }

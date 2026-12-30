@@ -1,0 +1,7 @@
+---
+layout: l.njk
+permalink: "/{{ 'z' | htmlBaseUrl | slugify }}/"
+eleventyComputed:
+  k: "{{ '/c/' | htmlBaseUrl }}"
+---
+{% macro m(u) %}{{ u | htmlBaseUrl }}{% endmacro %}{{ m("/m/") }} {{ k }}
