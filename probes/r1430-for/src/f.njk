@@ -1,5 +1,0 @@
----
-permalink: /for.xml
-eleventyExcludeFromCollections: true
----
-{% macro m() %}a{% for i in ["1","2"] %}b{{ i | later }}c{% endfor %}d{% endmacro %}[{{ m() }}]Z

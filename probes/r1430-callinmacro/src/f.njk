@@ -1,5 +1,0 @@
----
-permalink: /callinmacro.xml
-eleventyExcludeFromCollections: true
----
-{% macro w() %}({{ caller() }}){% endmacro %}{% macro m() %}1{% call w() %}a{{ "x" | later }}b{% endcall %}2{% endmacro %}[{{ m() }}]Z

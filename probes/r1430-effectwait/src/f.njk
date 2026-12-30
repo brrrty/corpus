@@ -1,5 +1,0 @@
----
-permalink: /effectwait.xml
-eleventyExcludeFromCollections: true
----
-{% set arr = [] %}{% macro m() %}{{ "x" | later }}{{ arr.push(1) }}{% endmacro %}[{{ m() }}{{ "q" | later }}{{ arr.length }}]

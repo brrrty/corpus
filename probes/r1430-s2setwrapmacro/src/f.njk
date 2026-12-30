@@ -1,0 +1,5 @@
+---
+permalink: /s2setwrapmacro.xml
+eleventyExcludeFromCollections: true
+---
+{% macro m() %}a{% set z %}b{% wrap %}k{% endwrap %}c{% endset %}d{{ z }}e{% endmacro %}[{{ m() }}]Z

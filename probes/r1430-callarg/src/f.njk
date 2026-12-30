@@ -1,5 +1,0 @@
----
-permalink: /callarg.xml
-eleventyExcludeFromCollections: true
----
-{% macro w(s) %}({{ s }}{{ caller() }}){% endmacro %}[p{% call w("y" | later) %}ab{% endcall %}]Z
