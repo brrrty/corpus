@@ -1,0 +1,5 @@
+---
+permalink: /p009.xml
+eleventyExcludeFromCollections: true
+---
+{% macro n() %}N{% if true %}M{% include "inc.njk" %}O{% endif %}Q{% endmacro %}{% macro m() %}{% for v10 in [1,2] %}{{ v10 }}{% include "inc.njk" %}{% include "forinc.njk" %}{{ loop.index }}{% endfor %}{% include "incsc.njk" %}{% if true %}f{% endif %}{% endmacro %}(({{ m() }}))Z

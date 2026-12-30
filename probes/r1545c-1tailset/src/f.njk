@@ -1,0 +1,5 @@
+---
+permalink: /f.xml
+eleventyExcludeFromCollections: true
+---
+{% macro m() %}a{% set w = "q" | later %}b{% endmacro %}{{ m() }}{{ "t" | later }}{% set w = 5 %}{{ w }}{% for u in [1,2] %}{{ u }}{{ loop.index }}{% endfor %}

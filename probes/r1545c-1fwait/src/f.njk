@@ -1,0 +1,5 @@
+---
+permalink: /f.xml
+eleventyExcludeFromCollections: true
+---
+{% filter upper %}a{% if true %}b{% include "inc.njk" %}c{% if false %}{% wrap %}1{% endwrap %}{% endif %}{% endif %}d{% endfilter %}

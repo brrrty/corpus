@@ -1,0 +1,5 @@
+---
+permalink: /p047.xml
+eleventyExcludeFromCollections: true
+---
+{% macro n() %}N{% if true %}M{% include "inc.njk" %}O{% endif %}Q{% endmacro %}{% macro m() %}{% for v154 in [1,2] %}{{ v154 }}{% include "ifinc.njk" %}h{% for v155 in [1,2] %}{{ v155 }}{% if false %}{% include "child.njk" %}{% asc "x" %}{{ "x" | later }}{% include "ifinc.njk" %}{% elif true %}{% include "incplain.njk" %}{% include "incplain.njk" %}{% include "inc.njk" %}f{% endif %}{% for v156 in [1,2] %}{{ v156 }}{{ "x" | later }}{{ loop.index }}{% endfor %}{{ loop.index }}{% endfor %}{% include "ifinc.njk" %}{{ loop.index }}{% endfor %}{% include "child.njk" %}{% endmacro %}(({{ m() }}))Z

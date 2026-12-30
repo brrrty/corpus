@@ -1,0 +1,5 @@
+---
+permalink: /p007.xml
+eleventyExcludeFromCollections: true
+---
+{% macro n() %}N{% if true %}M{% include "inc.njk" %}O{% endif %}Q{% endmacro %}{% macro m() %}{% include "child.njk" %}{% endmacro %}(({{ m() }}))Z

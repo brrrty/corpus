@@ -1,0 +1,5 @@
+---
+permalink: /p204.xml
+eleventyExcludeFromCollections: true
+---
+{% macro n() %}N{% if true %}M{% include "inc.njk" %}O{% endif %}Q{% endmacro %}{% macro m() %}{% wrap %}{% include "incplain.njk" %}{% if true %}{{ "x" | later }}{% endif %}{% for v707 in [1,2] %}{{ v707 }}{% plain "1" %}{{ loop.index }}{% endfor %}{% endwrap %}{% wrap %}{% include "child.njk" %}{% include "inc.njk" %}{% endwrap %}{% if false %}{% plain "1" %}{% for kv708, v708 in {x: 1, y: 2} %}{{ kv708 }}{% include "child.njk" %}{% if true %}fe{% else %}{% include "child.njk" %}{% plain "1" %}{{ n() }}{% endif %}e{% endfor %}c{% endif %}{% endmacro %}(({{ m() }}))Z

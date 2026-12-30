@@ -1,0 +1,5 @@
+---
+permalink: /p004.xml
+eleventyExcludeFromCollections: true
+---
+{% macro n() %}N{% if true %}M{% include "inc.njk" %}O{% endif %}Q{% endmacro %}{% macro m() %}{% if false %}{% if true %}{% asc "x" %}{% pasc %}{% plain "1" %}{% include "child.njk" %}c{% endpasc %}{% include "inc.njk" %}{% else %}{% include "forinc.njk" %}{% if false %}{% include "incsc.njk" %}{% include "child.njk" %}{% asc "x" %}{% elif true %}h{% endif %}{% plain "1" %}{% endif %}{% asyncAll a3 in [1] %}{% include "forinc.njk" %}{% for v4 in [1,2] %}{{ v4 }}{{ "x" | later }}{% include "incsc.njk" %}{{ loop.index }}{% endfor %}{% for v5 in [1,2] %}{{ v5 }}c{% include "inc.njk" %}{% plain "1" %}{{ loop.index }}{% endfor %}{% include "forinc.njk" %}{% endall %}{% endif %}f{% if false %}{{ "x" | later }}{{ n() }}{% endif %}{% plain "1" %}{% endmacro %}(({{ m() }}))Z

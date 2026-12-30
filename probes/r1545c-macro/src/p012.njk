@@ -1,0 +1,5 @@
+---
+permalink: /p012.xml
+eleventyExcludeFromCollections: true
+---
+{% macro n() %}N{% if true %}M{% include "inc.njk" %}O{% endif %}Q{% endmacro %}{% macro m() %}{% for kv14, v14 in {x: 1, y: 2} %}{{ kv14 }}{% set z15 %}{% if false %}{{ n() }}h{% asc "x" %}b{% else %}{% include "incplain.njk" %}h{{ n() }}{% endif %}{% endset %}{{ z15 }}g{% include "incsc.njk" %}e{% endfor %}{% for v16 in [1,2] %}{{ v16 }}{% if true %}{{ n() }}{{ "x" | later }}{% for v17 in [1,2] %}{{ v17 }}g{% include "inc.njk" %}a{{ loop.index }}{% endfor %}{{ "x" | later }}{% else %}{% plain "1" %}{% endif %}c{{ loop.index }}{% endfor %}{% include "incplain.njk" %}{% endmacro %}(({{ m() }}))Z
