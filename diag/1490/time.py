@@ -3,13 +3,16 @@ import os, pathlib, shutil, statistics as st, subprocess, sys, time
 site, rounds, bins = pathlib.Path(sys.argv[1]).resolve(), int(sys.argv[2]), sys.argv[3:]
 tmp = pathlib.Path(os.environ["RUNNER_TEMP"]) / "t1490"
 shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir()
-md = {}
-for p in sorted(site.rglob("*.md")):
-    rel = p.relative_to(site)
-    if any(x == "node_modules" or x[0] in "._" for x in rel.parts[:-1]) or not p.read_bytes().startswith(b"---"): continue
-    md.setdefault(p.parent, p)
-page = max(md, key=lambda d: len(list(d.glob("*.md"))), default=None)
-page = md[page] if page else None
+def page_to_edit(titled):
+    """As xtask's: the first by name in the folder with the most Markdown pages."""
+    found = {}
+    for p in sorted(site.rglob("*.md")):
+        dirs = p.relative_to(site).parts[:-1]
+        if any(x == "node_modules" or x[0] in "._" for x in dirs) or p.is_symlink(): continue
+        if titled and not p.read_bytes().startswith((b"---\n", b"---\r\n")): continue
+        if titled or dirs: found.setdefault(p.parent, []).append(p)
+    return max(found.values(), key=len)[0] if found else None
+page = page_to_edit(True) or page_to_edit(False)
 times = {(b, k): [] for b in bins for k in ("first", "edit")}
 def build(b, kind, keep=False):
     out = tmp / "out"; shutil.rmtree(out, ignore_errors=True)
