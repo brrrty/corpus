@@ -9,11 +9,11 @@ on:
       brrrty_ref:
         default: main
       repo:
-        default: nhoizey/activites.nicolas-hoizey.com
+        default: iDiagoValeta/La-Terminal
       commit:
-        default: 39ce2706c2a48b99868dda2c41f881077f683b70
+        default: c0f4025d245dc3a22ac1124dc4cb37269cff22f1
       node:
-        default: "26"
+        default: "24"
 
 permissions:
   contents: read
@@ -38,31 +38,43 @@ jobs:
           node-version: ${{ inputs.node }}
       - name: Build brrrty
         working-directory: brrrty
+        env:
+          CARGO_PROFILE_RELEASE_STRIP: "false"
+          CARGO_PROFILE_RELEASE_DEBUG: line-tables-only
         run: cargo build --release --locked -p brrrty
-      - name: Site, patched plugin, build
+      - name: Site and tools
         env:
           REPO: ${{ inputs.repo }}
           SHA: ${{ inputs.commit }}
         run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq linux-tools-common "linux-tools-$(uname -r)") > "$RUNNER_TEMP/perf-install.log" 2>&1 || true
+          sudo sysctl -w kernel.perf_event_paranoid=-1 kernel.kptr_restrict=0
           git init -q site && cd site
           git fetch -q --depth 1 "https://github.com/$REPO.git" "$SHA" && git checkout -q FETCH_HEAD
-          npm ci --no-audit --no-fund > "$RUNNER_TEMP/install.log" 2>&1
-          node "$GITHUB_WORKSPACE/corpus/diag/patch-pack11ty.mjs" node_modules/eleventy-plugin-pack11ty/_11ty/assets.js
+          npx --yes pnpm@10 install > "$RUNNER_TEMP/install.log" 2>&1
           "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" init --yes --dir . > "$RUNNER_TEMP/init.log" 2>&1 || true
-          SOURCE_DATE_EPOCH=1700000000 "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" build --quiet --output "$RUNNER_TEMP/out" > "$RUNNER_TEMP/build.log" 2>&1 || echo "exit=$?" >> "$RUNNER_TEMP/build.log"
-          grep -c DIAG "$RUNNER_TEMP/build.log" || true
-          rm -rf _site
-          npx @11ty/eleventy > "$RUNNER_TEMP/11ty.log" 2>&1 || echo "exit=$?" >> "$RUNNER_TEMP/11ty.log"
-          find _site -path '*11tydata*' > "$RUNNER_TEMP/11ty-11tydata-files.txt" 2>&1 || true
-          for f in $(find _site -path '*11tydata*' -type f | head -3); do echo "== $f" >> "$RUNNER_TEMP/11ty-11tydata-files.txt"; head -c 300 "$f" >> "$RUNNER_TEMP/11ty-11tydata-files.txt"; done
-          ls "$RUNNER_TEMP/out/assets/sass" 2>&1 | head -40 || true
+      - name: Time and profile
+        run: |
+          B="$GITHUB_WORKSPACE/brrrty/target/release/brrrty"
+          O="$RUNNER_TEMP/diag"; mkdir -p "$O"
+          cd site
+          ms() { local a b; a=$(date +%s%N); "${@:2}" > "$O/$1.log" 2>&1; b=$(date +%s%N); echo "$1 $(( (b-a)/1000000 ))" >> "$O/times.txt"; }
+          for i in 1 2 3 4 5 6; do
+            rm -rf _site; ms 11ty node node_modules/@11ty/eleventy/cmd.cjs
+            rm -rf _site; ms brrrty "$B" build --no-order-check
+          done
+          rm -rf _site; BRRRTY_JS_TRACE=1 ms trace "$B" build --no-order-check
+          rm -rf _site; node --cpu-prof --cpu-prof-interval 200 --cpu-prof-name 11ty.cpuprofile --cpu-prof-dir "$O" node_modules/@11ty/eleventy/cmd.cjs > /dev/null
+          printf '#!/bin/sh\nexec "%s" --cpu-prof --cpu-prof-interval 200 --cpu-prof-dir "%s" "$@"\n' "$(command -v node)" "$O/worker" > "$RUNNER_TEMP/node-wrap"
+          chmod +x "$RUNNER_TEMP/node-wrap"
+          rm -rf _site; BRRRTY_NODE="$RUNNER_TEMP/node-wrap" ms profiled "$B" build --no-order-check
+          rm -rf _site; perf record -F 2000 -g -o "$RUNNER_TEMP/perf.data" "$B" build --no-order-check > "$O/perf-build.log" 2>&1 || true
+          perf report -i "$RUNNER_TEMP/perf.data" --comm brrrty --no-children -g none --percent-limit 0.4 --stdio > "$O/perf-self.txt" 2>&1 || true
+          perf report -i "$RUNNER_TEMP/perf.data" --sort comm,dso -g none --stdio > "$O/perf-comm.txt" 2>&1 || true
+          cat "$O/times.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: diag
-          path: |
-            ${{ runner.temp }}/build.log
-            ${{ runner.temp }}/init.log
-            ${{ runner.temp }}/11ty.log
-            ${{ runner.temp }}/11ty-11tydata-files.txt
+          path: ${{ runner.temp }}/diag
           retention-days: 1
