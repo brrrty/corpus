@@ -15,19 +15,13 @@ text = {I+"l.md": "<l>{{ content }}</l>\n", I+"k.html": "<l>{{ content }}</l>\n"
 undated = {"b.liquid": page("l.md", ""), "c.liquid": page("m.liquid", ""), "d.md": page("", "")}
 dated = {"b.liquid": page("l.md"), "c.liquid": page("m.liquid"), "d.md": page()}
 M, J = "j.11ty.mjs", "j.11ty.js"
+G = "date: git Last Modified\n"
+gitd = {"b.liquid": page("l.md", G), "c.liquid": page("m.liquid", G), "d.md": page("", G)}
 CASES = {
-  "plain-undated": {I+J: CJS, "a.liquid": page(J), **undated},
-  "import-undated": {I+M: "import h from '../lib/h.mjs';\nexport default (d) => h + d.content;\n", "lib/h.mjs": "export default 'h';\n", "a.liquid": page(M), **undated},
-  "sleep-undated": {I+M: SLEEP + ESM, "a.liquid": page(M), **undated},
-  "disk-undated": {I+M: "import fs from 'node:fs/promises';\nconst h = await fs.readFile('package.json', 'utf8');\nexport default (d) => h.length + d.content;\n", "a.liquid": page(M), **undated},
-  "asyncdata-undated": {I+J: ASYNC, "a.liquid": page(J), **undated},
-  "asyncdata-dated": {I+J: ASYNC, "a.liquid": page(J), **dated},
-  "asyncdata-child": {I+J: ASYNC, I+"p.liquid": "---\nlayout: "+J+"\n---\n{{ content }}", "a.liquid": page("p.liquid"), **undated},
-  "asyncdata-own": {I+J: ASYNC, "a.liquid": page(J, ""), "a2.liquid": page(J), **undated},
-  "class": {I+J: "module.exports = class { data() { return { k: 1 }; } render(d) { return d.content; } };\n", "a.liquid": page(J), **dated},
-  "dirdata": {I+J: CJS, "p/p.11tydata.js": "module.exports = { q: 1 };\n", "p/a.liquid": page(J), "p/b.liquid": page("l.md"), "p/c.liquid": page("m.liquid"), "e.liquid": page(J), "f.liquid": page("m.liquid")},
-  "globaldata": {I+J: CJS, "_data/g.js": "module.exports = async () => ({ q: 1 });\n", "a.liquid": page(J), **dated},
-  "alias": {I+J: CJS, "ALIAS": J, "a.liquid": page(J), "e.liquid": page("post"), **dated},
+  "import-waits-undated": {I+M: "import h from '../lib/h.mjs';\nexport default (d) => h + d.content;\n", "lib/h.mjs": SLEEP + "export default 'h';\n", "a.liquid": page(M), **undated},
+  "sleep-git": {I+M: SLEEP + ESM, "a.liquid": page(M), **gitd},
+  "asyncdata-git": {I+J: ASYNC, "a.liquid": page(J), **gitd},
+  "plain-git": {I+J: CJS, "a.liquid": page(J), **gitd},
 }
 def write(root, files):
     files = {**text, **files}
@@ -43,6 +37,9 @@ def write(root, files):
         open(p, "w").write(t)
 def build(name, n):
     root = os.path.join(work, f"{name}-{n}"); write(root, CASES[name])
+    if name.endswith("-git"):
+        for c in (["init", "-q"], ["add", "-A", "-f"], ["-c", "user.name=p", "-c", "user.email=p@example.com", "commit", "-qm", "x"]):
+            subprocess.run(["git", *c], cwd=root, check=True)
     r = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
     try: return " ".join(p[2:] for p in open(os.path.join(root, "_site/list.txt")).read().split())
     except OSError: return "NONE " + (r.stdout + r.stderr)[-500:].replace("\n", " | ")
