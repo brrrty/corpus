@@ -1,0 +1,7 @@
+---
+pagination: { data: collections.post, size: 2 }
+permalink: "/idx-{{ pagination.pageNumber }}/"
+tags: other
+eleventyExcludeFromCollections: true
+---
+{{ pagination.items | as }}
