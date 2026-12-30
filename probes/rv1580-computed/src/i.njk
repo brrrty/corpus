@@ -1,0 +1,4 @@
+---js
+{ eleventyComputed: { n: (d) => d.meta.links.size + d.meta.links.get('a') } }
+---
+{{ n }}{{ collections.post | f | safe }}

@@ -1,0 +1,1 @@
+{% for p in collections.post | f %}{{ p.url }}{{ p.data.meta.links.get('a') }}{% for k, v in p.data.meta.links %}{{ k }}{{ v }}{% endfor %}{% endfor %}

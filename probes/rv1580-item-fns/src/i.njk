@@ -1,0 +1,1 @@
+{{ (collections.post | getCollectionItem).url }}|{{ (collections.post | getPreviousCollectionItem(collections.post[1].page)).url }}|{{ (collections.post | getNextCollectionItem(collections.post[0])).url }}|{{ collections.post | getCollectionItemIndex(meta) }}
