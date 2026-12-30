@@ -1,0 +1,1 @@
+module.exports={eleventyComputed:{k:()=>globalThis.L}};
