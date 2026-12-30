@@ -1,17 +1,17 @@
 module.exports = (c) => {
   const add = (w) => {
     c.addFilter("uni", (x) => w);
-    c.addAsyncFilter("asy", async (x) => w);
+    c.addAsyncFilter && c.addAsyncFilter("asy", async (x) => w);
     c.addNunjucksFilter("njkf", (x) => w);
     c.addLiquidFilter("lqf", (x) => w);
-    c.addJavaScriptFunction("jsf", (x) => w);
+    c.addJavaScriptFunction && c.addJavaScriptFunction("jsf", (x) => w);
     c.addShortcode("sc", () => w);
     c.addPairedShortcode("pair", () => w);
-    c.addNunjucksGlobal("glob", w);
+    c.addNunjucksGlobal && c.addNunjucksGlobal("glob", w);
     c.addGlobalData("gdata", w);
     c.addLayoutAlias("al", w + ".njk");
     c.addTransform("t-" + w, function (h) { return h + "[transform " + w + "]"; });
-    c.addPreprocessor("p-" + w, "njk", (d, t) => t.replace("PRE", "PRE " + w));
+    c.addPreprocessor && c.addPreprocessor("p-" + w, "njk", (d, t) => t.replace("PRE", "PRE " + w));
     c.addLinter("l-" + w, () => console.log("linter " + w));
   };
   add("early");
