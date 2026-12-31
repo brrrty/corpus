@@ -1,0 +1,9 @@
+---
+eleventyExcludeFromCollections: true
+---
+where_exp {% for p in collections.post %}[{{ p.url | split: "," | where_exp: "x", "p.data.a.size > 2" | json }}]{% endfor %}
+reject_exp {% for p in collections.post %}[{{ p.url | split: "," | reject_exp: "x", "p.data.a.size > 2" | json }}]{% endfor %}
+group_by_exp {% for p in collections.post %}[{{ p.url | split: "," | group_by_exp: "x", "p.data.a.size > 2" | json }}]{% endfor %}
+has_exp {% for p in collections.post %}[{{ p.url | split: "," | has_exp: "x", "p.data.a.size > 2" | json }}]{% endfor %}
+find_exp {% for p in collections.post %}[{{ p.url | split: "," | find_exp: "x", "p.data.a.size > 2" | json }}]{% endfor %}
+find_index_exp {% for p in collections.post %}[{{ p.url | split: "," | find_index_exp: "x", "p.data.a.size > 2" | json }}]{% endfor %}
