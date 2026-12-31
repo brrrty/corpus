@@ -1,0 +1,4 @@
+---
+eleventyExcludeFromCollections: true
+---
+{{ "u" | split: "," | where_exp: "x", "collections.post[0].data.a.size > 2" }}

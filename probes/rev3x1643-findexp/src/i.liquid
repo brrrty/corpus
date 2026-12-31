@@ -1,0 +1,4 @@
+---
+eleventyExcludeFromCollections: true
+---
+{% for p in collections.post %}[{{ p.url | split: "," | find_exp: "x", "p.data.a.size > 2" }}]{% endfor %}
