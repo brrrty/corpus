@@ -1,0 +1,9 @@
+---
+layout: l.liquid
+pagination:
+  data: collections.posts
+  size: 2
+  alias: ps
+permalink: 'blog/{{ pagination.pageNumber }}/'
+---
+{% for p in ps %}{% increment n %}:{{ p.templateContent }};{% endfor %}

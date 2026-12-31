@@ -1,0 +1,6 @@
+---
+layout: l.liquid
+tags: sums
+date: 2019-01-01
+---
+{% for p in collections.posts %}{% increment n %}:{{ p.templateContent }};{% endfor %}
