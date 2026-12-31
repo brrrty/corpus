@@ -1,0 +1,1 @@
+export const data={tags:"post",date:"2020-01-01"};export const render=()=>"x";
