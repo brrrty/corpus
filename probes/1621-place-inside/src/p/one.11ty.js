@@ -1,0 +1,1 @@
+module.exports={data:{tags:"post",date:"2020-01-01"},render:()=>"one"};

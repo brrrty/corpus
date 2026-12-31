@@ -1,0 +1,1 @@
+module.exports=(c)=>{let kept;c.addFilter("keep",(l)=>{kept=l.filter(p=>p.url);return ""});c.addFilter("kept",()=>kept??Symbol("x"));c.addFilter("js",(h)=>kept===undefined?Symbol("x"):String(new Function("p","return "+h)(kept[0])));c.addCollection("a",(api)=>{const p=api.getFilteredByTag("post")[0];p.page.k=9;p.fn=()=>1;return []});return {dir:{input:'src'}}};
