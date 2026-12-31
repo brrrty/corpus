@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro m() %}a{% asyncAll x in [1,2] %}b{{ x | later }}{% endall %}c{% endmacro %}[{{ m() }}]

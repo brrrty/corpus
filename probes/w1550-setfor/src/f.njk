@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% set v %}a{% for i in [1,2] %}b{% fetch i %}c{% endfor %}d{% endset %}[{{ v }}]

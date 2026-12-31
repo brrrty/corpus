@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro m(x) %}a{{ x | later }}b{% endmacro %}{% macro n() %}<{{ m(m(1)) }}>{% endmacro %}[{{ n() }}]

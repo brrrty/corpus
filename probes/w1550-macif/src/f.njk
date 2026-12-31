@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro m() %}a{{ 1 | later }}b{% endmacro %}[{% if m() == 'a1!b' %}y{% else %}n{% endif %}]

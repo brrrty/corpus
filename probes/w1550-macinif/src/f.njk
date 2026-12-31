@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro m() %}a{% if true %}b{% include 'inc.njk' %}c{% endif %}d{% endmacro %}[{{ m() }}]

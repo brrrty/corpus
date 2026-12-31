@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro m(x) %}a{{ x | later }}b{% endmacro %}[{% for i in [1,2] %}{{ m(i) }}{{ loop.index }}{% endfor %}]

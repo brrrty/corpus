@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro w() %}({{ caller() }}{{ 2 | later }}){% endmacro %}[{% call w() %}a{% endcall %}]
