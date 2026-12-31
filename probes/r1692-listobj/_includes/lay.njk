@@ -1,0 +1,8 @@
+---
+a: &a [&i {k: 1}, *i]
+b: *a
+d: *i
+---
+in
+---
+lay [{{ d.ex }}] {{ [a,b,d] | dump | safe }} {{ content | safe }}

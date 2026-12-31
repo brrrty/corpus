@@ -1,0 +1,9 @@
+---
+a: {}
+b: {}
+c: []
+d: []
+---
+in
+---
+lay [{{ b.ex }}] {{ [a,b,c,d] | dump | safe }} {{ content | safe }}

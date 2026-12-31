@@ -1,0 +1,7 @@
+---
+page: &p {k: 1}
+q: *p
+---
+in
+---
+lay [{{ q.excerpt }}] {{ [q] | dump | safe }} {{ content | safe }}

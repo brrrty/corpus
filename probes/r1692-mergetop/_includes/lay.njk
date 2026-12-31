@@ -1,0 +1,9 @@
+---
+base: &b {m: {k: 1}}
+x:
+  <<: *b
+  y: 3
+---
+in
+---
+lay [{{ x.ex }}] {{ [base,x] | dump | safe }} {{ content | safe }}

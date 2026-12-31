@@ -1,0 +1,7 @@
+---
+a: &a []
+b: *a
+---
+in
+---
+lay [{{ b[0] }}] {{ [a,b] | dump | safe }} {{ content | safe }}

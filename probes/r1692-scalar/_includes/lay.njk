@@ -1,0 +1,7 @@
+---
+a: &a 5
+b: *a
+---
+in
+---
+lay [{{ b }}] {{ [a,b] | dump | safe }} {{ content | safe }}
