@@ -13,7 +13,7 @@ eleventyComputed:
   q: "{% echo 'x', k=w2 %}"
   r: "{% wrap w3 %}[{{ w4 }}]{% endwrap %}"
   t: "{{ w5 }}{% ok %}"
-  u: "{% echo(deep.x) %}"
+  u: "{% echo deep.x %}"
   v: "{% echo w6 | upper, 2 %}"
   x: "{% wrap %}[{{ w7 }}]{% endwrap %}"
   y: "{% highlight 'yaml' %}a: {{ w8 }}{% endhighlight %}"
