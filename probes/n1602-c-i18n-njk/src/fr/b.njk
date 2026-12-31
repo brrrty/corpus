@@ -1,0 +1,8 @@
+---
+date: 2021-03-04
+eleventyComputed:
+  s: "{{ '/a/' | locale_url }}"
+  g: "{{ page.lang }}{% plain %}"
+  li: "{% for l in page.url | locale_links %}{{ l.url }}{% endfor %}"
+---
+{{ s }} {{ g }} {{ li }} {{ "/a/" | locale_url }}

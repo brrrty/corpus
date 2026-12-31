@@ -1,0 +1,8 @@
+---
+date: 2021-03-02
+tags: t
+title: Tb
+eleventyComputed:
+  s: "{{ page.url }}{% css %}.x{}{% endcss %}ok"
+---
+{{ s }}<style>{% getBundle "css" %}</style>

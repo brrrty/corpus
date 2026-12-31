@@ -1,0 +1,12 @@
+---
+date: 2021-03-04
+pagination:
+  data: items
+  size: 1
+  alias: it
+items: [p, q, r]
+permalink: "/{% slug %}-{{ it }}/"
+eleventyComputed:
+  s: "{{ it }}{% plain page.url %}"
+---
+{{ s }} {{ page.url }}

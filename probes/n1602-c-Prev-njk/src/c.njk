@@ -1,0 +1,8 @@
+---
+date: 2021-03-03
+tags: t
+title: Tc
+eleventyComputed:
+  s: "{% set p = collections.t | getPreviousCollectionItem %}{{ p.url }}"
+---
+{{ s }}
