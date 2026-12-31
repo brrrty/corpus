@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro m() %}{% switch 1 %}{% case 1 %}b{{ 'x' | later }}c{% endswitch %}{% endmacro %}[{{ m() }}]

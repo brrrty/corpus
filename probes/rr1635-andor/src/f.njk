@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro m() %}a{{ false and (1 | later) }}b{{ 'k' or (2 | later) }}c{{ (3 | later) if false else 'e' }}d{% endmacro %}[{{ m() }}]

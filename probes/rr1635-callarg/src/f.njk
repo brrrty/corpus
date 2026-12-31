@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro w(t) %}{{ t }}{{ caller('p') }}{% endmacro %}[{% call(q) w('s' | later) %}{% if true %}{{ q | later }}{% include 'inc.njk' %}{% endif %}{% endcall %}]
