@@ -2,1024 +2,6 @@
 "base": {
 "09ashishkapoor__jaikhyapaparampara": {
 "building": 3551,
-"edit": 0.5346068297788826,
-"first": 0.9001700902786863,
-"identical": true,
-"total": 3551
-},
-"0xlexie__luna-theme-11ty": {
-"building": 7,
-"edit": 0.8833634719710669,
-"first": 2.0569620253164556,
-"identical": true,
-"total": 7
-},
-"11ty__eleventy-base-blog": {
-"building": 15,
-"edit": 0.9462686567164179,
-"first": 1.3791044776119403,
-"identical": true,
-"total": 15
-},
-"11ty__eleventy-base-webc": {
-"building": 2,
-"edit": null,
-"first": 4.011061946902655,
-"identical": true,
-"total": 2
-},
-"12beesinatrenchcoat__12beesinatrenchcoat.github.io": {
-"building": 15,
-"edit": 0.680672268907563,
-"first": 1.3361344537815125,
-"identical": true,
-"total": 15
-},
-"18F__18f.gsa.gov": {
-"building": 875,
-"edit": 0.6199116073505466,
-"first": 1.032914631309607,
-"identical": true,
-"total": 875
-},
-"5t3ph__11ty-netlify-jumpstart": {
-"building": 6,
-"edit": 0.8006042296072508,
-"first": 1.4561933534743203,
-"identical": true,
-"total": 6
-},
-"5t3ph__11ty-sass-skeleton": {
-"building": 2,
-"edit": null,
-"first": 1.1738241308793456,
-"identical": true,
-"total": 2
-},
-"AramZS__markpub.at": {
-"building": 13,
-"edit": 1.0529531568228105,
-"first": 1.4684317718940938,
-"identical": true,
-"total": 13
-},
-"Cedric-ruiu__akselsan-tattoo-website": {
-"building": 11,
-"edit": 0.7281921618204804,
-"first": 1.3830594184576486,
-"identical": true,
-"total": 11
-},
-"Cedric-ruiu__cedric-ruiu.fr": {
-"building": 14,
-"edit": 0.9003115264797508,
-"first": 1.7611630321910696,
-"identical": true,
-"total": 14
-},
-"CloudCannon__venture-eleventy-template": {
-"building": 5,
-"edit": null,
-"first": 1.9277522935779816,
-"identical": true,
-"total": 5
-},
-"DFE-Digital__bat-design-history": {
-"building": 1554,
-"edit": 0.8451053283767038,
-"first": 1.3699573179127083,
-"identical": true,
-"total": 1554
-},
-"DNIStream__dni.website": {
-"building": 307,
-"edit": 0.960431654676259,
-"first": 1.620863309352518,
-"identical": true,
-"total": 307
-},
-"Duosmium__duosmium": {
-"building": 0,
-"edit": null,
-"first": null,
-"identical": false,
-"total": 61
-},
-"Eng-Kirolos-Ehab__o2f-life": {
-"building": 46,
-"edit": 0.5627906976744186,
-"first": 0.9627906976744186,
-"identical": true,
-"total": 46
-},
-"FatsackFails__fatsackfails": {
-"building": 193,
-"edit": null,
-"first": null,
-"identical": false,
-"total": 193
-},
-"ForkbombEu__eudi-conformance-atlas": {
-"building": 315,
-"edit": 0.5943335479716677,
-"first": 0.7971667739858339,
-"identical": true,
-"total": 315
-},
-"HappyStinson__elevate-with-nordling": {
-"building": 92,
-"edit": 1.00586484877996,
-"first": 1.0299626683979874,
-"identical": true,
-"total": 92
-},
-"IGNF__cartes.gouv.fr-documentation": {
-"building": 210,
-"edit": null,
-"first": null,
-"identical": false,
-"total": 405
-},
-"IGNF__cartes.gouv.fr-edito": {
-"building": 28,
-"edit": 0.7279644895370958,
-"first": 1.3880786303107167,
-"identical": true,
-"total": 28
-},
-"JackHowa__JackHowa.github.io": {
-"building": 1,
-"edit": null,
-"first": 1.0083333333333333,
-"identical": true,
-"total": 1
-},
-"KiwiKilian__kilianfinger.com": {
-"building": 14,
-"edit": 1.0083417085427135,
-"first": 1.0470854271356784,
-"identical": true,
-"total": 14
-},
-"KostaD02__konstantinedatunishvili.com": {
-"building": 23,
-"edit": 0.952513966480447,
-"first": 1.8673184357541899,
-"identical": true,
-"total": 23
-},
-"LegendT__ukpublicfinances": {
-"building": 29,
-"edit": 0.44014084507042256,
-"first": 0.7183098591549296,
-"identical": true,
-"total": 29
-},
-"Micah-T__micah-torcellini": {
-"building": 62,
-"edit": 0.6772068511198946,
-"first": 1.2990777338603425,
-"identical": true,
-"total": 62
-},
-"NextCommunity__NextCommunity.github.io": {
-"building": 81,
-"edit": null,
-"first": 1.4259259259259258,
-"identical": true,
-"total": 81
-},
-"OdilonLuccas__meu-diario": {
-"building": 7,
-"edit": 0.8445040214477212,
-"first": 1.6675603217158177,
-"identical": true,
-"total": 7
-},
-"PrincessPandaSource__PrincessPandaLover-official-website": {
-"building": 39,
-"edit": null,
-"first": 1.3450413223140496,
-"identical": true,
-"total": 39
-},
-"Pustelto__personal_web": {
-"building": 31,
-"edit": null,
-"first": null,
-"identical": false,
-"total": 32
-},
-"TWWorks-org__eu-agency-eleventy-starter": {
-"building": 6,
-"edit": null,
-"first": 0.4906832298136646,
-"identical": true,
-"total": 6
-},
-"TylerFlar__tylerflar.github.io": {
-"building": 24,
-"edit": 0.949517867271696,
-"first": 1.1216676120249574,
-"identical": true,
-"total": 24
-},
-"XBlueSky__vatt-ghern": {
-"building": 2055,
-"edit": 0.7666435986159169,
-"first": 1.0768166089965399,
-"identical": true,
-"total": 2055
-},
-"a-lottes__lottes.dev": {
-"building": 84,
-"edit": 1.0340659340659342,
-"first": 1.6417582417582417,
-"identical": true,
-"total": 84
-},
-"aaronpinero__pinero-blog": {
-"building": 284,
-"edit": 0.6666666666666666,
-"first": 1.1933701657458564,
-"identical": true,
-"total": 284
-},
-"aatxe__weiss.city": {
-"building": 23,
-"edit": 0.7737127371273713,
-"first": 1.2073170731707317,
-"identical": true,
-"total": 23
-},
-"aciccarello__ciccarello.me": {
-"building": 21,
-"edit": null,
-"first": null,
-"identical": false,
-"total": 1234
-},
-"ad4rsh2701__garden": {
-"building": 5,
-"edit": null,
-"first": 0.9470404984423676,
-"identical": true,
-"total": 5
-},
-"adamdjbrett__orenlyonsarchive": {
-"building": 8,
-"edit": 0.8810572687224669,
-"first": 2.2202643171806167,
-"identical": true,
-"total": 8
-},
-"adamdjbrett__outcome": {
-"building": 233,
-"edit": null,
-"first": null,
-"identical": false,
-"total": 235
-},
-"adamdjbrett__purl.im": {
-"building": 29,
-"edit": 0.45104895104895104,
-"first": 0.8076923076923077,
-"identical": true,
-"total": 29
-},
-"adamdjbrett__rs-rss.com": {
-"building": 7,
-"edit": 1.331384015594542,
-"first": 1.7037037037037037,
-"identical": true,
-"total": 7
-},
-"ai-code-rating__aicoderating.com": {
-"building": 120,
-"edit": 0.29492455418381347,
-"first": 0.47050754458161864,
-"identical": true,
-"total": 120
-},
-"alex-page__harmonograph.art": {
-"building": 2,
-"edit": 0.883937823834197,
-"first": 2.571502590673575,
-"identical": true,
-"total": 2
-},
-"andreacorinti__andreacorinti.com": {
-"building": 433,
-"edit": 0.7236503856041131,
-"first": 1.1330334190231361,
-"identical": true,
-"total": 433
-},
-"andrewdisley__tlicycling-static": {
-"building": 38,
-"edit": 1.0951343500363109,
-"first": 2.055918663761801,
-"identical": true,
-"total": 38
-},
-"andy-bond__andy.bond": {
-"building": 5,
-"edit": null,
-"first": null,
-"identical": false,
-"total": 23
-},
-"anistark__blog": {
-"building": 298,
-"edit": 0.6717400246812012,
-"first": 0.9522830111065406,
-"identical": true,
-"total": 298
-},
-"anshulxyz__anshulxyz.github.io": {
-"building": 20,
-"edit": 1.257869249394673,
-"first": 2.317191283292978,
-"identical": true,
-"total": 20
-},
-"ashfurrow__blog": {
-"building": 837,
-"edit": 0.8136499902666926,
-"first": 0.9097683472844073,
-"identical": true,
-"total": 837
-},
-"atomfinger__nomeatproxy": {
-"building": 12,
-"edit": null,
-"first": 0.8755980861244019,
-"identical": true,
-"total": 12
-},
-"benjifs__benji": {
-"building": 2852,
-"edit": 0.8857142857142857,
-"first": 1.367930029154519,
-"identical": true,
-"total": 2852
-},
-"binyamin__eleventy-garden": {
-"building": 8,
-"edit": 0.5660377358490566,
-"first": 0.9056603773584906,
-"identical": true,
-"total": 8
-},
-"braidn__blrrrg": {
-"building": 212,
-"edit": 0.30665920537213204,
-"first": 0.5965304980414102,
-"identical": true,
-"total": 212
-},
-"broeker__spacebook": {
-"building": 7,
-"edit": 1.2276422764227641,
-"first": 2.0,
-"identical": true,
-"total": 7
-},
-"cezaraugusto__cezaraugusto.com": {
-"building": 14,
-"edit": 0.9912229798346148,
-"first": 1.0666618308428841,
-"identical": true,
-"total": 14
-},
-"cfjedimaster__raymondcamden2023": {
-"building": 7018,
-"edit": 0.6238983398237343,
-"first": 0.9931679989068798,
-"identical": true,
-"total": 7018
-},
-"chiawase__chi-11ty": {
-"building": 524,
-"edit": null,
-"first": null,
-"identical": false,
-"total": 526
-},
-"chobbledotcom__chobble-template": {
-"building": 35,
-"edit": 1.3660100778744846,
-"first": 2.9473202015574897,
-"identical": true,
-"total": 35
-},
-"chrisfinazzo__reverse-job-posting": {
-"building": 5,
-"edit": 0.03836930455635491,
-"first": 0.03836930455635491,
-"identical": true,
-"total": 5
-},
-"cjerrington__StaticQuest": {
-"building": 171,
-"edit": 0.8248730964467005,
-"first": 1.6573604060913705,
-"identical": true,
-"total": 171
-},
-"clhenrick__clhenrick.io": {
-"building": 143,
-"edit": null,
-"first": null,
-"identical": false,
-"total": 144
-},
-"codegouvfr__eleventy-dsfr": {
-"building": 56,
-"edit": 0.9416445623342176,
-"first": 1.7705570291777188,
-"identical": true,
-"total": 56
-},
-"corbindavenport__corbindavenport.github.io": {
-"building": 42,
-"edit": null,
-"first": null,
-"identical": true,
-"total": 42
-},
-"danurbanowicz__eleventy-netlify-boilerplate": {
-"building": 19,
-"edit": 0.6638772663877266,
-"first": 1.312412831241283,
-"identical": true,
-"total": 19
-},
-"dapierce__dapierce.github.io": {
-"building": 29,
-"edit": 0.5993706293706293,
-"first": 0.619965034965035,
-"identical": true,
-"total": 29
-},
-"datainkio__portfolio-frontend": {
-"building": 107,
-"edit": 0.9074481074481074,
-"first": 1.8163614163614163,
-"identical": true,
-"total": 107
-},
-"deepakness__rawblog": {
-"building": 44,
-"edit": 0.9280958721704394,
-"first": 1.7829560585885487,
-"identical": true,
-"total": 44
-},
-"dekopon-agents__dekopon-agents.github.io": {
-"building": 29,
-"edit": null,
-"first": 0.6532846715328468,
-"identical": true,
-"total": 29
-},
-"diogomserino__diogomserino.github.io": {
-"building": 68,
-"edit": null,
-"first": 0.8371501272264631,
-"identical": true,
-"total": 68
-},
-"distantcam__windty": {
-"building": 3,
-"edit": null,
-"first": 0.6724137931034483,
-"identical": true,
-"total": 3
-},
-"dogwonder__seasonal.today": {
-"building": 17,
-"edit": 1.1292407108239095,
-"first": 1.9806138933764135,
-"identical": true,
-"total": 17
-},
-"dustinwhisman__dustinwhisman.com": {
-"building": 193,
-"edit": 0.8963763509218055,
-"first": 1.3547361729179912,
-"identical": true,
-"total": 193
-},
-"dylankenneally__http-statuses": {
-"building": 70,
-"edit": 0.3765490943755958,
-"first": 0.7645376549094376,
-"identical": true,
-"total": 70
-},
-"elisiariocouto__elisiariocouto.github.io": {
-"building": 0,
-"edit": null,
-"first": null,
-"identical": false,
-"total": 0
-},
-"energy-settlement__energysettlement.org": {
-"building": 59,
-"edit": 0.6857638888888888,
-"first": 1.171875,
-"identical": true,
-"total": 59
-},
-"ericwbailey__a11y-webring.club": {
-"building": 1,
-"edit": null,
-"first": 2.4166666666666665,
-"identical": true,
-"total": 1
-},
-"felipiadenildo__blog": {
-"building": 28,
-"edit": 0.8382978723404255,
-"first": 1.4695035460992907,
-"identical": true,
-"total": 28
-},
-"fluid-project__trivet": {
-"building": 40,
-"edit": 1.0172413793103448,
-"first": 2.3655172413793104,
-"identical": true,
-"total": 40
-},
-"freshjuice-dev__campaign-url-builder.com": {
-"building": 6,
-"edit": null,
-"first": 2.3835770528683913,
-"identical": true,
-"total": 6
-},
-"geshan__geshan.github.com": {
-"building": 413,
-"edit": null,
-"first": null,
-"identical": false,
-"total": 413
-},
-"hheydarian__Gitab": {
-"building": 450,
-"edit": null,
-"first": null,
-"identical": false,
-"total": 450
-},
-"hiimmrdave__hiimmrdavedotcom": {
-"building": 2,
-"edit": null,
-"first": null,
-"identical": false,
-"total": 49
-},
-"iDiagoValeta__La-Terminal": {
-"building": 334,
-"edit": 1.1256366723259763,
-"first": 2.1103565365025467,
-"identical": true,
-"total": 334
-},
-"idogal__tisot-blog-starter": {
-"building": 36,
-"edit": 0.8516624040920716,
-"first": 1.7046035805626598,
-"identical": true,
-"total": 36
-},
-"ikasu-io__template-eleventy-bikeshop": {
-"building": 4,
-"edit": 0.9358582773365913,
-"first": 1.234575442883323,
-"identical": true,
-"total": 4
-},
-"inclusive-design__financial-inclusion.ca": {
-"building": 7,
-"edit": 0.9398133247505632,
-"first": 1.6363051174766656,
-"identical": true,
-"total": 7
-},
-"j-mes__j-m.es": {
-"building": 25,
-"edit": 0.6184873949579832,
-"first": 1.3327731092436974,
-"identical": true,
-"total": 25
-},
-"j0k3r__blog": {
-"building": 1722,
-"edit": 1.0247002614261247,
-"first": 1.6569908951591092,
-"identical": true,
-"total": 1722
-},
-"j0k3r__wildtrip-blog": {
-"building": 377,
-"edit": 0.8013648339308082,
-"first": 1.6242819505031745,
-"identical": true,
-"total": 377
-},
-"jensgro__flocke-online": {
-"building": 177,
-"edit": 0.45010183299389,
-"first": 0.8523421588594705,
-"identical": true,
-"total": 177
-},
-"jeremenichelli__jeremias.codes": {
-"building": 86,
-"edit": 1.0171588188347964,
-"first": 2.0315243415802073,
-"identical": true,
-"total": 86
-},
-"jocile__digitalgarden": {
-"building": 403,
-"edit": 1.5021944949526616,
-"first": 2.5538278261959997,
-"identical": true,
-"total": 403
-},
-"jonrh__jonrh.is": {
-"building": 44,
-"edit": 0.8165529010238908,
-"first": 1.8208191126279865,
-"identical": true,
-"total": 44
-},
-"jthingelstad__weekly.thingelstad.com": {
-"building": 1609,
-"edit": 1.7476580796252927,
-"first": 2.3272833723653394,
-"identical": true,
-"total": 1609
-},
-"ju5tu5__ju5tu5": {
-"building": 17,
-"edit": 0.7452316076294278,
-"first": 1.7029972752043596,
-"identical": true,
-"total": 17
-},
-"ju5tu5__ju5tu5.github.io": {
-"building": 19,
-"edit": 0.736441484300666,
-"first": 1.6622264509990485,
-"identical": true,
-"total": 19
-},
-"koztechie__koztechie-fyi": {
-"building": 44,
-"edit": 0.7355491329479769,
-"first": 1.5679190751445087,
-"identical": true,
-"total": 44
-},
-"kplawver__lawvernet": {
-"building": 3770,
-"edit": 0.5286963602889109,
-"first": 1.0054347826086956,
-"identical": true,
-"total": 3770
-},
-"kylereddoch__retro-garden-eleventy-theme": {
-"building": 26,
-"edit": 1.1927456769295657,
-"first": 1.6760860396457191,
-"identical": true,
-"total": 26
-},
-"legalize-kr__legalize-web": {
-"building": 1,
-"edit": 0.6524390243902439,
-"first": 0.9298780487804879,
-"identical": true,
-"total": 1
-},
-"loopnaz__loopnaz.org": {
-"building": 60,
-"edit": 0.9132007233273056,
-"first": 2.007233273056058,
-"identical": true,
-"total": 60
-},
-"m2creates__m2creates-site": {
-"building": 54,
-"edit": 1.295221843003413,
-"first": 1.9078498293515358,
-"identical": true,
-"total": 54
-},
-"madrilene__lene.dev": {
-"building": 19,
-"edit": 1.0,
-"first": 2.142325581395349,
-"identical": true,
-"total": 19
-},
-"manuelpuchta__manuel.vonstuckrad.net": {
-"building": 30,
-"edit": 0.7966020195544158,
-"first": 0.8749799647379388,
-"identical": true,
-"total": 30
-},
-"manuelpuchta__manuelpuchta.de": {
-"building": 3,
-"edit": null,
-"first": 1.9732937685459941,
-"identical": true,
-"total": 3
-},
-"marcamos__jet": {
-"building": 1,
-"edit": null,
-"first": 0.040106951871657755,
-"identical": true,
-"total": 1
-},
-"matthiasott__eleventy-plus-vite": {
-"building": 8,
-"edit": 0.8584384858044164,
-"first": 1.9100946372239747,
-"identical": true,
-"total": 8
-},
-"mbellagamba__mircobellagamba.com": {
-"building": 33,
-"edit": null,
-"first": null,
-"identical": false,
-"total": 34
-},
-"meganrenae21__the-bellwether": {
-"building": 20,
-"edit": 0.5691964285714286,
-"first": 0.9017857142857143,
-"identical": true,
-"total": 20
-},
-"mendhak__eleventy-satisfactory": {
-"building": 27,
-"edit": 0.9152046783625731,
-"first": 1.6539961013645224,
-"identical": true,
-"total": 27
-},
-"mhaack__mh-site": {
-"building": 105,
-"edit": null,
-"first": null,
-"identical": false,
-"total": 105
-},
-"mikemequis1__mikesstash": {
-"building": 4,
-"edit": null,
-"first": null,
-"identical": false,
-"total": 83
-},
-"mortyeriksen__emulatorworld": {
-"building": 156,
-"edit": 1.2575079872204473,
-"first": 1.7297124600638978,
-"identical": true,
-"total": 156
-},
-"netlify-templates__eleventy-blog-starter": {
-"building": 9,
-"edit": 1.0941176470588236,
-"first": 1.5630252100840336,
-"identical": true,
-"total": 9
-},
-"nfreear__nfreear-blog": {
-"building": 219,
-"edit": 0.7884089666484417,
-"first": 1.6101694915254237,
-"identical": true,
-"total": 219
-},
-"nhoizey__activites.nicolas-hoizey.com": {
-"building": 1101,
-"edit": 1.085238743087861,
-"first": 1.1835337487931186,
-"identical": true,
-"total": 1101
-},
-"nhoizey__nicolas-hoizey.photo": {
-"building": 27,
-"edit": null,
-"first": null,
-"identical": false,
-"total": 8982
-},
-"nhoizey__pack11ty": {
-"building": 27,
-"edit": 0.9352557127312296,
-"first": 1.969532100108814,
-"identical": true,
-"total": 27
-},
-"pacharanero__open-gp-practice-website": {
-"building": 18,
-"edit": 0.9088669950738916,
-"first": 1.9655172413793103,
-"identical": true,
-"total": 18
-},
-"partheus__partheus.github.io": {
-"building": 157,
-"edit": 1.131958762886598,
-"first": 2.265979381443299,
-"identical": true,
-"total": 157
-},
-"pepelsbey__pepelsbey.dev": {
-"building": 29,
-"edit": 0.9400798934753661,
-"first": 1.9247669773635152,
-"identical": true,
-"total": 29
-},
-"precondition__keymapdb": {
-"building": 170,
-"edit": 0.9842004903296104,
-"first": 1.274039771179515,
-"identical": true,
-"total": 170
-},
-"querkmachine__beeps.website": {
-"building": 359,
-"edit": 1.0351175304446332,
-"first": 1.7125460209572358,
-"identical": true,
-"total": 359
-},
-"redwheeler3__penta-coop-website": {
-"building": 7,
-"edit": 0.5971731448763251,
-"first": 0.8268551236749117,
-"identical": true,
-"total": 7
-},
-"samsonllam__samsonlam.me": {
-"building": 4,
-"edit": 0.3554817275747508,
-"first": 0.627906976744186,
-"identical": true,
-"total": 4
-},
-"scottpdawson__xanderkdawson": {
-"building": 26,
-"edit": 1.1912202380952381,
-"first": 1.2492559523809523,
-"identical": true,
-"total": 26
-},
-"seriouslysean__codeserious-site": {
-"building": 12,
-"edit": 0.856,
-"first": 1.696,
-"identical": true,
-"total": 12
-},
-"si__11ty": {
-"building": 719,
-"edit": 1.0089902339590495,
-"first": 2.1115792996440415,
-"identical": true,
-"total": 719
-},
-"sombriks__sombriks-hq": {
-"building": 114,
-"edit": 1.354188390684741,
-"first": 2.369829683698297,
-"identical": true,
-"total": 114
-},
-"sphars__spencerharston.com": {
-"building": 47,
-"edit": 0.9881623449830891,
-"first": 1.7790304396843293,
-"identical": true,
-"total": 47
-},
-"starshaped__aubreysambor.com": {
-"building": 160,
-"edit": 0.6369446135118685,
-"first": 0.7544996087296757,
-"identical": true,
-"total": 160
-},
-"stefanjudis__tiny-helpers": {
-"building": 99,
-"edit": null,
-"first": 2.358490566037736,
-"identical": true,
-"total": 99
-},
-"strngx__samachardaily": {
-"building": 2542,
-"edit": 1.7102157102157103,
-"first": 2.413308913308913,
-"identical": true,
-"total": 2542
-},
-"tannerdolby__eleventy-photo-gallery": {
-"building": 16,
-"edit": null,
-"first": 1.3301127214170692,
-"identical": true,
-"total": 16
-},
-"tcelestino__bloco-de-notas": {
-"building": 47,
-"edit": 0.5033444816053512,
-"first": 1.105351170568562,
-"identical": true,
-"total": 47
-},
-"thecrinkles__crinkles.dev": {
-"building": 92,
-"edit": 0.8557013118062563,
-"first": 2.537840565085772,
-"identical": true,
-"total": 92
-},
-"tndsn__thomas-anderson.net": {
-"building": 1,
-"edit": null,
-"first": 0.9747634069400631,
-"identical": true,
-"total": 1
-},
-"trailangeles__trailangeles": {
-"building": 49,
-"edit": 0.4371859296482412,
-"first": 0.7001675041876047,
-"identical": true,
-"total": 49
-},
-"trongthanh__thanh.im": {
-"building": 180,
-"edit": 0.8094036697247706,
-"first": 1.745183486238532,
-"identical": true,
-"total": 180
-},
-"tylergaw__tylergaw.com": {
-"building": 150,
-"edit": 1.2738095238095237,
-"first": 1.8309523809523809,
-"identical": true,
-"total": 150
-},
-"vanzasetia__personal-website": {
-"building": 242,
-"edit": 1.1820373719107897,
-"first": 2.1066907775768535,
-"identical": true,
-"total": 242
-},
-"vara855__dot-blg": {
-"building": 22,
-"edit": 1.1033333333333333,
-"first": 1.9366666666666668,
-"identical": true,
-"total": 22
-},
-"vipickering__vincentp": {
-"building": 295,
-"edit": 0.5286168521462639,
-"first": 0.7591414944356121,
-"identical": true,
-"total": 295
-},
-"vislupus__vislupus.github.io": {
-"building": 189,
-"edit": null,
-"first": null,
-"identical": false,
-"total": 190
-}
-},
-"run": "52978830164",
-"sites": {
-"09ashishkapoor__jaikhyapaparampara": {
-"building": 3551,
 "edit": 0.47695116385212233,
 "first": 0.8002053856686444,
 "identical": true,
@@ -2023,6 +1005,1024 @@
 "building": 295,
 "edit": 0.5146831530139103,
 "first": 0.767387944358578,
+"identical": true,
+"total": 295
+},
+"vislupus__vislupus.github.io": {
+"building": 189,
+"edit": null,
+"first": null,
+"identical": false,
+"total": 190
+}
+},
+"run": "53012606576",
+"sites": {
+"09ashishkapoor__jaikhyapaparampara": {
+"building": 3551,
+"edit": 0.52369299957012,
+"first": 0.8982176515326874,
+"identical": true,
+"total": 3551
+},
+"0xlexie__luna-theme-11ty": {
+"building": 7,
+"edit": 0.8564971751412429,
+"first": 2.128813559322034,
+"identical": true,
+"total": 7
+},
+"11ty__eleventy-base-blog": {
+"building": 15,
+"edit": 0.9847328244274809,
+"first": 1.4875954198473282,
+"identical": true,
+"total": 15
+},
+"11ty__eleventy-base-webc": {
+"building": 2,
+"edit": null,
+"first": 3.8214285714285716,
+"identical": true,
+"total": 2
+},
+"12beesinatrenchcoat__12beesinatrenchcoat.github.io": {
+"building": 15,
+"edit": 0.6727272727272727,
+"first": 1.2854545454545454,
+"identical": true,
+"total": 15
+},
+"18F__18f.gsa.gov": {
+"building": 875,
+"edit": 0.6507981919093666,
+"first": 1.0625393374148882,
+"identical": true,
+"total": 875
+},
+"5t3ph__11ty-netlify-jumpstart": {
+"building": 6,
+"edit": 0.8066037735849056,
+"first": 1.5141509433962264,
+"identical": true,
+"total": 6
+},
+"5t3ph__11ty-sass-skeleton": {
+"building": 2,
+"edit": null,
+"first": 1.171487603305785,
+"identical": true,
+"total": 2
+},
+"AramZS__markpub.at": {
+"building": 13,
+"edit": 1.1577287066246056,
+"first": 1.6277602523659307,
+"identical": true,
+"total": 13
+},
+"Cedric-ruiu__akselsan-tattoo-website": {
+"building": 11,
+"edit": 0.6950959488272921,
+"first": 1.3091684434968016,
+"identical": true,
+"total": 11
+},
+"Cedric-ruiu__cedric-ruiu.fr": {
+"building": 14,
+"edit": 0.8898876404494382,
+"first": 1.7359550561797752,
+"identical": true,
+"total": 14
+},
+"CloudCannon__venture-eleventy-template": {
+"building": 5,
+"edit": null,
+"first": 1.854024556616644,
+"identical": true,
+"total": 5
+},
+"DFE-Digital__bat-design-history": {
+"building": 1554,
+"edit": 0.8035656401944895,
+"first": 1.3306320907617504,
+"identical": true,
+"total": 1554
+},
+"DNIStream__dni.website": {
+"building": 307,
+"edit": 0.8801054018445322,
+"first": 1.565217391304348,
+"identical": true,
+"total": 307
+},
+"Duosmium__duosmium": {
+"building": 0,
+"edit": null,
+"first": null,
+"identical": false,
+"total": 61
+},
+"Eng-Kirolos-Ehab__o2f-life": {
+"building": 46,
+"edit": 0.5176470588235295,
+"first": 0.8897058823529411,
+"identical": true,
+"total": 46
+},
+"FatsackFails__fatsackfails": {
+"building": 193,
+"edit": null,
+"first": null,
+"identical": false,
+"total": 193
+},
+"ForkbombEu__eudi-conformance-atlas": {
+"building": 315,
+"edit": 0.6284671532846715,
+"first": 0.781021897810219,
+"identical": true,
+"total": 315
+},
+"HappyStinson__elevate-with-nordling": {
+"building": 92,
+"edit": 1.0070363357273309,
+"first": 1.0481787318909592,
+"identical": true,
+"total": 92
+},
+"IGNF__cartes.gouv.fr-documentation": {
+"building": 210,
+"edit": null,
+"first": null,
+"identical": false,
+"total": 405
+},
+"IGNF__cartes.gouv.fr-edito": {
+"building": 28,
+"edit": 0.7493315508021391,
+"first": 1.447192513368984,
+"identical": true,
+"total": 28
+},
+"JackHowa__JackHowa.github.io": {
+"building": 1,
+"edit": null,
+"first": 1.0906040268456376,
+"identical": true,
+"total": 1
+},
+"KiwiKilian__kilianfinger.com": {
+"building": 14,
+"edit": 0.9931852662471709,
+"first": 1.039794065709951,
+"identical": true,
+"total": 14
+},
+"KostaD02__konstantinedatunishvili.com": {
+"building": 23,
+"edit": 0.9318801089918256,
+"first": 1.8174386920980927,
+"identical": true,
+"total": 23
+},
+"LegendT__ukpublicfinances": {
+"building": 29,
+"edit": 0.43558282208588955,
+"first": 0.6932515337423313,
+"identical": true,
+"total": 29
+},
+"Micah-T__micah-torcellini": {
+"building": 62,
+"edit": 0.6067538126361656,
+"first": 1.2919389978213507,
+"identical": true,
+"total": 62
+},
+"NextCommunity__NextCommunity.github.io": {
+"building": 81,
+"edit": null,
+"first": 1.3212927756653992,
+"identical": true,
+"total": 81
+},
+"OdilonLuccas__meu-diario": {
+"building": 7,
+"edit": 0.8233438485804416,
+"first": 1.6687697160883281,
+"identical": true,
+"total": 7
+},
+"PrincessPandaSource__PrincessPandaLover-official-website": {
+"building": 39,
+"edit": null,
+"first": 1.2993827160493827,
+"identical": true,
+"total": 39
+},
+"Pustelto__personal_web": {
+"building": 31,
+"edit": null,
+"first": null,
+"identical": false,
+"total": 32
+},
+"TWWorks-org__eu-agency-eleventy-starter": {
+"building": 6,
+"edit": null,
+"first": 0.5590909090909091,
+"identical": true,
+"total": 6
+},
+"TylerFlar__tylerflar.github.io": {
+"building": 24,
+"edit": 0.9475169300225733,
+"first": 1.1233069977426637,
+"identical": true,
+"total": 24
+},
+"XBlueSky__vatt-ghern": {
+"building": 2055,
+"edit": 0.7344924812030075,
+"first": 1.0707236842105263,
+"identical": true,
+"total": 2055
+},
+"a-lottes__lottes.dev": {
+"building": 84,
+"edit": 1.0648769574944073,
+"first": 1.7718120805369129,
+"identical": true,
+"total": 84
+},
+"aaronpinero__pinero-blog": {
+"building": 284,
+"edit": 0.702755905511811,
+"first": 1.2874015748031495,
+"identical": true,
+"total": 284
+},
+"aatxe__weiss.city": {
+"building": 23,
+"edit": 0.7065217391304348,
+"first": 1.191304347826087,
+"identical": true,
+"total": 23
+},
+"aciccarello__ciccarello.me": {
+"building": 21,
+"edit": null,
+"first": null,
+"identical": false,
+"total": 1394
+},
+"ad4rsh2701__garden": {
+"building": 5,
+"edit": null,
+"first": 1.0238095238095237,
+"identical": true,
+"total": 5
+},
+"adamdjbrett__orenlyonsarchive": {
+"building": 8,
+"edit": 0.8648648648648649,
+"first": 2.190690690690691,
+"identical": true,
+"total": 8
+},
+"adamdjbrett__outcome": {
+"building": 233,
+"edit": null,
+"first": null,
+"identical": false,
+"total": 235
+},
+"adamdjbrett__purl.im": {
+"building": 29,
+"edit": 0.4606413994169096,
+"first": 0.8104956268221575,
+"identical": true,
+"total": 29
+},
+"adamdjbrett__rs-rss.com": {
+"building": 7,
+"edit": 1.2764140875133405,
+"first": 1.5816435432230522,
+"identical": true,
+"total": 7
+},
+"ai-code-rating__aicoderating.com": {
+"building": 120,
+"edit": 0.3185840707964602,
+"first": 0.5066371681415929,
+"identical": true,
+"total": 120
+},
+"alex-page__harmonograph.art": {
+"building": 2,
+"edit": 0.9172535211267606,
+"first": 2.7235915492957745,
+"identical": true,
+"total": 2
+},
+"andreacorinti__andreacorinti.com": {
+"building": 433,
+"edit": 0.7498081350729087,
+"first": 1.188027628549501,
+"identical": true,
+"total": 433
+},
+"andrewdisley__tlicycling-static": {
+"building": 38,
+"edit": 1.0671378091872792,
+"first": 2.101590106007067,
+"identical": true,
+"total": 38
+},
+"andy-bond__andy.bond": {
+"building": 5,
+"edit": null,
+"first": null,
+"identical": false,
+"total": 23
+},
+"anistark__blog": {
+"building": 298,
+"edit": 0.6454758190327613,
+"first": 0.9395475819032761,
+"identical": true,
+"total": 298
+},
+"anshulxyz__anshulxyz.github.io": {
+"building": 20,
+"edit": 1.2004132231404958,
+"first": 2.3181818181818183,
+"identical": true,
+"total": 20
+},
+"ashfurrow__blog": {
+"building": 837,
+"edit": 0.8293450317827772,
+"first": 0.9208436185043549,
+"identical": true,
+"total": 837
+},
+"atomfinger__nomeatproxy": {
+"building": 12,
+"edit": null,
+"first": 0.7780612244897959,
+"identical": true,
+"total": 12
+},
+"benjifs__benji": {
+"building": 2852,
+"edit": 0.8702522872192958,
+"first": 1.346825616856113,
+"identical": true,
+"total": 2852
+},
+"binyamin__eleventy-garden": {
+"building": 8,
+"edit": 0.5247747747747747,
+"first": 0.9144144144144144,
+"identical": true,
+"total": 8
+},
+"braidn__blrrrg": {
+"building": 212,
+"edit": 0.34182049649904517,
+"first": 0.6327180140038192,
+"identical": true,
+"total": 212
+},
+"broeker__spacebook": {
+"building": 7,
+"edit": 1.2192066805845512,
+"first": 2.037578288100209,
+"identical": true,
+"total": 7
+},
+"cezaraugusto__cezaraugusto.com": {
+"building": 14,
+"edit": 0.99689978370584,
+"first": 1.0755587599134824,
+"identical": true,
+"total": 14
+},
+"cfjedimaster__raymondcamden2023": {
+"building": 7018,
+"edit": 0.6348870538456289,
+"first": 1.0093496212379718,
+"identical": true,
+"total": 7018
+},
+"chiawase__chi-11ty": {
+"building": 524,
+"edit": null,
+"first": null,
+"identical": false,
+"total": 526
+},
+"chobbledotcom__chobble-template": {
+"building": 35,
+"edit": 1.3253265908133165,
+"first": 2.714707121786768,
+"identical": true,
+"total": 35
+},
+"chrisfinazzo__reverse-job-posting": {
+"building": 5,
+"edit": 0.03937007874015748,
+"first": 0.03937007874015748,
+"identical": true,
+"total": 5
+},
+"cjerrington__StaticQuest": {
+"building": 171,
+"edit": 0.7682672233820459,
+"first": 1.5427974947807934,
+"identical": true,
+"total": 171
+},
+"clhenrick__clhenrick.io": {
+"building": 144,
+"edit": 0.7100591715976331,
+"first": 1.3812869822485208,
+"identical": true,
+"total": 144
+},
+"codegouvfr__eleventy-dsfr": {
+"building": 56,
+"edit": 0.9713656387665198,
+"first": 1.7455947136563876,
+"identical": true,
+"total": 56
+},
+"corbindavenport__corbindavenport.github.io": {
+"building": 42,
+"edit": null,
+"first": null,
+"identical": true,
+"total": 42
+},
+"danurbanowicz__eleventy-netlify-boilerplate": {
+"building": 19,
+"edit": 0.726063829787234,
+"first": 1.446808510638298,
+"identical": true,
+"total": 19
+},
+"dapierce__dapierce.github.io": {
+"building": 29,
+"edit": 0.6081598069170925,
+"first": 0.6248234780599276,
+"identical": true,
+"total": 29
+},
+"datainkio__portfolio-frontend": {
+"building": 107,
+"edit": 0.8892029395138497,
+"first": 1.793103448275862,
+"identical": true,
+"total": 107
+},
+"deepakness__rawblog": {
+"building": 44,
+"edit": 0.9243623570800352,
+"first": 1.849604221635884,
+"identical": true,
+"total": 44
+},
+"dekopon-agents__dekopon-agents.github.io": {
+"building": 29,
+"edit": null,
+"first": 0.5831202046035806,
+"identical": true,
+"total": 29
+},
+"diogomserino__diogomserino.github.io": {
+"building": 68,
+"edit": null,
+"first": 0.9464882943143813,
+"identical": true,
+"total": 68
+},
+"distantcam__windty": {
+"building": 3,
+"edit": null,
+"first": 0.6609336609336609,
+"identical": true,
+"total": 3
+},
+"dogwonder__seasonal.today": {
+"building": 17,
+"edit": 1.1557496360989812,
+"first": 2.183406113537118,
+"identical": true,
+"total": 17
+},
+"dustinwhisman__dustinwhisman.com": {
+"building": 193,
+"edit": 0.889102564102564,
+"first": 1.307051282051282,
+"identical": true,
+"total": 193
+},
+"dylankenneally__http-statuses": {
+"building": 70,
+"edit": 0.4194915254237288,
+"first": 0.8615819209039548,
+"identical": true,
+"total": 70
+},
+"elisiariocouto__elisiariocouto.github.io": {
+"building": 0,
+"edit": null,
+"first": null,
+"identical": false,
+"total": 0
+},
+"energy-settlement__energysettlement.org": {
+"building": 59,
+"edit": 0.6815114709851552,
+"first": 1.1511470985155197,
+"identical": true,
+"total": 59
+},
+"ericwbailey__a11y-webring.club": {
+"building": 1,
+"edit": null,
+"first": 2.554517133956386,
+"identical": true,
+"total": 1
+},
+"felipiadenildo__blog": {
+"building": 28,
+"edit": 0.8378378378378378,
+"first": 1.528957528957529,
+"identical": true,
+"total": 28
+},
+"fluid-project__trivet": {
+"building": 40,
+"edit": 0.9641255605381166,
+"first": 2.233183856502242,
+"identical": true,
+"total": 40
+},
+"freshjuice-dev__campaign-url-builder.com": {
+"building": 6,
+"edit": null,
+"first": 2.234762979683973,
+"identical": true,
+"total": 6
+},
+"geshan__geshan.github.com": {
+"building": 413,
+"edit": null,
+"first": null,
+"identical": false,
+"total": 413
+},
+"hheydarian__Gitab": {
+"building": 450,
+"edit": null,
+"first": null,
+"identical": false,
+"total": 450
+},
+"hiimmrdave__hiimmrdavedotcom": {
+"building": 2,
+"edit": null,
+"first": null,
+"identical": false,
+"total": 49
+},
+"iDiagoValeta__La-Terminal": {
+"building": 334,
+"edit": 1.1350632069194944,
+"first": 1.9281437125748504,
+"identical": true,
+"total": 334
+},
+"idogal__tisot-blog-starter": {
+"building": 36,
+"edit": 0.8224932249322493,
+"first": 1.7208672086720866,
+"identical": true,
+"total": 36
+},
+"ikasu-io__template-eleventy-bikeshop": {
+"building": 4,
+"edit": 0.8818048062775871,
+"first": 1.17165277096616,
+"identical": true,
+"total": 4
+},
+"inclusive-design__financial-inclusion.ca": {
+"building": 7,
+"edit": 0.9366347177848775,
+"first": 1.665601703940362,
+"identical": true,
+"total": 7
+},
+"j-mes__j-m.es": {
+"building": 25,
+"edit": 0.6036697247706422,
+"first": 1.3192660550458715,
+"identical": true,
+"total": 25
+},
+"j0k3r__blog": {
+"building": 1722,
+"edit": 1.0284967084498151,
+"first": 1.6549733970601497,
+"identical": true,
+"total": 1722
+},
+"j0k3r__wildtrip-blog": {
+"building": 377,
+"edit": 0.8211709245017976,
+"first": 1.4002285659865241,
+"identical": true,
+"total": 377
+},
+"jensgro__flocke-online": {
+"building": 177,
+"edit": 0.44454976303317534,
+"first": 0.8445497630331753,
+"identical": true,
+"total": 177
+},
+"jeremenichelli__jeremias.codes": {
+"building": 86,
+"edit": 1.0566588785046729,
+"first": 2.0478971962616823,
+"identical": true,
+"total": 86
+},
+"jocile__digitalgarden": {
+"building": 403,
+"edit": 1.4754077225552762,
+"first": 2.500096693096113,
+"identical": true,
+"total": 403
+},
+"jonrh__jonrh.is": {
+"building": 44,
+"edit": 0.82,
+"first": 1.8245454545454545,
+"identical": true,
+"total": 44
+},
+"jthingelstad__weekly.thingelstad.com": {
+"building": 1609,
+"edit": 1.7100494233937398,
+"first": 2.342668863261944,
+"identical": true,
+"total": 1609
+},
+"ju5tu5__ju5tu5": {
+"building": 17,
+"edit": 0.7468354430379747,
+"first": 1.7389240506329113,
+"identical": true,
+"total": 17
+},
+"ju5tu5__ju5tu5.github.io": {
+"building": 19,
+"edit": 0.7786144578313253,
+"first": 1.7394578313253013,
+"identical": true,
+"total": 19
+},
+"koztechie__koztechie-fyi": {
+"building": 44,
+"edit": 0.8557457212713936,
+"first": 1.7628361858190709,
+"identical": true,
+"total": 44
+},
+"kplawver__lawvernet": {
+"building": 3770,
+"edit": 0.5292350775762777,
+"first": 1.0249102283249396,
+"identical": true,
+"total": 3770
+},
+"kylereddoch__retro-garden-eleventy-theme": {
+"building": 26,
+"edit": 1.1931435567799205,
+"first": 1.6553412917049282,
+"identical": true,
+"total": 26
+},
+"legalize-kr__legalize-web": {
+"building": 1,
+"edit": 0.616600790513834,
+"first": 0.883399209486166,
+"identical": true,
+"total": 1
+},
+"loopnaz__loopnaz.org": {
+"building": 60,
+"edit": 0.9852216748768473,
+"first": 2.1658456486042694,
+"identical": true,
+"total": 60
+},
+"m2creates__m2creates-site": {
+"building": 54,
+"edit": 1.3097165991902835,
+"first": 2.1923076923076925,
+"identical": true,
+"total": 54
+},
+"madrilene__lene.dev": {
+"building": 19,
+"edit": 0.9985902255639098,
+"first": 2.169642857142857,
+"identical": true,
+"total": 19
+},
+"manuelpuchta__manuel.vonstuckrad.net": {
+"building": 30,
+"edit": 0.8012919896640827,
+"first": 0.8758397932816537,
+"identical": true,
+"total": 30
+},
+"manuelpuchta__manuelpuchta.de": {
+"building": 3,
+"edit": null,
+"first": 1.9802371541501975,
+"identical": true,
+"total": 3
+},
+"marcamos__jet": {
+"building": 1,
+"edit": null,
+"first": 0.052132701421800945,
+"identical": true,
+"total": 1
+},
+"matthiasott__eleventy-plus-vite": {
+"building": 8,
+"edit": 0.8188662533215235,
+"first": 1.8941541186891053,
+"identical": true,
+"total": 8
+},
+"mbellagamba__mircobellagamba.com": {
+"building": 34,
+"edit": 0.7828685258964143,
+"first": 1.3565737051792828,
+"identical": true,
+"total": 34
+},
+"meganrenae21__the-bellwether": {
+"building": 20,
+"edit": 0.5561643835616439,
+"first": 0.9178082191780822,
+"identical": true,
+"total": 20
+},
+"mendhak__eleventy-satisfactory": {
+"building": 27,
+"edit": 0.9311827956989247,
+"first": 1.6741935483870967,
+"identical": true,
+"total": 27
+},
+"mhaack__mh-site": {
+"building": 105,
+"edit": null,
+"first": null,
+"identical": false,
+"total": 105
+},
+"mikemequis1__mikesstash": {
+"building": 5,
+"edit": null,
+"first": null,
+"identical": true,
+"total": 83
+},
+"mortyeriksen__emulatorworld": {
+"building": 156,
+"edit": 1.2339316734221193,
+"first": 1.7463810075275044,
+"identical": true,
+"total": 156
+},
+"netlify-templates__eleventy-blog-starter": {
+"building": 9,
+"edit": 1.112590799031477,
+"first": 1.523002421307506,
+"identical": true,
+"total": 9
+},
+"nfreear__nfreear-blog": {
+"building": 219,
+"edit": 0.7969515514425695,
+"first": 1.5960805661404465,
+"identical": true,
+"total": 219
+},
+"nhoizey__activites.nicolas-hoizey.com": {
+"building": 1101,
+"edit": 1.08488192578192,
+"first": 1.1876131663712428,
+"identical": true,
+"total": 1101
+},
+"nhoizey__nicolas-hoizey.photo": {
+"building": 1243,
+"edit": null,
+"first": null,
+"identical": false,
+"total": 8982
+},
+"nhoizey__pack11ty": {
+"building": 27,
+"edit": 0.9400527009222661,
+"first": 1.9670619235836626,
+"identical": true,
+"total": 27
+},
+"pacharanero__open-gp-practice-website": {
+"building": 18,
+"edit": 0.918200408997955,
+"first": 1.903885480572597,
+"identical": true,
+"total": 18
+},
+"partheus__partheus.github.io": {
+"building": 157,
+"edit": 1.0672268907563025,
+"first": 2.0588235294117645,
+"identical": true,
+"total": 157
+},
+"pepelsbey__pepelsbey.dev": {
+"building": 29,
+"edit": 0.9300448430493273,
+"first": 2.0358744394618835,
+"identical": true,
+"total": 29
+},
+"precondition__keymapdb": {
+"building": 170,
+"edit": 1.0597661325249026,
+"first": 1.3161541792983975,
+"identical": true,
+"total": 170
+},
+"querkmachine__beeps.website": {
+"building": 359,
+"edit": 1.0407342217752074,
+"first": 1.705305506663314,
+"identical": true,
+"total": 359
+},
+"redwheeler3__penta-coop-website": {
+"building": 7,
+"edit": 0.6343612334801763,
+"first": 0.9383259911894273,
+"identical": true,
+"total": 7
+},
+"samsonllam__samsonlam.me": {
+"building": 4,
+"edit": 0.35233160621761656,
+"first": 0.5854922279792746,
+"identical": true,
+"total": 4
+},
+"scottpdawson__xanderkdawson": {
+"building": 26,
+"edit": 1.0987577639751553,
+"first": 1.1956521739130435,
+"identical": true,
+"total": 26
+},
+"seriouslysean__codeserious-site": {
+"building": 12,
+"edit": 0.8402777777777778,
+"first": 1.7013888888888888,
+"identical": true,
+"total": 12
+},
+"si__11ty": {
+"building": 719,
+"edit": 0.9636659436008677,
+"first": 2.03470715835141,
+"identical": true,
+"total": 719
+},
+"sombriks__sombriks-hq": {
+"building": 114,
+"edit": 1.3565634218289087,
+"first": 2.3504793510324484,
+"identical": true,
+"total": 114
+},
+"sphars__spencerharston.com": {
+"building": 47,
+"edit": 1.018001800180018,
+"first": 1.9644464446444645,
+"identical": true,
+"total": 47
+},
+"starshaped__aubreysambor.com": {
+"building": 160,
+"edit": 0.6529590412870393,
+"first": 0.7771074448001313,
+"identical": true,
+"total": 160
+},
+"stefanjudis__tiny-helpers": {
+"building": 99,
+"edit": null,
+"first": 2.1525294788893117,
+"identical": true,
+"total": 99
+},
+"strngx__samachardaily": {
+"building": 2542,
+"edit": 1.7084922706283878,
+"first": 2.3920899417787593,
+"identical": true,
+"total": 2542
+},
+"tannerdolby__eleventy-photo-gallery": {
+"building": 16,
+"edit": null,
+"first": 1.3362573099415205,
+"identical": true,
+"total": 16
+},
+"tcelestino__bloco-de-notas": {
+"building": 47,
+"edit": 0.5087336244541485,
+"first": 1.1266375545851528,
+"identical": true,
+"total": 47
+},
+"thecrinkles__crinkles.dev": {
+"building": 92,
+"edit": 0.8803663423010876,
+"first": 2.438465941614196,
+"identical": true,
+"total": 92
+},
+"tndsn__thomas-anderson.net": {
+"building": 1,
+"edit": null,
+"first": 1.0,
+"identical": true,
+"total": 1
+},
+"trailangeles__trailangeles": {
+"building": 49,
+"edit": 0.3914285714285714,
+"first": 0.6728571428571428,
+"identical": true,
+"total": 49
+},
+"trongthanh__thanh.im": {
+"building": 180,
+"edit": 0.8121843108957839,
+"first": 1.7943510978249666,
+"identical": true,
+"total": 180
+},
+"tylergaw__tylergaw.com": {
+"building": 150,
+"edit": 1.4260700389105059,
+"first": 2.0389105058365757,
+"identical": true,
+"total": 150
+},
+"vanzasetia__personal-website": {
+"building": 242,
+"edit": 1.210693825588797,
+"first": 2.222151495862508,
+"identical": true,
+"total": 242
+},
+"vara855__dot-blg": {
+"building": 22,
+"edit": 1.1216429699842023,
+"first": 1.9541864139020537,
+"identical": true,
+"total": 22
+},
+"vipickering__vincentp": {
+"building": 295,
+"edit": 0.5060240963855421,
+"first": 0.7654618473895582,
 "identical": true,
 "total": 295
 },
