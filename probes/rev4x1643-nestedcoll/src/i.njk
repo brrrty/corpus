@@ -1,0 +1,4 @@
+---
+eleventyExcludeFromCollections: true
+---
+{% macro outer(collections) %}{% macro inner() %}{% for p in collections.post %}[{{ p.data.a }}]{% endfor %}{% endmacro %}{{ inner() }}{% endmacro %}{{ outer("x") }}

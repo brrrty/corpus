@@ -1,0 +1,4 @@
+---
+eleventyExcludeFromCollections: true
+---
+{% layout "base.liquid" %}{% block b %}{% for p in collections.post %}{{ p.url }}{{ block.super }}{% endfor %}{% endblock %}

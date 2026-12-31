@@ -1,0 +1,4 @@
+---
+eleventyExcludeFromCollections: true
+---
+{% extends "base.njk" %}{% block b %}{% for p in collections.post %}{{ p.url }}{{ super() }}{% endfor %}{% endblock %}

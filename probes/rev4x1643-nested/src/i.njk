@@ -1,0 +1,4 @@
+---
+eleventyExcludeFromCollections: true
+---
+{% macro outer(a) %}{% macro inner() %}[{{ a }}]{% endmacro %}{{ inner() }}{% endmacro %}{{ outer("x") }}
