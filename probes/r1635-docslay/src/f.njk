@@ -1,0 +1,10 @@
+---
+permalink: /f.xml
+layout: lay.njk
+---
+<div>
+{%- for site in ['x','y'] | reverse %}
+{% include "card.njk" %}
+{%- endfor %}
+</div>
+END
