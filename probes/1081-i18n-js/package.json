@@ -1,1 +1,1 @@
-{"name":"p","private":true}
+{"name":"p","private":true,"dependencies":{"@11ty/eleventy":"3.1.8"}}
