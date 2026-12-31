@@ -1,0 +1,1 @@
+module.exports = class { data() { return { x: 1 }; } async render(d) { const l = d.collections.post; const t = await this.sync(l, 'x'); if (l.some((p) => p.data.flag)) t.sort((a, b) => b.data.rank - a.data.rank); return t.map((p) => p.data.title).join() + ','; } };
