@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro m() %}a{{ 1 | later }}b{% endmacro %}[{{ m() }}]{% set v %}s{{ 2 | later }}t{% endset %}<{{ v }}>{% filter upper %}f{{ "x" | later }}g{% endfilter %}
