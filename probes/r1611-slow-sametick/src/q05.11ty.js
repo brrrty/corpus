@@ -1,0 +1,1 @@
+module.exports = class { data() { return { x: 1 }; } async render(d) { const l = d.collections.post; const [t] = await Promise.all([this.slow(l, 'x'), this.sortKept('x')]); return t.map((p) => p.data.title).join() + ','; } };
