@@ -1,0 +1,5 @@
+---
+tags: v
+layout: l.liquid
+---
+{% for p in collections.v %}{% if p.url != page.url %}{{ p.templateContent }}{% endif %}{% endfor %}:{% increment n %}
