@@ -1,0 +1,6 @@
+---
+permalink: /list.txt
+date: 2024-01-01
+eleventyExcludeFromCollections: true
+---
+{% for p in collections.shown %}{{ p.data.title }}{% endfor %}
