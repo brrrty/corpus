@@ -224,6 +224,114 @@ module.exports = (c) => {
     c.addCollection("sortedseen2", () => {  return g.slice(0, 1); });
     c.addCollection("sortedseen3", () => g.slice());
   }
+  { // sortpfirst
+    let g; 
+    c.addCollection("sortpfirst1", (col) => { g = col.getFilteredByGlob("src/p/*.md"); return ({ p: g, get l() { return g.sort((x, y) => (x.data.title < y.data.title ? 1 : -1)); } }); });
+    c.addCollection("sortpfirst2", () => {  return g.slice(0, 1); });
+    
+  }
+  { // sortpalone
+    let g; 
+    c.addCollection("sortpalone1", (col) => { g = col.getFilteredByGlob("src/p/*.md"); return ({ p: g, get l() { return g.sort((x, y) => (x.data.title < y.data.title ? 1 : -1)); } }); });
+    c.addCollection("sortpalone2", () => {  return g.slice(0, 1); });
+    
+  }
+  { // popget
+    let g; 
+    c.addCollection("popget1", (col) => { g = col.getFilteredByGlob("src/p/*.md"); return ({ p: g.slice(), get l() { return g.reverse()[0].data.title; } }); });
+    c.addCollection("popget2", () => {  return g.slice(0, 1); });
+    
+  }
+  { // revown
+    let g; 
+    c.addCollection("revown1", (col) => { g = col.getFilteredByGlob("src/p/*.md"); return ({ p: g, get newest() { return g.reverse().slice(0, 1); } }); });
+    c.addCollection("revown2", () => {  return g.slice(0, 1); });
+    
+  }
+  { // revlater
+    let g; 
+    c.addCollection("revlater1", (col) => { g = col.getFilteredByGlob("src/p/*.md"); return ({ get newest() { return g.reverse(); } }); });
+    c.addCollection("revlater2", () => {  return g.slice(0, 1); });
+    c.addCollection("revlater3", () => g.slice());
+  }
+  { // revonly
+    let g; 
+    c.addCollection("revonly1", (col) => { g = col.getFilteredByGlob("src/p/*.md"); return ({ p: g, get l() { return g.reverse(); } }); });
+    c.addCollection("revonly2", () => {  return g.slice(0, 1); });
+    
+  }
+  { // url
+    let g; let u='https://a.example/1';
+    c.addCollection("url1", (col) => { g = col.getFilteredByGlob("src/p/*.md"); return ({ get v() { return new URL(u); } }); });
+    c.addCollection("url2", () => { u = 'https://a.example/2'; return g.slice(0, 1); });
+    
+  }
+  { // regexp
+    let g; let u='a';
+    c.addCollection("regexp1", (col) => { g = col.getFilteredByGlob("src/p/*.md"); return ({ get v() { return new RegExp(u); } }); });
+    c.addCollection("regexp2", () => { u = 'b'; return g.slice(0, 1); });
+    
+  }
+  { // buffer
+    let g; let u='a';
+    c.addCollection("buffer1", (col) => { g = col.getFilteredByGlob("src/p/*.md"); return ({ get v() { return Buffer.from(u); } }); });
+    c.addCollection("buffer2", () => { u = 'b'; return g.slice(0, 1); });
+    
+  }
+  { // boxed
+    let g; let u='a';
+    c.addCollection("boxed1", (col) => { g = col.getFilteredByGlob("src/p/*.md"); return ({ get v() { return new String(u); } }); });
+    c.addCollection("boxed2", () => { u = 'b'; return g.slice(0, 1); });
+    
+  }
+  { // mapin
+    let g; 
+    c.addCollection("mapin1", (col) => { g = col.getFilteredByGlob("src/p/*.md"); return ({ get byTitle() { return { m: [new Map(g.map((p, i) => [p.data.title, i]))] }; } }); });
+    c.addCollection("mapin2", () => { desc(g); return g.slice(0, 1); });
+    
+  }
+  { // mapstill
+    let g; 
+    c.addCollection("mapstill1", (col) => { g = col.getFilteredByGlob("src/p/*.md"); return ({ p: g.slice(), get m() { return new Map([['a', 1]]); } }); });
+    c.addCollection("mapstill2", () => { desc(g); return g.slice(0, 1); });
+    
+  }
+  { // mapsame
+    let g; const m = new Map([['a', 1]]);
+    c.addCollection("mapsame1", (col) => { g = col.getFilteredByGlob("src/p/*.md"); return ({ get m() { return m; } }); });
+    c.addCollection("mapsame2", () => { m.set('b', 2); return g.slice(0, 1); });
+    
+  }
+  { // mapplain
+    let g; const m = new Map([['a', 1]]);
+    c.addCollection("mapplain1", (col) => { g = col.getFilteredByGlob("src/p/*.md"); return ({ m }); });
+    c.addCollection("mapplain2", () => { m.set('b', 2); return g.slice(0, 1); });
+    
+  }
+  { // symarr
+    let g; let n=0;
+    c.addCollection("symarr1", (col) => { g = col.getFilteredByGlob("src/p/*.md"); return ({ get v() { return [n, , 3]; } }); });
+    c.addCollection("symarr2", () => { n = 9; return g.slice(0, 1); });
+    
+  }
+  { // nullobj
+    let g; let n=0;
+    c.addCollection("nullobj1", (col) => { g = col.getFilteredByGlob("src/p/*.md"); return ({ get v() { return Object.assign(Object.create(null), { n }); } }); });
+    c.addCollection("nullobj2", () => { n = 9; return g.slice(0, 1); });
+    
+  }
+  { // revnone
+    let g; 
+    c.addCollection("revnone1", (col) => { g = col.getFilteredByGlob("src/p/*.md"); return ({ posts: g, get newest() { return g.reverse(); } }); });
+    c.addCollection("revnone2", () => {  return g.slice(0, 1); });
+    
+  }
+  { // revloop
+    let g; 
+    c.addCollection("revloop1", (col) => { g = col.getFilteredByGlob("src/p/*.md"); return ({ posts: g, get newest() { return g.reverse(); } }); });
+    c.addCollection("revloop2", () => {  return g.slice(0, 1); });
+    
+  }
   c.addFilter("t", (l) => l.map((p) => p.data.title).join(""));
   return { dir: { input: "src" } };
 };
