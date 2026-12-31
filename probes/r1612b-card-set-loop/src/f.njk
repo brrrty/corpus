@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro m(t) %}<a>{% fetch 1 %}{% set c = 'k' %}{% endmacro %}{% for i in [1,2] %}{{ m(i) }}{% endfor %}

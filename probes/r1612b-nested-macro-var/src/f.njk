@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% set y = 0 %}{% macro k() %}k{{ 'x' | later }}{% set y = 1 %}{% endmacro %}{% macro m() %}{{ k() }}{{ y }}{% endmacro %}{{ m() }}{{ 'q' | later }}{{ y }}

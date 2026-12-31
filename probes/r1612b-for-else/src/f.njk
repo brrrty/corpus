@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% set y = 0 %}{% macro m() %}{% for i in [] %}{% else %}{% include 'inc' %}{% set y = 1 %}{% endfor %}{% endmacro %}{{ m() }}{{ 'q' | later }}{{ y }}

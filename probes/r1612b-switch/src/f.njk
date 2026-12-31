@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% set y = 0 %}{% macro m() %}{% switch 1 %}{% case 1 %}{% include 'inc' %}{% set y = 1 %}{% endswitch %}{% endmacro %}{{ m() }}{{ 'q' | later }}{{ y }}

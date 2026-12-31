@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro m(t) %}<a>{% fetch 1 %}{{ caller() }}{% endmacro %}{% call m('t') %}b{% endcall %}{{ 'q' | later }}

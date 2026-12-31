@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% import 'am' as a %}{% macro m(t) %}<a>{% fetch 1 %}{{ a.s(1) }}{% endmacro %}{{ m('t') }}{{ 'q' | later }}

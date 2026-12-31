@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro m(t) %}<a>{% fetch 1 %}{{ t.url.split('/')[1] }}{{ t.tags.join(',') }}{% endmacro %}{{ m({url:'/a/',tags:['b']}) }}{{ 'q' | later }}

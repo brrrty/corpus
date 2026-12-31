@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% set re = r/a/g %}{% macro m() %}{{ 'x' | later }}{{ 'ab'.match(re) }}{% endmacro %}{{ re.test('aa') }}[{{ m() }}{{ 'q' | later }}{{ re.test('aa') }}{{ re.test('aa') }}]

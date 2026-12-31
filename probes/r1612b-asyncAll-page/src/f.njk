@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% set y = 0 %}{% macro k() %}k{{ 'x' | later }}{% set y = 1 %}{% endmacro %}{{ k() }}{% asyncAll i in [1] %}{{ i }}{% endall %}{{ y }}

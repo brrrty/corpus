@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro m() %}a{% fetch 1 %}{% set y = 1 %}{% endmacro %}{% set y = 0 %}{{ y }}{{ m() }}{{ y }}

@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% set arr = [] %}{% macro m() %}{{ 'x' | later }}{{ [1] | groupby(arr.push) }}{% endmacro %}[{{ m() }}{{ 'q' | later }}{{ arr.length }}]

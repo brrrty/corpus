@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro m(t) %}<a>{% fetch 1 %}<h2>{{ t.title | upper }}</h2>{% if t.d %}{{ t.d }}{% endif %}{% endmacro %}{{ m({title:'t'}) }}{{ 'q' | later }}

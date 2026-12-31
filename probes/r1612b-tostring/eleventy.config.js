@@ -1,0 +1,1 @@
+module.exports = (c) => { c.addFilter("later", async (s) => s); c.addNunjucksAsyncShortcode("fetch", async (s) => String(s)); c.addPairedShortcode("wrap", (s) => s); return { dir: { input: "src" } }; };

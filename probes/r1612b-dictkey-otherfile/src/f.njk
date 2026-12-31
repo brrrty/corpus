@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% set arr = [] %}{% import 'am' as a %}{% macro p() %}{{ arr.push(1) }}{% endmacro %}{% macro m() %}{{ 'x' | later }}{{ a.w({at: p}) }}{% endmacro %}[{{ m() }}{{ 'q' | later }}{{ arr.length }}]

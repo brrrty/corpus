@@ -1,0 +1,1 @@
+{% macro w(o) %}{{ o.at() }}{% endmacro %}{% macro s(o) %}{% set n = 1 %}{{ n }}{% endmacro %}
