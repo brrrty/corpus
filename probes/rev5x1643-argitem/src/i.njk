@@ -1,0 +1,5 @@
+---
+eleventyExcludeFromCollections: true
+date: 2020-02-01
+---
+{% macro m(p) %}{% for p in collections.post %}[{{ p.data.a }}]{% endfor %}{% endmacro %}{{ m("x") }}

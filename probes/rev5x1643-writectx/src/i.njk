@@ -1,0 +1,5 @@
+---
+eleventyExcludeFromCollections: true
+date: 2020-02-01
+---
+{{ "x" | w }}{% for p in collections.post %}[{{ p.data.title }}]{% endfor %}
