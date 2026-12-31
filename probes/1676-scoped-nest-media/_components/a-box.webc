@@ -1,0 +1,4 @@
+<p>x</p>
+<style webc:scoped>
+:host { color: red; @media screen and (max-width: 499px) { color: blue; } }
+</style>

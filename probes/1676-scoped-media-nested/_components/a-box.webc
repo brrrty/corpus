@@ -1,0 +1,4 @@
+<p>x</p>
+<style webc:scoped>
+@media screen and (max-width: 9px) { ul:not(.f) { color: red; } .f li::after { color: blue; } }
+</style>

@@ -1,0 +1,4 @@
+<p>x</p>
+<style webc:scoped>
+.m { color: red; } :host-context(.dark) .m { color: blue; }
+</style>

@@ -1,0 +1,4 @@
+<p>x</p>
+<style webc:scoped>
+#b { color: red; :is(button, a) { color: blue; & svg { width: 1px; } &:is(:hover, :focus-within) { color: green; } } }
+</style>

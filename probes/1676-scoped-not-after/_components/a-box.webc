@@ -1,0 +1,4 @@
+<p>x</p>
+<style webc:scoped>
+ul li:not(:last-of-type)::after { color: red; } ul:not(.f) { color: blue; } .t:empty { display: none; }
+</style>
