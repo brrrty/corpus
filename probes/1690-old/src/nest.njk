@@ -1,0 +1,5 @@
+{% macro m() %}{{ 1 | keys }}|{% keysS %}{% endmacro %}{{ m() }}
+{% include "inc.njk" %}
+{% set a %}{{ 1 | keys }}{% endset %}{{ a }}
+{% for i in [1,2] %}{{ i | keys }};{% keysS %}
+{% endfor %}{% call m() %}{% endcall %}

@@ -1,0 +1,6 @@
+---
+permalink: "/perm-{{ 1 | keys | replace(',', '-') }}.html"
+eleventyComputed:
+  c: "{{ 1 | keys }}|{% keysS %}"
+---
+{{ c }}
