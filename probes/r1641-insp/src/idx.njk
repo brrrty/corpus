@@ -1,0 +1,10 @@
+---
+pagination:
+  data: collections.post
+  size: 2
+  alias: posts
+permalink: "/idx-{{ pagination.pageNumber }}/index.html"
+tags: other
+eleventyExcludeFromCollections: true
+---
+{{ posts | as }}
