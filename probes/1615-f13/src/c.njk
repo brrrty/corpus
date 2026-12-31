@@ -1,1 +1,1 @@
-{% for p in 1 | kept %}{{ p.data.dt.map.get('k') }}{% endfor %}
+{% for p in 1 | kept %}{{ p.data.page.date | year }}{% endfor %}

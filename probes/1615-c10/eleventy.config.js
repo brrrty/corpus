@@ -9,7 +9,8 @@ module.exports = function (c) {
   c.addFilter("kept", () => kept ?? Symbol("nothing kept"));
   c.addFilter("reverse2", (l) => { l.reverse(); return ""; });
   c.addFilter("setMap", (m) => { m.set("k", 9); return ""; });
+  c.addFilter("js", (how) => (kept === undefined ? Symbol("nothing kept") : String(new Function("p", `return ${how}`)(kept[0]))));
   c.addFilter("year", (d) => d.getUTCFullYear());
-  c.addCollection("a", (api) => { const p = api.getFilteredByTag("post")[0]; p.date.setUTCFullYear(1999); p.fn = () => 1; return []; });
+  c.addCollection("a", (api) => { const p = api.getFilteredByTag("post")[0]; p.data.nums.rows[0].k = 9; p.fn = () => 1; return []; });
   return { dir: { input: "src" } };
 };
