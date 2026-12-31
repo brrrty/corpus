@@ -1,0 +1,1 @@
+module.exports=(c)=>{let first;c.addCollection("stopped",(api)=>{const l=api.getSortedByDate();first=l[0].url;l[0].data.seen=1;return [first]});c.addCollection("isos",(api)=>{const posts=api.getFilteredByGlob("src/p/*");const p=posts.find(p=>p.url===(first??"/p/one/"));p.data.k=1;p.fn=()=>1;return []});return {dir:{input:'src'}}};

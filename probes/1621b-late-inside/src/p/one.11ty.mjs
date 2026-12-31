@@ -1,0 +1,1 @@
+await new Promise((r)=>setTimeout(r,200));export const data={tags:"post",date:"2020-01-01"};export const render=()=>"x";
