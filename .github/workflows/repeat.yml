@@ -17,7 +17,7 @@ on:
         description: Runners per site
         default: "4"
       late:
-        description: "Instead, hold back one JavaScript data file per build, at most this many of them; random:<n> for n builds with all of them late by random times"
+        description: "Instead, hold back one JavaScript data file per build, at most this many of them; random:<n> for n builds with all late by random times; first:<file>,<file> for all late but that one"
         default: ""
       brrrty_ref:
         default: main
