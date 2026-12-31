@@ -1,0 +1,1 @@
+module.exports = (c) => { c.addCollection("seen", (api) => api.getFilteredByTag("post").map((p) => { const f = p.template.frontMatter.data.m; return [p.data.m.k, p.data.m.l[0].x, f.k, f.l[0].x].join(" "); })); return { dir: { input: "src" } }; };
