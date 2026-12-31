@@ -9,6 +9,8 @@ as a slow disk would do: a file that changes then follows the order the data fil
 LATE=random:<n> each of the <n> builds has all of them late, by up to a second, each by its own time.
 With LATE=first:<file>,<file> all but that file and those of the folders around it are late, a build
 for each.
+With LATE=js:<n> it makes n pairs of builds: one adds the site's `.11ty.js` templates before all its
+other templates, one after them, and all else keeps its order.
 The builds take turns at four ways to run: idle, with every core busy, with the
 disk cache dropped, and with both. The conditions are those of brrrty's corpus harness: a frozen
 clock, seeded randomness, no network, nothing of the runner's environment.
@@ -37,9 +39,7 @@ BUSY = (
 MODES = [("idle", False, False), ("load", True, False), ("cold", False, True), ("cold+load", True, True)]
 
 
-def late(site, out, build, how, what, report, shown):
-    """Which files change when one data file loads late. Only its `import()` is held back, in
-    11ty's own `Require.js`: all else keeps its timing."""
+def hold_imports(site):
     require = site / "node_modules/@11ty/eleventy/src/Util/Require.js"
     code = require.read_text()
     old = "promise = import(urlPath);"
@@ -55,6 +55,33 @@ def late(site, out, build, how, what, report, shown):
             "createHash('md5').update(process.env.LATE_SEED + absolutePath).digest().readUInt16LE(0) % 1000)))"
             ".then(() => import(urlPath)) : import(urlPath);")
     require.write_text(code.replace(old, held))
+
+
+def late(site, out, build, how, what, report, shown):
+    """Which files change when one data file loads late. Only its `import()` is held back, in
+    11ty's own `Require.js`: all else keeps its timing."""
+    if how == "js":
+        # `add` puts a template in the map when its data is there: hold back that step, for the
+        # JavaScript templates or for all the others. Timers of one length end in the order they began.
+        require = site / "node_modules/@11ty/eleventy/src/TemplateMap.js"
+        code = require.read_text()
+        old = next((o for o in ("let entries = await template.getTemplateMapEntries(data);",
+                                "let data = await template.getData();",
+                                "for (let map of await template.getTemplateMapEntries()) {") if code.count(o) == 1), None)
+        if old is None:
+            sys.exit("11ty's TemplateMap.add isn't as it was")
+        wait = ("if (process.env.JS_PLACE && (process.env.JS_PLACE === 'last') === "
+                "/\\.11ty\\.[cm]?js$/.test(template.inputPath)) await new Promise((r) => setTimeout(r, 1000));")
+        # After its data where that is a step of its own, so that what the templates share loads as ever.
+        if "getData()" in old:
+            wait = old + " " + wait
+        elif "= await" in old:
+            wait += " " + old
+        else:
+            wait = "let held = await template.getTemplateMapEntries(); " + wait + " for (let map of held) {"
+        require.write_text(code.replace(old, wait))
+    else:
+        hold_imports(site)
     found = subprocess.run(["git", "ls-files", "*.11tydata.js", "*.11tydata.cjs", "*.11tydata.mjs"],
                            cwd=site, capture_output=True, text=True, check=True).stdout.split("\n")
     found = sorted(f for f in found if f)
@@ -63,7 +90,9 @@ def late(site, out, build, how, what, report, shown):
         folder = str(pathlib.PurePosixPath(file).parent)
         return [f for f in found if folder == (d := str(pathlib.PurePosixPath(f).parent)) or folder.startswith(d + "/")]
 
-    if how == "first":
+    if how == "js":
+        waits = {f"JavaScript templates {place}, {n}": {"JS_PLACE": place} for n in range(int(what)) for place in ("first", "last")}
+    elif how == "first":
         waits = {f: {"LATE_BUT": ",".join("/" + a for a in above(f))} for f in found if f in what.split(",")}
     elif how == "random":
         waits = {f"seed {n}": {"LATE_SEED": f"seed {n}"} for n in range(int(what))}
@@ -112,7 +141,9 @@ def main():
         "GIT_CONFIG_VALUE_0": "*",
         "TMPDIR": str(tmp),
     }
-    cmd = "node_modules/@11ty/eleventy/cmd.cjs"
+    # Before 3.0 it was cmd.js.
+    cmd = next(c for c in ("node_modules/@11ty/eleventy/cmd.cjs", "node_modules/@11ty/eleventy/cmd.js")
+               if (site / c).is_file())
     preload = [a for s in ("freeze-time.cjs", "seed-random.cjs") for a in ("--require", str(shims / s))]
 
     def build(extra=(), more=None):
