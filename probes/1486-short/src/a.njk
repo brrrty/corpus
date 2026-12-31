@@ -1,0 +1,39 @@
+---
+w1: old
+w2: old
+w3: old
+w4: old
+w5: old
+w6: old
+w7: old
+w8: old
+eleventyComputed:
+  s: "{% ok %}"
+  p: "{% echo w1 %}"
+  q: "{% echo 'x', k=w2 %}"
+  r: "{% wrap w3 %}[{{ w4 }}]{% endwrap %}"
+  t: "{{ w5 }}{% ok %}"
+  u: "{% echo(deep.x) %}"
+  v: "{% echo w6 | upper, 2 %}"
+  x: "{% wrap %}[{{ w7 }}]{% endwrap %}"
+  y: "{% highlight 'yaml' %}a: {{ w8 }}{% endhighlight %}"
+  w1: new
+  w2: new
+  w3: new
+  w4: new
+  w5: new
+  w6: new
+  w7: new
+  w8: new
+  deep:
+    x: D
+---
+s={{ s }}
+p={{ p | safe }}
+q={{ q | safe }}
+r={{ r | safe }}
+t={{ t }}
+u={{ u | safe }}
+v={{ v | safe }}
+x={{ x | safe }}
+y={{ y | safe }}
