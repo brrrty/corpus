@@ -8,6 +8,6 @@ module.exports = function (c) {
   });
   c.addFilter("keepLang", (l) => l);
   c.addShortcode("greet", (n) => `hi ${n}`);
-  c.addGlobalData("early", at.join(" "));
+  if (c.addGlobalData) c.addGlobalData("early", at.join(" "));
   return { dir: { input: "src" } };
 };
