@@ -1,0 +1,28 @@
+const util = require("util"), v8 = require("v8");
+module.exports = function (c) {
+  let kept, copy, fnc, len, txt, rows, mapd;
+  c.addFilter("push9", (l) => { l.push(9); return ""; });
+  c.addFilter("setK", (o) => { o.k = "x"; return ""; });
+  c.addFilter("setYear", (d) => { d.setUTCFullYear(1999); return ""; });
+  c.addFilter("mset", (m) => { m.set("z", 9); return ""; });
+  c.addFilter("rev", (l) => { l.reverse(); return ""; });
+  c.addFilter("keep", (l) => { kept = l; return ""; });
+  c.addFilter("keepCopy", (l) => { copy = l.slice(); len = l.length; txt = l.join(); fnc = () => l.length; return ""; });
+  c.addFilter("keepMapped", (l) => { copy = l.map((x) => x); mapd = new Map(l.map((x) => [x.a, x])); return ""; });
+  c.addFilter("keepText", (d) => { txt = JSON.stringify(d); return ""; });
+  c.addFilter("keepAsync", async (l) => { await 1; kept = l; return ""; });
+  c.addPairedShortcode("pkeep", (body, l) => { kept = l; return ""; });
+  c.addFilter("keepThisDate", function () { kept = this.page.date; return ""; });
+  const go = (how) => (kept === undefined && copy === undefined && txt === undefined ? Symbol("none") : String(new Function("kept", "copy", "fnc", "len", "txt", "mapd", "util", "v8", `return ${how}`)(kept, copy, fnc, len, txt, mapd, util, v8)));
+  c.addFilter("read", (how) => go(how));
+  c.addAsyncFilter("readLate", async (how) => { await new Promise((r) => setTimeout(r, 5)); return go(how); });
+  c.addShortcode("readS", (how) => go(how));
+  c.addFilter("give", () => kept);
+  c.addFilter("giveIn", () => ({ x: [kept] }));
+  c.addFilter("joinIt", (l) => l.join());
+  c.addFilter("fdate", (d) => new Intl.DateTimeFormat("en", { timeZone: "UTC" }).format(d));
+  c.addFilter("same", (d) => util.isDeepStrictEqual(d, new Date(Date.UTC(2021, 0, 5))));
+  c.addFilter("protoOk", (d) => Object.getPrototypeOf(d) === Date.prototype);
+  c.addFilter("viaCall", (d) => Date.prototype.getUTCFullYear.call(d));
+  return { dir: { input: "src" } };
+};
