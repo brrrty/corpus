@@ -1,0 +1,4 @@
+---
+eleventyExcludeFromCollections: true
+---
+{% for p in collections.post %}[{% for q in p.data.collections.post %}{{ q.data.a }}{% endfor %}]{% endfor %}

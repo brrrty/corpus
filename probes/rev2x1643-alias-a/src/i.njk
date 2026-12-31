@@ -1,0 +1,4 @@
+---
+eleventyExcludeFromCollections: true
+---
+{% for p in collections.pg %}[{% set e = p.data.entry %}{{ e.data.a }}]{% endfor %}

@@ -1,0 +1,4 @@
+---
+eleventyExcludeFromCollections: true
+---
+{% for p in collections.post %}[{% cycle p.data.a, p.url %}]{% endfor %}

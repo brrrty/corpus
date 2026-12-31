@@ -1,0 +1,4 @@
+---
+eleventyExcludeFromCollections: true
+---
+{% macro m(post) %}{% for p in collections.post %}[{{ p.data.a }}]{% endfor %}{% endmacro %}{{ m(1) }}

@@ -1,0 +1,4 @@
+---
+eleventyExcludeFromCollections: true
+---
+{% for p in collections.post %}[{% case p.data.a.size %}{% when 3 %}three{% else %}other{% endcase %}]{% endfor %}
