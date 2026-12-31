@@ -1,0 +1,11 @@
+---
+list: [Red, Blue, Green]
+pagination:
+  data: list
+  size: 1
+  alias: tag
+permalink: "x/{{ tag }}.txt"
+eleventyComputed:
+  tags: ["{{ tag }}"]
+---
+{{ tags[0] }} {{ tag }}

@@ -1,0 +1,11 @@
+---
+pagination:
+  data: collections.cat
+  size: 1
+  alias: it
+permalink: "x/{{ it.data.title }}.txt"
+eleventyComputed:
+  k: ["{{ it.data.title }}"]
+  t: "{{ it.data.title }}"
+---
+{{ k[0] }} {{ t }}

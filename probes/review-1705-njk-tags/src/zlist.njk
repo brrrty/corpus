@@ -1,0 +1,4 @@
+---
+permalink: l.txt
+---
+R{{ collections.Red.length }} B{{ collections.Blue.length }} {% for p in collections.all %}[{{ p.url }}:{{ p.data.tags[0] }}]{% endfor %}

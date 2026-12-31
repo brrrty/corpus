@@ -1,0 +1,4 @@
+---js
+{ list: ["Red","Blue"], pagination: {data:"list",size:1,alias:"tag"}, permalink: "x/{{ tag }}.txt", eleventyComputed: { k: ["{{ tag }}"], f: (d) => d.k[0] + "/" + d.tag + "/" + d.eleventyComputed.k[0] } }
+---
+{{ k[0] }} {{ f }}

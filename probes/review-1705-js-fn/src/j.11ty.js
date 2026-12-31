@@ -1,0 +1,1 @@
+module.exports = class { data() { return { list:["Red","Blue"], pagination:{data:"list",size:1,alias:"tag"}, permalink: (d)=>`j/${d.tag}.txt`, eleventyComputed:{ k:["{{ tag }}", "${tag}"], g:(d)=>d.tag } } } render(d) { return `${d.k[0]} ${d.k[1]} ${d.g}`; } };

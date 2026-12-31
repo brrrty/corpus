@@ -1,0 +1,7 @@
+---
+t: A
+permalink: s.txt
+eleventyComputed:
+  k: ["{% raw %}{{ t }}{% endraw %}", "{{ t }}", "{{ collections.all.length }}"]
+---
+{{ k[0] }} {{ k[1] }} {{ k[2] }} {{ eleventyComputed.k[0] }} {{ eleventyComputed.k[1] }}
