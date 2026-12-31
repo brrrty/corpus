@@ -1,0 +1,1 @@
+const x=[1,2];module.exports={x,y:x};

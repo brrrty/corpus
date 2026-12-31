@@ -1,0 +1,1 @@
+{{ nums.list | push9 }}{% macro m(l) %}{{ caller() }}{% endmacro %}{% call m(1) %}{{ nums.rows | push9 }}{% endcall %}
