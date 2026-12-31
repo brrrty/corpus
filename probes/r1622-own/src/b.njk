@@ -1,0 +1,5 @@
+---
+tags: note
+title: b
+---
+{{ graph | safe }} {{ first | dump | safe }} {{ extra }} {% for v in collections.note %}[{{ v.data.first | dump | safe }}{{ v.extra }}]{% endfor %}

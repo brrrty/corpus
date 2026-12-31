@@ -1,0 +1,4 @@
+---js
+{ tags: 'note', title: 'c', eleventyComputed: { zed: (data) => (data.collections.note || []).length, graph: (data) => data.zed + JSON.stringify((data.collections.note || []).map((v) => String(v.data.first))) } }
+---
+{{ graph | safe }} {{ '' | show }}
