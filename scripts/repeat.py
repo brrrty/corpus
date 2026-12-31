@@ -3,12 +3,16 @@
     python3 -I repeat.py <site folder> <folder with brrrty's xtask/src> <builds> <out.json> [file ...]
 
 Each `file` (a path in the output) is shown in full detail: the order of its `<loc>` entries, once
-per version of it. The builds take turns at four ways to run: idle, with every core busy, with the
+per version of it. With LATE=<n> it runs no such builds, but compares one build with <n> others, in
+each of which one JavaScript data file of the site (evenly picked) has its data half a second late,
+as a slow disk would do: a file that changes then follows the order the data files load in.
+The builds take turns at four ways to run: idle, with every core busy, with the
 disk cache dropped, and with both. The conditions are those of brrrty's corpus harness: a frozen
 clock, seeded randomness, no network, nothing of the runner's environment.
 """
 
 import collections
+import difflib
 import hashlib
 import json
 import os
@@ -28,6 +32,47 @@ BUSY = (
     "      except OSError: pass\n"
 )
 MODES = [("idle", False, False), ("load", True, False), ("cold", False, True), ("cold+load", True, True)]
+
+
+def late(site, out, build, most, report, shown):
+    """Which files change when one data file loads late. Only that file's `import()` is held back, in
+    11ty's own `Require.js`: all else keeps its timing."""
+    require = site / "node_modules/@11ty/eleventy/src/Util/Require.js"
+    code = require.read_text()
+    old = "promise = import(urlPath);"
+    if code.count(old) != 1:
+        sys.exit("11ty's import isn't where it was")
+    held = ("promise = (process.env.LATE_FILE && absolutePath.endsWith(process.env.LATE_FILE)) "
+            "? new Promise((r) => setTimeout(r, 500)).then(() => import(urlPath)) : import(urlPath);")
+    require.write_text(code.replace(old, held))
+    found = subprocess.run(["git", "ls-files", "*.11tydata.js", "*.11tydata.cjs", "*.11tydata.mjs"],
+                           cwd=site, capture_output=True, text=True, check=True).stdout.split("\n")
+    found = sorted(f for f in found if f)
+    picked = found[:: max(1, -(-len(found) // most))]
+
+    def files():
+        return {str(p.relative_to(out)): p.read_bytes() for p in out.rglob("*") if p.is_file()}
+
+    if not build() or not (first := files()) or not build():
+        sys.exit("11ty failed")
+    again = files()
+    noisy = {f for f in first.keys() | again.keys() if first.get(f) != again.get(f)}
+    print(f"{len(found)} data files, {len(first)} files written, {len(noisy)} differ with none late")
+    changed = {}
+    for file in picked:
+        if not build(more={"LATE_FILE": "/" + file}):
+            continue
+        now = files()
+        changed[file] = sorted(f for f in first.keys() | now.keys()
+                               if first.get(f) != now.get(f) and f not in noisy)
+        print(f"{file} late: {len(changed[file])} files change {changed[file][:4]}", flush=True)
+        for f in shown:
+            if f in changed[file]:
+                a, b = (x.get(f, b"").decode("utf-8", "replace").splitlines() for x in (first, now))
+                print("\n".join(list(difflib.unified_diff(a, b, lineterm="", n=0))[:30]))
+    every = sorted({f for c in changed.values() for f in c})
+    print(f"\n{len(changed)} builds with one late: {len(every)} files change in some")
+    report.write_text(json.dumps({"late": changed, "noisy": sorted(noisy)}, indent=1))
 
 
 def main():
@@ -59,6 +104,10 @@ def main():
         if done.returncode:
             print(f"11ty failed ({done.returncode}):\n{done.stderr[-3000:]}", flush=True)
         return done.returncode == 0
+
+    if os.environ.get("LATE"):
+        late(site, out, build, int(os.environ["LATE"]), report, shown)
+        return
 
     versions = collections.defaultdict(lambda: collections.defaultdict(list))
     ran = []

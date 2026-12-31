@@ -16,6 +16,9 @@ on:
       runners:
         description: Runners per site
         default: "4"
+      late:
+        description: "Instead, hold back one JavaScript data file per build, at most this many of them"
+        default: ""
       brrrty_ref:
         default: main
 
@@ -93,6 +96,7 @@ jobs:
         env:
           FILE: ${{ matrix.file }}
           BUILDS: ${{ inputs.builds }}
+          LATE: ${{ inputs.late }}
         run: |
           export EPOCH="$(grep -oP 'COMPAT_EPOCH: u64 = \K[0-9_]+' brrrty/xtask/src/clock.rs | tr -d _)"
           export SEED="$(grep -oP 'RANDOM_SEED: \w+ = \K[0-9_]+' brrrty/xtask/src/clock.rs | tr -d _)"
