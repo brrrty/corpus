@@ -1,0 +1,1 @@
+{"eleventyComputed": {"k": "{% echo title %}", "title": "{{ t }}!"}}

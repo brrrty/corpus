@@ -1,0 +1,10 @@
+---
+w: old
+v: old
+eleventyComputed:
+  k: "{% as w %}"
+  p: "{% aw w %}x{{ v }}{% endaw %}"
+  w: new
+  v: new
+---
+{{ k }} {{ p }}

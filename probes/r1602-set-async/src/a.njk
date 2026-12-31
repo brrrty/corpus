@@ -1,0 +1,5 @@
+---
+eleventyComputed:
+  k: "{% setAsync 'q' %}v{% endsetAsync %}{{ q }}"
+---
+{{ k }}

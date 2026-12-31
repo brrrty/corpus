@@ -1,0 +1,1 @@
+module.exports = { k: "{% echo f %}", f: (d) => d.t + "!" };

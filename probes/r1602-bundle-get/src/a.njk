@@ -1,0 +1,5 @@
+---
+eleventyComputed:
+  k: "{% getBundle 'css' %}"
+---
+{% css %}a{color:red}{% endcss %}[{{ k | safe }}]

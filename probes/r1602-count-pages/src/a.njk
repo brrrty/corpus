@@ -1,0 +1,11 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: item
+list: [1,2,3]
+permalink: "/p{{ item }}/"
+eleventyComputed:
+  k: "{% count 'a' %}"
+---
+{{ k }}{{ item }}

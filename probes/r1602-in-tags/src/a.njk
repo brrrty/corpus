@@ -1,0 +1,28 @@
+---
+w1: old
+w2: old
+w3: old
+w4: old
+w5: old
+w6: old
+w7: old
+eleventyComputed:
+  a: "{% if w1 %}{% echo w2 %}{% endif %}"
+  b: "{% for i in w3 %}{% echo i, w4 %}{% endfor %}"
+  c: "{% set z %}{% echo w5 %}{% endset %}{{ z | safe }}"
+  d: "{% set z = w6 %}{% echo z %}"
+  e: "{% switch 1 %}{% case 1 %}{% echo w7 %}{% endswitch %}"
+  w1: new
+  w2: new
+  w3: new
+  w4: new
+  w5: new
+  w6: new
+  w7: new
+---
+a={{ a | safe }}
+b={{ b | safe }}
+c={{ c | safe }}
+d={{ d | safe }}
+e={{ e | safe }}
+

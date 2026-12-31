@@ -1,0 +1,7 @@
+---
+h: '<b>&"'
+eleventyComputed:
+  k: "{% echo h %}{{ h }}{% wrap %}{{ h }}{% endwrap %}"
+---
+{{ k }}
+{{ k | safe }}

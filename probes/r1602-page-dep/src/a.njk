@@ -1,0 +1,8 @@
+---
+t: old
+eleventyComputed:
+  permalink: "/{% ok %}/{{ t }}/"
+  c: "{% echo page.url %}"
+  t: new
+---
+{{ c | safe }}

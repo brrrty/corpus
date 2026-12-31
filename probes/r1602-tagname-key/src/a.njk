@@ -1,0 +1,6 @@
+---
+eleventyComputed:
+  k: "{% echo 1 %}"
+  echo: "{{ k }}"
+---
+{{ echo | safe }}

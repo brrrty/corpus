@@ -1,0 +1,10 @@
+---
+title: T
+eleventyComputed:
+  nav:
+    key: "{% echo title %}"
+    list:
+      - "{% ok %}"
+      - "{{ title }}"
+---
+{{ nav.key | safe }}{{ nav.list | join }}

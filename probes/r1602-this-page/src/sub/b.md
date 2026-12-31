@@ -1,0 +1,5 @@
+---
+eleventyComputed:
+  k: "{% pg %}"
+---
+{{ k }}

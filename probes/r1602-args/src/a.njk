@@ -1,0 +1,36 @@
+---
+o: {a: 1, b: {c: 2}}
+w1: old
+w2: old
+w3: old
+w4: a
+w5: old
+w6: old
+w7: old
+w8: old
+w9: old
+eleventyComputed:
+  a: "{% echo(w1) %}"
+  b: "{% echo {x: w2}, [w3] %}"
+  c: "{% echo o[w4] %}"
+  d: "{% echo w5 == 1, 1 == w6 %}"
+  e: "{% echo o.b.c, 'o.b' %}"
+  f: "{% echo w7 if w8 else w9 %}"
+  g: "{% echo fn(w1) %}"
+  w1: new
+  w2: new
+  w3: new
+  w4: b
+  w5: 1
+  w6: 1
+  w7: new
+  w8: new
+  w9: new
+---
+a={{ a | safe }}
+b={{ b | safe }}
+c={{ c | safe }}
+d={{ d | safe }}
+e={{ e | safe }}
+f={{ f | safe }}
+

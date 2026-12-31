@@ -1,0 +1,13 @@
+---
+w1: old
+w2: old
+w3: old
+w4: old
+eleventyComputed:
+  k: "{% wrap w1 %}{% wrap w2 %}{{ w3 }}{% echo w4 %}{% endwrap %}{% endwrap %}"
+  w1: new
+  w2: new
+  w3: new
+  w4: new
+---
+{{ k | safe }}

@@ -1,0 +1,13 @@
+---
+w: old
+x: old
+eleventyComputed:
+  k: |
+    {% ok %}....
+    {{ w }}{% ok %}
+    {{w}}{% echo x
+    %}
+  w: new
+  x: new
+---
+{{ k | safe }}
