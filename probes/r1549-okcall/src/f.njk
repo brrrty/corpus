@@ -1,0 +1,1 @@
+{% import 'macros.njk' as b %}{% set arr = [] %}{% macro m() %}{{ 'x' | later }}{% call b.box('t') %}{{ arr | length }}{% endcall %}{% endmacro %}[{{ m() }}{{ 'q' | later }}{{ arr.length }}]

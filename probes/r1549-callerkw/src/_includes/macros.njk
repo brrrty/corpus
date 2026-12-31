@@ -1,0 +1,1 @@
+{% macro calls(f) %}{{ f() }}{% endmacro %}{% macro box(t) %}({{ t | upper }}{{ caller() if caller }}){% endmacro %}

@@ -1,0 +1,1 @@
+{% set arr = [] %}{% macro m() %}{{ 'x' | later }}{% for i in arr %}{{ loop.index }}{{ i.toString() }}{% endfor %}{% endmacro %}[{{ m() }}{{ 'q' | later }}{{ arr.length }}]

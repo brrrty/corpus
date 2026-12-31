@@ -1,0 +1,1 @@
+{% set arr = [] %}{% macro m() %}{{ 'x' | later }}{{ 'a'.replace('a', 'b').trim() }}{{ arr.slice(0, 1).join(', ') }}{{ r/a/g.test('a') }}{% endmacro %}[{{ m() }}{{ 'q' | later }}{{ arr.length }}]

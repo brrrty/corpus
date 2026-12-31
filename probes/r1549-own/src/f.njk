@@ -1,0 +1,1 @@
+{% set y = 0 %}{% macro m() %}{% set y = 5 %}{{ 'x' | later }}{% set y = 1 %}{% endmacro %}[{{ m() }}{{ 'q' | later }}{{ y }}]

@@ -1,0 +1,1 @@
+{% import 'macros2.njk' as ns %}{% macro m() %}{{ 'x' | later }}{{ w() }}{% endmacro %}{% macro w() %}{% import 'macros.njk' as ns %}{% endmacro %}[{{ m() }}{{ 'q' | later }}{% include 'ns.njk' %}]

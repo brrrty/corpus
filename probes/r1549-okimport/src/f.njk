@@ -1,0 +1,1 @@
+{% set arr = [] %}{% macro m() %}{% import 'macros.njk' as ns %}{{ 'x' | later }}{{ arr.length }}{% endmacro %}[{{ m() }}{{ 'q' | later }}{{ arr.length }}]

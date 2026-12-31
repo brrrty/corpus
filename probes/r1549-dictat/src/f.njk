@@ -1,0 +1,1 @@
+{% macro p() %}{{ arr.push(1) }}{% endmacro %}{% macro w(o) %}{{ o.at() }}{% endmacro %}{% set arr = [] %}{% macro m() %}{{ 'x' | later }}{{ w({at: p}) }}{% endmacro %}[{{ m() }}{{ 'q' | later }}{{ arr.length }}]
