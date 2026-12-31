@@ -1,0 +1,1 @@
+module.exports = { l: [{ k: 1 }] };
