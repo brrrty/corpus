@@ -1,0 +1,4 @@
+next: {{ collections.enPosts | nextOf }}
+early: {{ collections.enPosts | earlyNext }}
+code: {% nextCode collections.enPosts %}
+{% assign n = collections.enPosts | getNextCollectionItem %}native: {{ n.url }}
