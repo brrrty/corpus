@@ -1,0 +1,11 @@
+---
+refs:
+  - author:
+      url: old
+pagination:
+  data: n
+  size: 1
+n: [1,2]
+permalink: "p{{ pagination.pageNumber }}.txt"
+---
+{{ got }} {{ refs[0].author.url }}
