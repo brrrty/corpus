@@ -1,0 +1,8 @@
+---
+m: &r
+  in:
+    url: old
+other:
+  - *r
+---
+{{ got }} {{ m.in.url }} {{ other[0].in.url }}

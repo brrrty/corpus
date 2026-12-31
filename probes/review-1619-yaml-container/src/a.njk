@@ -1,0 +1,7 @@
+---
+refs: &r
+  - author:
+      url: old
+other: *r
+---
+{{ got }} {{ refs[0].author.url }} {{ other[0].author.url }}

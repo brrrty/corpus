@@ -1,0 +1,7 @@
+---
+m:
+  in:
+    url: old
+    k: v
+---
+{{ got }} {% for k, v in m.in %}{{ k }}={{ v }};{% endfor %}{{ m | dump | safe }}
