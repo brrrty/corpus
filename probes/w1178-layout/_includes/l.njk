@@ -1,0 +1,5 @@
+---
+eleventyComputed:
+  k: ["{{ page.fileSlug }}"]
+---
+k={{ k[0] }} own={{ eleventyComputed.k[0] }}
