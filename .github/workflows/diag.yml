@@ -14,28 +14,29 @@ on:
         default: 39ce2706c2a48b99868dda2c41f881077f683b70
       node:
         default: "26"
-      kinds:
-        default: '["eleventy","brrrty","brrrty-nocheck","brrrty-prof"]'
+      order:
+        default: "11ty nocheck 11ty nocheck 11ty-prof nocheck-prof"
+      copies:
+        default: "[1]"
 
 permissions:
   contents: read
 
 jobs:
   diag:
-    name: ${{ matrix.kind }}
+    name: copy ${{ matrix.copy }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        kind: ${{ fromJSON(inputs.kinds) }}
+        copy: ${{ fromJSON(inputs.copies) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: corpus
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: startsWith(matrix.kind, 'brrrty')
         with:
           repository: brrrty/brrrty
           ref: ${{ inputs.brrrty_ref }}
@@ -48,7 +49,6 @@ jobs:
         env:
           REPO: ${{ inputs.repo }}
           SHA: ${{ inputs.commit }}
-          KIND: ${{ matrix.kind }}
         run: |
           (
             git init -q site && cd site
@@ -56,38 +56,42 @@ jobs:
             npm ci --no-audit --no-fund > "$RUNNER_TEMP/install.log" 2>&1
           ) &
           site=$!
-          case "$KIND" in brrrty*) (cd brrrty && cargo build --release --locked -p brrrty) ;; esac
+          (cd brrrty && cargo build --release --locked -p brrrty)
           wait $site
-      - name: Build the site
+      - name: Build the site, one kind after the other on this machine
         env:
-          KIND: ${{ matrix.kind }}
+          ORDER: ${{ inputs.order }}
         run: |
-          mkdir -p "$RUNNER_TEMP/tl"
-          export TL_DIR="$RUNNER_TEMP/tl" PROF_DIR="$RUNNER_TEMP/tl" ELEVENTY_RUN_MODE=build
           cd site
-          export NODE_OPTIONS="--require $GITHUB_WORKSPACE/corpus/diag/timeline.cjs"
-          if [ "$KIND" = brrrty-prof ]; then NODE_OPTIONS="$NODE_OPTIONS --require $GITHUB_WORKSPACE/corpus/prof.cjs"; fi
-          out=_site
-          if [ "$KIND" != eleventy ]; then
-            out="$RUNNER_TEMP/out"
-            # As a site's own build writes: inside the project folder.
-            if [ "$KIND" = brrrty-insite ]; then out=_site; fi
-            NODE_OPTIONS= "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" init --yes --dir . > "$RUNNER_TEMP/tl/init.log" 2>&1 || true
-          fi
-          (while sleep 2; do echo "$(date +%s.%1N) imgfiles=$(find "$out/img" _site/img -type f 2>/dev/null | sort -u | wc -l) $(head -1 /proc/stat)"; done >> "$TL_DIR/system.log") &
-          poll=$!
-          date +%s.%1N > "$TL_DIR/start.txt"
-          s=$(date +%s%N)
-          case "$KIND" in
-            eleventy) npx @11ty/eleventy > "$TL_DIR/build.log" 2>&1 || echo "exit=$?" >> "$TL_DIR/build.log" ;;
-            brrrty-nocheck) BRRRTY_JS_TRACE=1 SOURCE_DATE_EPOCH=1700000000 "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" build --quiet --no-order-check --output "$out" > "$TL_DIR/build.log" 2>&1 || echo "exit=$?" >> "$TL_DIR/build.log" ;;
-            *) BRRRTY_JS_TRACE=1 SOURCE_DATE_EPOCH=1700000000 "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" build --quiet --output "$out" > "$TL_DIR/build.log" 2>&1 || echo "exit=$?" >> "$TL_DIR/build.log" ;;
-          esac
-          echo "$KIND $(( ($(date +%s%N) - s) / 1000000 )) ms, $(find "$out" -type f | wc -l) files" | tee "$TL_DIR/time.txt"
-          kill $poll || true
+          BIN="$GITHUB_WORKSPACE/brrrty/target/release/brrrty"
+          "$BIN" init --yes --dir . > "$RUNNER_TEMP/init.log" 2>&1 || true
+          n=0
+          for kind in $ORDER; do
+            n=$((n+1))
+            export TL_DIR="$RUNNER_TEMP/tl/$n-$kind" ELEVENTY_RUN_MODE=build
+            export PROF_DIR="$TL_DIR"
+            mkdir -p "$TL_DIR"
+            rm -rf _site "$RUNNER_TEMP/out" "$RUNNER_TEMP/xdg"
+            export XDG_CACHE_HOME="$RUNNER_TEMP/xdg"
+            NODE_OPTIONS="--require $GITHUB_WORKSPACE/corpus/diag/timeline.cjs"
+            case "$kind" in *-prof) NODE_OPTIONS="$NODE_OPTIONS --require $GITHUB_WORKSPACE/corpus/prof.cjs" ;; esac
+            export NODE_OPTIONS
+            out="$RUNNER_TEMP/out"; case "$kind" in 11ty*) out=_site ;; esac
+            (while sleep 1; do echo "$(date +%s.%1N) imgfiles=$(find "$out" _site -path '*/img/*' -type f 2>/dev/null | sort -u | wc -l) $(head -1 /proc/stat)"; done >> "$TL_DIR/system.log") &
+            poll=$!
+            date +%s.%1N > "$TL_DIR/start.txt"
+            s=$(date +%s%N)
+            case "$kind" in
+              11ty*) npx @11ty/eleventy > "$TL_DIR/build.log" 2>&1 || echo "exit=$?" >> "$TL_DIR/build.log" ;;
+              nocheck*) BRRRTY_JS_TRACE=1 "$BIN" build --quiet --no-order-check --output "$out" > "$TL_DIR/build.log" 2>&1 || echo "exit=$?" >> "$TL_DIR/build.log" ;;
+              *) BRRRTY_JS_TRACE=1 "$BIN" build --quiet --output "$out" > "$TL_DIR/build.log" 2>&1 || echo "exit=$?" >> "$TL_DIR/build.log" ;;
+            esac
+            echo "$kind $(( ($(date +%s%N) - s) / 1000000 )) ms, $(find "$out" -type f | wc -l) files" | tee "$TL_DIR/time.txt"
+            kill $poll || true
+          done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: diag-${{ matrix.kind }}
+          name: diag-${{ matrix.copy }}
           path: ${{ runner.temp }}/tl
           retention-days: 1
