@@ -5,4 +5,4 @@ nested: *m
 ---
 in
 ---
-out [{{ meta.ex }}] {{ [meta,nested] | dump | safe }}
+out [{{ meta.ex }}]

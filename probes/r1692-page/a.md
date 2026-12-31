@@ -4,4 +4,4 @@ q: *p
 ---
 in
 ---
-out [{{ q.excerpt }}] {{ [q] | dump | safe }}
+out [{{ q.excerpt }}]

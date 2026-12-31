@@ -5,4 +5,4 @@ d: *k
 ---
 in
 ---
-out [{{ b.k }}] {{ [a,b,d] | dump | safe }}
+out [{{ b.k }}]

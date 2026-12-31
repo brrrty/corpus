@@ -4,4 +4,4 @@ b: *a
 ---
 in
 ---
-out [{{ b }}] {{ [a,b] | dump | safe }}
+out [{{ b }}]

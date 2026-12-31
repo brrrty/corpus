@@ -6,4 +6,4 @@ d: []
 ---
 in
 ---
-out [{{ b.ex }}] {{ [a,b,c,d] | dump | safe }}
+out [{{ b.ex }}]

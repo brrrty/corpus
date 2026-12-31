@@ -5,4 +5,4 @@ c: *a
 ---
 in
 ---
-out [{{ c.b.ex }}] {{ [a,c] | dump | safe }}
+out [{{ c.b.ex }}]
