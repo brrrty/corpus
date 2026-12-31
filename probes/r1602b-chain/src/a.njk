@@ -1,0 +1,8 @@
+---
+t: 1
+eleventyComputed:
+  c: "{% echo b %}"
+  b: "{% echo a %}"
+  a: "{% echo t %}"
+---
+{{ c | safe }}

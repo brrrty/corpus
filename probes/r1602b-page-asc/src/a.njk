@@ -1,0 +1,5 @@
+---
+eleventyComputed:
+  k: "{% asc %}"
+---
+{{ k }}
