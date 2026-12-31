@@ -1,0 +1,9 @@
+---
+date: 2021-03-02
+tags: t
+title: Tb
+eleventyComputed:
+  s: "{{ 'x.html' | htmlBaseUrl }}"
+  t: "{{ page.url }}{{ 'x.html' | htmlBaseUrl }}"
+---
+{{ s }} {{ t }}
