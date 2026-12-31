@@ -1,0 +1,1 @@
+module.exports = { eleventyComputed: { got: (d) => { Object.defineProperty(d.m.o, "x", { value: "new", enumerable: true, writable: true, configurable: true }); Object.assign(d.m.o, { y: "y" }); return 1; } } };

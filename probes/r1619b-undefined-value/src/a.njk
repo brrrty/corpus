@@ -1,0 +1,9 @@
+---
+m:
+  k: old
+  o:
+    x: old
+  l:
+    - x: old
+---
+{{ got }} [{{ m.k }}] [{{ m.z }}] {{ m.d.getTime() }} {{ m.f }} {% for k, v in m %}{{ k }},{% endfor %}

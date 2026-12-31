@@ -1,0 +1,12 @@
+---
+refs:
+  - author:
+      url: old
+m:
+  k: old
+  o:
+    x: old
+  l:
+    - x: old
+---
+{{ two }} {{ refs[0].author.url }} {{ m.copy[0].author.url }}
