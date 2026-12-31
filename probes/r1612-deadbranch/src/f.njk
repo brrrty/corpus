@@ -1,0 +1,1 @@
+{% set arr = [] %}{% macro m(t) %}a{% fetch 1 %}{% if t %}{{ arr.push(1) }}{% endif %}{% endmacro %}[{{ m(false) }}{{ 'q' | later }}{{ arr.length }}]

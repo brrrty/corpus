@@ -1,0 +1,1 @@
+{% set s = joiner() %}{% macro w(f) %}{{ f() }}{% endmacro %}{% macro m() %}{{ 'x' | later }}{{ w(s) }}{% endmacro %}[{{ m() }}{{ 'q' | later }}{{ s() }}]

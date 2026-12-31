@@ -1,0 +1,1 @@
+{% set arr = [] %}{% macro m() %}{{ 'x' | later }}{{ arr.splice(0, 0, 'a') }}{% endmacro %}[{{ m() }}{{ 'q' | later }}{{ arr.length }}]

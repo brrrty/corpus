@@ -1,0 +1,1 @@
+{% macro w() %}{{ caller() }}{% endmacro %}{% set y = 0 %}[{% call w() %}a{% fetch 1 %}{% set y = 1 %}{% endcall %}{{ 'q' | later }}{{ y }}]

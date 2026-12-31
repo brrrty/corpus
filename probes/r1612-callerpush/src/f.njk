@@ -1,0 +1,1 @@
+{% set arr = [] %}{% macro w() %}{{ caller() }}{% endmacro %}[{% call w() %}a{% fetch 1 %}{{ arr.push(1) }}{% endcall %}{{ 'q' | later }}{{ arr.length }}]

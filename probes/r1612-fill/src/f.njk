@@ -1,0 +1,1 @@
+{% set arr = [2, 1] %}{% macro m() %}{{ 'x' | later }}{{ arr.fill(7) }}{% endmacro %}[{{ m() }}{{ 'q' | later }}{{ arr.join() }}]

@@ -1,0 +1,1 @@
+{% set o = {list: []} %}{% macro m() %}{{ 'x' | later }}{{ o.list.push(1) }}{% endmacro %}[{{ m() }}{{ 'q' | later }}{{ o.list.length }}]

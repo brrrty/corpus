@@ -1,0 +1,1 @@
+{% macro m() %}{% fetch 1 %}{% set c = [] %}{{ c.push(1) }}{{ c.length }}{% endmacro %}[{{ m() }}{{ 'q' | later }}]
