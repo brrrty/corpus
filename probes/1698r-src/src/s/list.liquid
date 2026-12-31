@@ -1,0 +1,8 @@
+---
+pagination:
+  data: items
+  size: 1
+items: [one, two]
+permalink: /list/{{ pagination.pageNumber }}/{% include './slug' %}/index.html
+---
+{% for i in pagination.items %}{% include './rel' %} {{ i }}{% endfor %}
