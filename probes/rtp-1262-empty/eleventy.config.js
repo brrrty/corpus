@@ -1,4 +1,4 @@
 module.exports = (c) => {
-  c.addPlugin(require("@11ty/eleventy").HtmlBasePlugin, { baseHref: "" });
+  c.addPlugin(c.resolvePlugin("@11ty/eleventy/html-base-plugin"), { baseHref: "" });
   return { pathPrefix: "/blog/", dir: { input: "src" } };
 };
