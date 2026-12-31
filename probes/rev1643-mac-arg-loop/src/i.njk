@@ -1,0 +1,4 @@
+---
+eleventyExcludeFromCollections: true
+---
+{% macro card(a) %}{{ a }}{% endmacro %}{% for p in collections.post %}{{ card(p.url) }}{% endfor %}
