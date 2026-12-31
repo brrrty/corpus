@@ -1,0 +1,4 @@
+---
+date: 2030-01-01
+---
+{% for p in collections.post %}{% set q = p.data %}{% for k, v in q %}{% if k == 'm' %}{{ v.s.n }} {% endif %}{% endfor %}{% endfor %}
