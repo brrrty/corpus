@@ -1,0 +1,19 @@
+---
+pagination:
+  data: items
+  size: 1
+items: [p, q]
+eleventyComputed:
+  permalink: "/x-{% slug %}-{{ pagination.pageNumber }}/"
+  plain: "{% plain page.url %}"
+  pair: "{% pair page.url %}[b]{% endpair %}"
+  later: "{% later page.url %}"
+  filt: "{{ page.url | filt }}"
+  list: ["{% slug %}"]
+---
+plain={{ plain }}
+pair={{ pair }}
+later={{ later }}
+filt={{ filt }}
+list={{ list }}
+url={{ page.url }}
