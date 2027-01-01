@@ -32,34 +32,23 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ inputs.node }}
-      - name: Install 11ty
-        env:
-          VERSION: ${{ inputs.version }}
+      - name: Build with each LiquidJS
         run: |
-          mkdir -p "$RUNNER_TEMP/tool"
-          cd "$RUNNER_TEMP/tool"
-          npm init -y >/dev/null
-          npm install --no-audit --no-fund "@11ty/eleventy@$VERSION"
-      - name: Run probes
-        env:
-          ONLY: ${{ inputs.probe }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/out"
-          # 3.x ships cmd.cjs; older versions cmd.js.
-          CMD="$RUNNER_TEMP/tool/node_modules/@11ty/eleventy/cmd.cjs"
-          [ -f "$CMD" ] || CMD="$RUNNER_TEMP/tool/node_modules/@11ty/eleventy/cmd.js"
-          for d in probes/*/; do
-            name=$(basename "$d")
-            if [ -n "$ONLY" ] && [[ "$name" != "$ONLY"* ]]; then continue; fi
-            work="$RUNNER_TEMP/work/$name"
-            mkdir -p "$work"
-            cp -r "$d". "$work"/
-            if grep -q '"dependencies"' "$work/package.json"; then (cd "$work" && npm install --no-audit --no-fund >install.log 2>&1 || true); fi
-            (cd "$work" && node "$CMD" > build.log 2>&1; echo "exit=$?" >> build.log) || true
-            mkdir -p "$RUNNER_TEMP/out/$name"
-            (cd "$work" && cp -r _site build.log *.log "$RUNNER_TEMP/out/$name"/ 2>/dev/null) || true
-            (cd "$RUNNER_TEMP/out/$name" && find . -type f | sort > files.txt)
+          one() {
+            e=$1; l=$2; t="$RUNNER_TEMP/$e-$l"; mkdir -p "$t/tool" "$RUNNER_TEMP/out/$e-$l"
+            cp -r probes/1737-trunc "$t/site"
+            cd "$t/tool"
+            echo "{\"private\":true,\"dependencies\":{\"@11ty/eleventy\":\"$e\"},\"overrides\":{\"liquidjs\":\"$l\"}}" > package.json
+            npm install --no-audit --no-fund > npm.log 2>&1
+            find . -path '*liquidjs/package.json' -exec grep '"version"' {} + > "$RUNNER_TEMP/out/$e-$l/liquid.txt"
+            CMD="$t/tool/node_modules/@11ty/eleventy/cmd.cjs"; [ -f "$CMD" ] || CMD="${CMD%.cjs}.js"
+            cd "$t/site"; node "$CMD" > build.log 2>&1; echo "exit=$?" >> build.log
+            cp -r _site build.log "$RUNNER_TEMP/out/$e-$l/" || true
+          }
+          for p in 1.0.2:9.43.0 2.0.1:10.8.0 3.1.8:10.24.0 3.1.8:10.29.0 3.1.8:10.30.0 3.1.8:10.30.1 3.1.8:10.31.0 3.1.8:10.31.2; do
+            one "${p%:*}" "${p#*:}" &
           done
+          wait
           cat "$RUNNER_TEMP"/out/*/build.log
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

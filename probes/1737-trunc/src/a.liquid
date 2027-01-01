@@ -1,0 +1,76 @@
+---
+permalink: /a.txt
+emoji: "Sun 🌻🌻 and sea"
+spaced: " one two three four"
+exact: "one  two three"
+trailing: "one two three "
+lines: "\n one\ttwo\n\nthree "
+nbsp: "\u00a0one\u00a0two \ufeffthree"
+spaces: "  "
+empty: ""
+words: "日本 語 🌻 x"
+family: "ab 👩‍👩‍👧 cd"
+num: 1234567
+list: [one, two three, four]
+long: "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen"
+---
+00 [{{ emoji | truncate: 10 }}]
+01 [{{ emoji | truncate: 8 }}]
+02 [{{ emoji | truncate: 9 }}]
+03 [{{ emoji | truncate: 10, "…" }}]
+04 [{{ emoji | truncate: 10, "🌱" }}]
+05 [{{ emoji | truncate: 10, "" }}]
+06 [{{ emoji | truncate: 0 }}]
+07 [{{ emoji | truncate: -4 }}]
+08 [{{ emoji | truncate: 2 }}]
+09 [{{ emoji | truncate: 9.7 }}]
+10 [{{ emoji | truncate: "10" }}]
+11 [{{ emoji | truncate: nothing }}]
+12 [{{ emoji | truncate: 15 }}]
+13 [{{ emoji | truncate: 14 }}]
+14 [{{ emoji | truncate: 10 | size }}]
+15 [{{ emoji | truncate: 10 | escape }}]
+16 [{{ emoji | truncate: 10 | upcase }}]
+17 [{{ emoji | truncate: 10 | json }}]
+18 [{{ emoji | truncate: 9, "" | json }}]
+19 [{{ long | truncate }}]
+20 [{{ long | truncate: 30 | strip }}]
+21 [{{ family | truncate: 6 }}]
+22 [{{ num | truncate: 5 }}]
+23 [{{ num | truncate: 9 }}]
+24 [{{ list | truncate: 7 }}]
+25 [{{ nothing | truncate: 3 }}]
+26 [{{ empty | truncate: 3 }}]
+27 [{{ long | truncatewords }}]
+28 [{{ spaced | truncatewords: 3 }}]
+29 [{{ spaced | truncatewords: 4 }}]
+30 [{{ spaced | truncatewords: 5 }}]
+31 [{{ spaced | truncatewords: 6 }}]
+32 [{{ spaced | truncatewords: 0 }}]
+33 [{{ spaced | truncatewords: -2 }}]
+34 [{{ spaced | truncatewords: 1.5 }}]
+35 [{{ spaced | truncatewords: 0.5 }}]
+36 [{{ spaced | truncatewords: "2" }}]
+37 [{{ spaced | truncatewords: nothing }}]
+38 [{{ spaced | truncatewords: 2, "" }}]
+39 [{{ spaced | truncatewords: 2, " more" }}]
+40 [{{ exact | truncatewords: 3 }}]
+41 [{{ exact | truncatewords: 2 }}]
+42 [{{ trailing | truncatewords: 3 }}]
+43 [{{ trailing | truncatewords: 4 }}]
+44 [{{ lines | truncatewords: 2 }}]
+45 [{{ lines | truncatewords: 9 }}]
+46 [{{ nbsp | truncatewords: 2 }}]
+47 [{{ nbsp | truncatewords: 3 }}]
+48 [{{ spaces | truncatewords: 2 }}]
+49 [{{ empty | truncatewords: 2 }}]
+50 [{{ empty | truncatewords: 0 }}]
+51 [{{ nothing | truncatewords: 2 }}]
+52 [{{ num | truncatewords: 1 }}]
+53 [{{ list | truncatewords: 1 }}]
+54 [{{ words | truncatewords: 2 }}]
+55 [{{ collections.posts[0].data.title | truncate: 14 }}]
+56 [{{ collections.posts[0].content | strip_html | truncatewords: 5 }}]
+57 [{{ collections.posts[0].content | strip_html | truncatewords: 40 }}]
+58 [{{ collections.posts[0].content | strip_html | truncate: 20 }}]
+59 [{{ collections.posts[0].content | truncatewords: 4 }}]
