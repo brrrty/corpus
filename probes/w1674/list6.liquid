@@ -1,0 +1,4 @@
+---
+permalink: /items2.txt
+---
+{% assign n = collections.reads | getNextCollectionItem %}{% assign p = collections.reads | getPreviousCollectionItem %}[{{ n.name }}] [{{ p }}] [{{ collections.reads | getCollectionItemIndex }}]
