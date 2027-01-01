@@ -1,0 +1,1 @@
+part:{% assign r = l | where_exp: "i", "i.v" %}{{ r | map: "n" | join: "," }}|{{ l | find_exp: "i", "i.v" | json }}
