@@ -203,6 +203,7 @@ jobs:
               --results "$RUNNER_TEMP/result.json" \
               --time-limit "$TIME_LIMIT" --runs 1 || true
             mkdir -p "$RUNNER_TEMP/turns/$turn"
+            cp "$RUNNER_TEMP/result.json" "$RUNNER_TEMP/turns/$turn/" || true
             cp -r "$RUNNER_TEMP"/work/*/logs "$RUNNER_TEMP"/work/*/report.md "$RUNNER_TEMP/turns/$turn/" || true
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
