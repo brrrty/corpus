@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro w() %}<{{ caller() }}>{% endmacro %}[a{% switch 1 %}{% case 1 %}{% call w() %}c{% asc 1 %}{% endcall %}{% endswitch %}d]Z

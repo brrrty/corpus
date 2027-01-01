@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% for i in [1,2,3] %}{{ i | later }}{% switch i %}{% case 1 %}o{% case 2 %}t{% default %}r{% endswitch %}{% endfor %}

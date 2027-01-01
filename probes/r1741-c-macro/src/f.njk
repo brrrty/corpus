@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro n(x) %}n{{ x }}{% endmacro %}{% import 'm.njk' as k %}[a{% switch 1 %}{% case 1 %}{{ n('1') }}{{ k.m('2') }}{% endswitch %}d]Z

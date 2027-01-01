@@ -1,0 +1,4 @@
+---
+permalink: /f.xml
+---
+{% macro n() %}[a{% switch 1 %}{% case 1 %}{{ 'y' if true else ('x' | later) }}r{% endswitch %}d]Z{% endmacro %}{{ n() }}
