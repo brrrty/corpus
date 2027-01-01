@@ -1,0 +1,10 @@
+---
+date: 2021-03-01
+tags: t
+pagination:
+  data: L
+  size: 1
+L: [1,2]
+permalink: '/{{ page.fileSlug }}/{{ pagination.pageNumber }}/'
+---
+{{ collections.t | at }} {{ collections.t | arg(page) }} {{ page | same }} {% sat collections.t %}
