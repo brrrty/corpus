@@ -1,0 +1,1 @@
+<x-list :@posts="$data.collections.posts"></x-list>

@@ -1,0 +1,1 @@
+<ul><li webc:for="p of posts" @text="p.data.title"></li></ul>

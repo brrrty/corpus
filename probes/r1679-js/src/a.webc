@@ -1,0 +1,1 @@
+<script webc:type="js">collections.posts.reverse().map(p => p.data.title).join()</script>

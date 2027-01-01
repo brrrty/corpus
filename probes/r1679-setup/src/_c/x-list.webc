@@ -1,0 +1,1 @@
+<script webc:setup>const first = $data.links[0];</script><p @text="first"></p><ul><li webc:for="p of $data.collections.posts.reverse()" @text="p.data.title"></li></ul>

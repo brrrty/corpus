@@ -1,0 +1,4 @@
+---
+layout: base.webc
+---
+<p @text="$data.collections.posts[0].data.title"></p>

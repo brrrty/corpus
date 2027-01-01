@@ -1,0 +1,1 @@
+<p @text="same($data.collections.posts)"></p>

@@ -43,12 +43,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: brrrty/brrrty
-          ref: main
+          ref: fix/webc-reorder
           path: brrrty-src
           persist-credentials: false
-      - name: Log what holds it
-        working-directory: brrrty-src
-        run: python3 -I ../dbg/patch.py
       - name: Build brrrty
         working-directory: brrrty-src
         run: cargo build --release --locked -p brrrty

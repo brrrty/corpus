@@ -1,0 +1,1 @@
+<p @text="byRank($data.collections.posts).length"></p>

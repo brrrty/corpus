@@ -1,0 +1,1 @@
+<main @html="content"></main><ol><li webc:for="p of $data.collections.posts.reverse()" @text="p.data.title"></li></ol>
