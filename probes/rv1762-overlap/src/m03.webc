@@ -1,0 +1,1 @@
+<p @text="slow($data.collections.posts, 1)"></p><x-l :@list="$data.collections.posts"></x-l><u @text="$data.links.join()"></u>

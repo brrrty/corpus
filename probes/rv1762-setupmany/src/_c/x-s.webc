@@ -1,0 +1,1 @@
+<script webc:setup>const up = (s) => s.toUpperCase(); const sep = "-";</script><b webc:for="p of $data.collections.posts" @text="up(p.data.title) + sep"></b>

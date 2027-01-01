@@ -1,0 +1,1 @@
+<x-s></x-s><p @text="$data.links.join()"></p>

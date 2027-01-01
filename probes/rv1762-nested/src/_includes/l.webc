@@ -1,0 +1,3 @@
+---
+---
+<main @raw="content"></main><footer @text="titles($data.collections.posts)"></footer>

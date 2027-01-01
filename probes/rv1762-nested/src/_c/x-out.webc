@@ -1,0 +1,1 @@
+<x-in></x-in><em @text="titles($data.collections.posts)"></em>

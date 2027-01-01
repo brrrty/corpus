@@ -1,0 +1,4 @@
+---
+layout: l.webc
+---
+<x-out></x-out>
