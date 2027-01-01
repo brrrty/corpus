@@ -1,0 +1,1 @@
+{% css %}a{}{% endcss %}{% js %}x(){% endjs %}{% set v %}{% getBundle "css" %}{% endset %}{{ v }}|{{ v | length }}|{{ v | replace("css", "js") | safe }}|{{ v | up }}|{{ v | escape }}|{% wrap %}{% getBundle "js" %}{% endwrap %}|{{ v | urlencode }}|{{ v | slugify }}
