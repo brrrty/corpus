@@ -23,7 +23,7 @@ d=r'''function dbgPath(w, of) {
   const q = [0];
   for (let k = 0; k < q.length && !from.has(target); k++) {
     const i = q[k];
-    if (i === mark) continue;
+    if (i === mark || nodeName(i).includes("(Stack roots)")) continue;
     for (let x = first[i]; x < first[i + 1]; x += ef) {
       const t = etypes[h.edges[x]];
       const to = h.edges[x + 2] / nf;
