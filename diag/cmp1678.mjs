@@ -20,10 +20,4 @@ for (const r of b.filter((r) => r.type === 'css')) {
 console.log('=== 11ty records with content');
 for (const r of a.filter((r) => r.content.length)) console.log('11TY', key(r), r.content.length, JSON.stringify(r.content.slice(0, 80)));
 console.log('11ty total', a.length, 'css', a.filter((r) => r.type === 'css').length, 'brrrty total', b.length);
-const h = fs.readFileSync('_site/disclaimer/index.html', 'utf8');
-for (const m of h.matchAll(/<(style)[^>]*>([\s\S]*?)<\/style>/g)) console.log('11TY-HTML style', m[2].length, JSON.stringify(m[2].slice(0, 600)));
-const br = b.find((r) => r.url === '/disclaimer/' && r.content.length);
-console.log('BRRRTY-disclaimer', JSON.stringify(br?.content));
-for (const p of ['@11ty/eleventy-plugin-webc', '@11ty/eleventy-plugin-bundle', '@11ty/eleventy-plugin-webc/node_modules/@11ty/eleventy-plugin-bundle']) {
-  try { console.log(p, JSON.parse(fs.readFileSync(`node_modules/${p}/package.json`)).version); } catch { console.log(p, 'absent'); }
-}
+for (const [n, l] of [['11TY', a], ['BRRRTY', b]]) l.forEach((r, i) => { if (r.url === '/disclaimer/' && r.type === 'css') console.log('DISC', n, i, r.content.length, JSON.stringify(r.content)); });
