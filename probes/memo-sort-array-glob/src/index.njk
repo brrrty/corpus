@@ -1,5 +1,0 @@
----
-permalink: /out.txt
----
-{% for p in collections.uniq %}{{ p.page.inputPath }} {{ p.date | dateToRfc3339 if false else p.date.toISOString() }}
-{% endfor %}

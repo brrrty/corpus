@@ -1,7 +1,0 @@
----
-tags: post
-zero: 0
----
-{{ "/l/" | locale_url: 0 }} {{ "/l/" | locale_url: zero }} {{ "/l/" | locale_url: 1 }} {{ "/l/" | locale_url: "" }}
-{{ zero | locale_links | json }}
-{% assign p = page | locale_page: 0 %}{{ p.url }} {% assign i = collections.post | getCollectionItem: page, 0 %}{{ i.url }}

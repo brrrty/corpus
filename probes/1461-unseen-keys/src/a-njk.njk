@@ -1,7 +1,0 @@
-[{{ h.o | dump | safe }}|{{ h.o }}|{% for k, v in h.o %}{{ k }},{% endfor %}|{{ h.o.hid }}|{{ h.o["in"].hid }}|{{ h.o.s }}|{{ h.o["Symbol(r)"] }}]
-[{{ h.list | dump | safe }}|{{ h.list }}|{{ h.list | length }}|{% for x in h.list %}{{ x }},{% endfor %}|{% for k, v in h.list[0] %}{{ k }},{% endfor %}|{{ h.list.s }}|{{ h.list[0].s }}|{{ h.list[0].b.r }}]
-[{{ h.stats | dump | safe }}|{% for k, v in h.stats %}{{ k }},{% endfor %}|{{ h.stats.meta }}|{{ h.stats.meta.src }}]
-{{ "a-njk" | mark }}{{ "a-njk" | hide }}
-[{{ h.o | dump | safe }}|{{ h.o }}|{% for k, v in h.o %}{{ k }},{% endfor %}|{{ h.o.hid }}|{{ h.o["in"].hid }}|{{ h.o.s }}|{{ h.o["Symbol(r)"] }}]
-[{{ h.list | dump | safe }}|{{ h.list }}|{{ h.list | length }}|{% for x in h.list %}{{ x }},{% endfor %}|{% for k, v in h.list[0] %}{{ k }},{% endfor %}|{{ h.list.s }}|{{ h.list[0].s }}|{{ h.list[0].b.r }}]
-[{{ h.stats | dump | safe }}|{% for k, v in h.stats %}{{ k }},{% endfor %}|{{ h.stats.meta }}|{{ h.stats.meta.src }}]

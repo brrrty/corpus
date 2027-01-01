@@ -1,8 +1,0 @@
-{% set h = collections.hidden[0] %}content={{ h.templateContent | safe }}
-str={{ "false" | locale_links | j | safe }}
-safe={{ "/es/hidden/" | safe | locale_links | j | safe }}
-arr={{ ["/es/hidden/"] | locale_links | j | safe }}
-all={{ ["false"] | locale_links | j | safe }}
-num={{ 5 | locale_links | j | safe }}
-fr={{ h.page | locale_page("fr") | j | safe }}
-de={{ (h.page | locale_page("de")).url | j | safe }}

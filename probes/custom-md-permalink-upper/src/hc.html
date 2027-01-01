@@ -1,5 +1,0 @@
----
-eleventyComputed:
-  title: plain
----
-body

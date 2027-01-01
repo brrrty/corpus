@@ -1,2 +1,0 @@
-<i @text="locale_url('/about/')"></i>
-<i @text="webc.helpers.htmlBaseUrl('x', 'https://x.org/')"></i>

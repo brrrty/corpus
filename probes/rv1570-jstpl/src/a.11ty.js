@@ -1,1 +1,0 @@
-module.exports=class{render(d){const x=String(d.h.o.own);d.h.set("a");return x+"|"+String(d.h.o.own)+"|"+String(d.h.o[Symbol.for("s")])+"|"+Reflect.ownKeys(d.h.o).map(String)}}
