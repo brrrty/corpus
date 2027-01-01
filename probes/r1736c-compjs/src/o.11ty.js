@@ -1,0 +1,1 @@
+module.exports = { data: { date: '2024-01-01', permalink: '/o.txt', eleventyComputed: { t: (d) => d.collections.byUrl && d.collections.byUrl['/c/'] && d.collections.byUrl['/c/'].data.title } }, render: (d) => String(d.t) + Object.keys(d.collections.post[0]).filter((k) => k[0] === '/').length };
