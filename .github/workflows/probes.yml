@@ -64,5 +64,3 @@ jobs:
               diff -r "$RUNNER_TEMP/work/eleventy/$name.site$pass" "$RUNNER_TEMP/work/brrrty/$name.site$pass" && echo "RESULT $name pass $pass SAME" || echo "RESULT $name pass $pass DIFFERENT"
             done
           done
-            diff -r "$RUNNER_TEMP/work/eleventy/$name/_site" "$RUNNER_TEMP/work/brrrty/$name/_site" && echo "SAME _site" || echo "DIFFERENT _site"
-          done
