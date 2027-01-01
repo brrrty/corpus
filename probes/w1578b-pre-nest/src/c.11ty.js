@@ -1,0 +1,1 @@
+module.exports = (d) => `${typeof d.other}${d.in.held === d.other}${d.other === d.store}`;

@@ -1,0 +1,1 @@
+module.exports = (c) => ({ copy: { ...c }, mine: 1 });

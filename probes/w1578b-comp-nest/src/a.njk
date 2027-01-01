@@ -1,0 +1,4 @@
+---js
+{ title: 'T', eleventyComputed: { meta: (d) => ({ ...d, page: undefined, collections: undefined }), up: (d) => d.meta.title + '!' } }
+---
+{{ title }}{{ meta.title }}{{ up }}

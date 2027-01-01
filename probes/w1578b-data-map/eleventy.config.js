@@ -1,0 +1,5 @@
+module.exports = function (c) {
+  c.addGlobalData("store", () => new Map([["a", new Set([1])]]));
+  
+  return { dir: { input: "src" } };
+};

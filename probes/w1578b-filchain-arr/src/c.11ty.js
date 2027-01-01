@@ -1,0 +1,1 @@
+module.exports = function (d) { return this.titles(this.cards(d.collections.post)); };
