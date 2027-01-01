@@ -8,5 +8,7 @@ module.exports = function (c) {
   c.addTemplate("overmd.x", "---\ntitle: t\n---\n**b**", { templateEngineOverride: "md" });
   c.addTemplate("empty.x", "", {});
   c.addTemplate("tagged.x", "---\ntags: [nope]\n---\n", { tags: ["yes"] });
+  c.addTemplate("syn.x", "s", { layout: "s.njk" });
+  c.addTemplate("synover.x", "s", { layout: "s.njk", templateEngineOverride: "njk" });
   return { templateFormats: ["md", "njk"], dir: { input: "src" } };
 };
