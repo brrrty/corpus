@@ -1,0 +1,1 @@
+{% set a = [1] %}{% set o = [a, a] %}{{ o | len | safe }} {% set x = a.push(2) %}{{ o | len | safe }} {% set y = o.push(a) %}{% set x = a.push(3) %}{{ 1 | len | safe }}

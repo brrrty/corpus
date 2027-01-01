@@ -1,0 +1,1 @@
+{% set o = { l: [1], m: { n: [5] } } %}{{ o | len | safe }} {% set x = o.l.push(2) %}{% set y = o.m.n.push(6) %}{{ o | len | safe }}

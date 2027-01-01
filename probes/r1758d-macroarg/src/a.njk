@@ -1,0 +1,1 @@
+{% macro m(l) %}{{ l | len | safe }}{% endmacro %}{% set a = [1] %}{{ m(a) }} {% set x = a.push(2) %}{{ m([3]) }}

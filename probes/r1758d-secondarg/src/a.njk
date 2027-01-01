@@ -1,0 +1,1 @@
+{% set a = [1] %}{{ 1 | k(a) }} {% set x = a.push(2) %}{{ 1 | k(a) }} {% set x = a.reverse() %}{{ 1 | k }} {% set x = a.shift() %}{{ 1 | k }} {% set x = a.splice(0, 1, 8, 9) %}{{ 1 | k }}

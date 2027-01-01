@@ -1,0 +1,1 @@
+{% set a = [[1], [2]] %}{% for l in a %}{{ l | len | safe }}{% set _ = l.push(9) %}{{ l | len | safe }} {% endfor %}
