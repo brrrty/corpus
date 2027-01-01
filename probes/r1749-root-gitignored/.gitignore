@@ -1,0 +1,3 @@
+functions/f/**
+!functions/f/index.js
+node_modules

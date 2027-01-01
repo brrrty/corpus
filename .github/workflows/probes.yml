@@ -49,12 +49,20 @@ jobs:
               cp -r "$d". "$work"/
               cp -r "$RUNNER_TEMP/tool/node_modules" "$work"/node_modules
               echo "===== $name $VERSION $tool"
-              if [ "$tool" = eleventy ]; then
-                (cd "$work" && node node_modules/@11ty/eleventy/cmd.js 2>&1; echo "exit=$?")
-              else
-                (cd "$work" && "$RUNNER_TEMP/bin/brrrty" build --js-config node 2>&1; echo "exit=$?")
-              fi
-              (cd "$work" && find _site functions netlify.toml -type f 2>/dev/null | sort)
+              for pass in 1 2; do
+                echo "--- pass $pass"
+                if [ "$tool" = eleventy ]; then
+                  (cd "$work" && timeout 60 node node_modules/@11ty/eleventy/cmd.js 2>&1 | tail -40; echo "exit=${PIPESTATUS[0]}")
+                else
+                  (cd "$work" && timeout 60 "$RUNNER_TEMP/bin/brrrty" build --js-config node 2>&1 | tail -40; echo "exit=${PIPESTATUS[0]}")
+                fi
+                rm -rf "$work.site$pass"; cp -r "$work/_site" "$work.site$pass"
+              done
+              (cd "$work" && find _site functions netlify.toml -type f 2>/dev/null | sort | head -60)
             done
+            for pass in 1 2; do
+              diff -r "$RUNNER_TEMP/work/eleventy/$name.site$pass" "$RUNNER_TEMP/work/brrrty/$name.site$pass" && echo "RESULT $name pass $pass SAME" || echo "RESULT $name pass $pass DIFFERENT"
+            done
+          done
             diff -r "$RUNNER_TEMP/work/eleventy/$name/_site" "$RUNNER_TEMP/work/brrrty/$name/_site" && echo "SAME _site" || echo "DIFFERENT _site"
           done
