@@ -1,0 +1,1 @@
+module.exports = (d) => d.collections.m.map(i => i.title).join();

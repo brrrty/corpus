@@ -1,0 +1,1 @@
+module.exports = function (d) { return this.slug(Object.assign({}, d, { title: "A B" }).title); };
