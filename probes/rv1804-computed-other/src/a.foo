@@ -1,0 +1,6 @@
+---
+pagination: { data: xs, size: 1 }
+xs: [1, 2, 3]
+eleventyComputed: { t: "x" }
+---
+a{}
