@@ -1,0 +1,8 @@
+---
+pagination:
+  data: nums
+  size: 1
+nums: [1,2,3]
+permalink: 'a{{ pagination.pageNumber }}.html'
+---
+reverse

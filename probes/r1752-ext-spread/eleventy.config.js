@@ -1,0 +1,8 @@
+let keep=null;
+const hold=(p,i,l)=>{keep=l;return p.data.rank!==5};
+const cmp=(a,b)=>a.data.rank-b.data.rank;
+module.exports=function(c){
+  c.addCollection("posts",function(api){return [...api.getFilteredByTag("post")].sort((a,b)=>a.data.rank-b.data.rank)});c.addTemplateFormats("rev");
+  c.addExtension("rev",{outputFileExtension:"html",compile:(text)=>(data)=>{const l=data.collections.posts;if(text.startsWith("reverse"))l.reverse();if(text.startsWith("sort"))l.sort((a,b)=>b.data.rank-a.data.rank);return l.map(p=>p.data.title).join()}});
+  return {dir:{input:"src"}};
+};
