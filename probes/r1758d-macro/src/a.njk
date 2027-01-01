@@ -1,0 +1,5 @@
+---
+tags: [p, q]
+eleventyExcludeFromCollections: false
+---
+{% macro m() %}m{% endmacro %}{% set a = ['x'] %}{{ a | first }}{% set x = a.push(m) %}{{ 1 | plain }}{{ 1 | count }}

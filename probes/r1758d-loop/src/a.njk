@@ -1,0 +1,5 @@
+---
+tags: [p, q]
+eleventyExcludeFromCollections: false
+---
+{% for x in [1, 2, 3] %}{% set o = { x: x } %}{{ o | seen }}{{ [x] | seen }}{{ loop | seen }} {% endfor %}

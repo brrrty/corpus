@@ -1,0 +1,5 @@
+---
+tags: [p, q]
+eleventyExcludeFromCollections: false
+---
+{% set a = [1, null, [2], { b: [3] }] %}{{ a | isarr }} {{ a[3] | isarr }} {{ a | keys }} {{ { z: 1, a: [1], '2': [2], '1': 3 } | keys }}

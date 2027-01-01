@@ -1,0 +1,5 @@
+---
+tags: [p, q]
+eleventyExcludeFromCollections: false
+---
+{% set a = [1] %}{% for i in [1, 2] %}{{ a | memo }}{{ i | memo }}{{ 'q' | memo }} {% endfor %}

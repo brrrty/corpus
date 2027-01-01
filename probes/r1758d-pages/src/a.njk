@@ -1,0 +1,6 @@
+---
+pagination: { data: d, size: 1 }
+d: [1, 2, 3, 4]
+permalink: '/{{ pagination.pageNumber }}{{ 1 | count }}{{ 1 | count }}/'
+---
+{% set a = [pagination.pageNumber] %}{{ a | first }}{% set x = a.push(7) %}{{ 1 | first }}{{ 1 | count }}

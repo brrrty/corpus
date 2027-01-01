@@ -1,0 +1,5 @@
+---
+tags: [p, q]
+eleventyExcludeFromCollections: false
+---
+{% for x in [1, 2, 3] %}{{ { x: x } | addto }} {% endfor %}{% set l = [] %}{% for x in [1, 2] %}{% set y = l.push({ v: [x] }) %}{{ l | addto }} {% endfor %}

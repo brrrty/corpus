@@ -1,0 +1,5 @@
+---
+tags: [p, q]
+eleventyExcludeFromCollections: false
+---
+{% set css = [] %}{% for c in ['x', 'y'] %}{% set z = css.push(c) %}{% endfor %}{{ css | first }}{{ css | seen }}{% for c in ['z', 'w'] %}{% set z = css.push(c) %}{% endfor %}{{ css | seen }}{{ 1 | first }}

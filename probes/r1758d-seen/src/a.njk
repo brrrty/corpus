@@ -1,0 +1,5 @@
+---
+tags: [p, q]
+eleventyExcludeFromCollections: false
+---
+{% set a = [1] %}{% set b = [1] %}{{ a | seen }} {{ b | seen }} {{ a | seen }} {{ [1] | seen }} {{ [1] | seen }}

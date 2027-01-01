@@ -1,0 +1,24 @@
+module.exports = function (c) {
+  c.addFilter("first", function (v) { this.first = this.first || v; return JSON.stringify(this.first); });
+  c.addFilter("count", function () { this.n = (this.n || 0) + 1; return this.n; });
+  c.addFilter("len", function (v) { return v.length; });
+  c.addFilter("plain", function (v) { return "p" + v; });
+  c.addFilter("sc", function () { this.v = this.v || this.ctx; return String(this.v.who); });
+  c.addFilter("uses", function (v) { this.k = this.k || {}; return this.k[v] = (this.k[v] || 0) + 1; });
+  c.addFilter("seen", function (v) { this.s = this.s || new Set(); const h = this.s.has(v); this.s.add(v); return String(h); });
+  c.addFilter("addto", function (v) { this.all = this.all || []; this.all.push(v); return JSON.stringify(this.all); });
+  c.addFilter("sorted", function (v) { this.q = 1; return [...v].sort().join("-"); });
+  c.addFilter("sortin", function (v) { this.q = 1; return v.sort().join("-"); });
+  c.addFilter("mutate", function (v) { this.q = 1; v.push(9); return v.length; });
+  c.addFilter("mk", function (v) { this.l = this.l || [v]; return this.l; });
+  c.addFilter("memo", function (v) { this.m = this.m || new Map(); if (!this.m.has(v)) this.m.set(v, this.m.size); return this.m.get(v); });
+  c.addFilter("keys", function (v) { this.q = 1; return Object.keys(v).join() + JSON.stringify(v); });
+  c.addFilter("isarr", function (v) { this.q = 1; return [Array.isArray(v), Object.prototype.toString.call(v), v.constructor === Object, v instanceof Array].join(); });
+  c.addFilter("own", function (v) { this.o = this.o || { ...v }; return JSON.stringify(this.o); });
+  c.addFilter("slug", function (v) { this.q = 1; return v.map((x) => (x && x.toString ? x.toString() : typeof x)).join("/"); });
+  c.addFilter("throws", function (v) { this.q = (this.q || 0) + 1; return this.q; });
+  c.addFilter("opts", function (v, o) { this.o = Object.assign(this.o || {}, o); return Object.keys(this.o).sort().join(); });
+  c.addFilter("curl", function (c) { this.q = 1; return c.map((p) => p.url).join(); });
+  c.addFilter("pagelast", function (p) { const r = this.lp === p; this.lp = p; return String(r); });
+  return { markdownTemplateEngine: "njk", dir: { input: "src" } };
+};

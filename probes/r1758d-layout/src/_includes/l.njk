@@ -1,0 +1,1 @@
+<nav>{% set items = [] %}{% for p in collections.p %}{% set x = items.push(p.url) %}{% endfor %}{{ items | first | safe }}{{ 1 | count }}{{ 1 | count }}</nav>{% set x = items.push(page.url) %}{{ 1 | first | safe }}{{ content | safe }}{{ 1 | count }}

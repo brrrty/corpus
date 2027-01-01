@@ -1,0 +1,5 @@
+---
+tags: [p, q]
+eleventyExcludeFromCollections: false
+---
+{% set a = [1] %}{{ a | len }}{{ a | count }}{% set x = a.push(a) %}{{ 1 | count }}

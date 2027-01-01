@@ -1,0 +1,5 @@
+---
+tags: [p, q]
+eleventyExcludeFromCollections: false
+---
+{% set o = { a: 1 } %}{{ o | own | safe }} {% set o = { b: 1 } %}{{ o | own | safe }}
