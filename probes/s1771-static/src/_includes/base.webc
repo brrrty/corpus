@@ -1,0 +1,1 @@
+<body><b @text="shout(title)"></b><i @text="page.url"></i><main @raw="content" webc:nokeep></main><x-foot></x-foot></body>

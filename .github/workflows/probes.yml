@@ -48,7 +48,12 @@ jobs:
           persist-credentials: false
       - name: Build brrrty
         working-directory: brrrty-src
-        run: cargo build --release --locked -p brrrty
+        run: |
+          cargo build --release --locked -p brrrty
+          cp target/release/brrrty "$RUNNER_TEMP/brrrty-pr"
+          git fetch -q --depth 1 origin main && git checkout -q FETCH_HEAD
+          cargo build --release --locked -p brrrty
+          cp target/release/brrrty "$RUNNER_TEMP/brrrty-main"
       - name: Run probes
         env:
           ONLY: ${{ inputs.probe }}
@@ -67,7 +72,9 @@ jobs:
             (cd "$work" && node "$CMD" > build.log 2>&1; echo "exit=$?" >> build.log) || true
             mkdir -p "$RUNNER_TEMP/out/$name"
             printf 'config.set_js_config("node");\n' > "$work/brrrty.config.rhai"
-            (cd "$work" && "$GITHUB_WORKSPACE/brrrty-src/target/release/brrrty" build --output "$RUNNER_TEMP/out/$name/brrrty" > brrrty.log 2>&1; echo "exit=$?" >> brrrty.log) || true
+            for v in pr main; do
+              (cd "$work" && "$RUNNER_TEMP/brrrty-$v" build --output "$RUNNER_TEMP/out/$name/$v" > "$v.log" 2>&1; echo "exit=$?" >> "$v.log") || true
+            done
             (cd "$work" && cp -r _site build.log *.log "$RUNNER_TEMP/out/$name"/ 2>/dev/null) || true
             (cd "$RUNNER_TEMP/out/$name" && find . -type f | sort > files.txt)
           done
