@@ -1,0 +1,4 @@
+---
+permalink: /e.html
+---
+{% set d = collections.reads or [] %}{{ d.total }}{% for x in d %}{{ x.name }}{% endfor %} {% set t = collections.reads if true else [] %}{{ t.length }}

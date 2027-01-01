@@ -1,0 +1,4 @@
+---
+permalink: /e.html
+---
+{{ collections.reads.want | map: 'name' | join: ',' }} {% assign s = collections.reads.started | where: 'name', 'b' %}{{ s.size }}

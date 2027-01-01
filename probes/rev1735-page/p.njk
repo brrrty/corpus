@@ -1,0 +1,8 @@
+---
+pagination:
+  data: collections.reads
+  size: 1
+  alias: it
+permalink: /p/{{ it.name }}/
+---
+{{ it.name }} {{ pagination.pages.length }} {{ pagination.href.next }} {{ it.post.templateContent | safe }}
