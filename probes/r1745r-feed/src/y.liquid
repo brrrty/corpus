@@ -1,0 +1,4 @@
+---
+permalink: /feed2.xml
+---
+{% for p in collections.t %}{{ p.url }} {{ p.content }}{% endfor %}{{ 'q' | count }}

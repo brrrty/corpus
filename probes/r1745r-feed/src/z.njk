@@ -1,0 +1,4 @@
+---
+permalink: /feed.xml
+---
+{% for p in collections.t %}{{ p.url }} {{ p.page.url }} {{ p.templateContent | safe }}{% endfor %}
