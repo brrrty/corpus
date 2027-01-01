@@ -1,0 +1,4 @@
+---js
+{ eleventyComputed: { t: (d) => { const { store } = d; return d.page.url + (store ? 1 : 0); } } }
+---
+{{ t }}
