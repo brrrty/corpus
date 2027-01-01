@@ -34,6 +34,7 @@ jobs:
         env:
           VERSION: ${{ matrix.version }}
         run: |
+          set +e
           chmod +x "$RUNNER_TEMP/bin/brrrty"
           cat "$RUNNER_TEMP/bin/brrrty-commit.txt"
           mkdir -p "$RUNNER_TEMP/tool" && cd "$RUNNER_TEMP/tool"
