@@ -3,6 +3,6 @@ pagination:
   data: links
   size: 1
   alias: l
-permalink: /g/{{ l }}/
+permalink: "'/g/' + l + '/'"
 ---
 <p @text="$data.l"></p><ol><li webc:for="p of $data.collections.posts.reverse()" @text="p.data.title"></li></ol>
