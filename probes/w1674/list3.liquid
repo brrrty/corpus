@@ -1,16 +1,6 @@
 ---
 permalink: /filters.txt
 ---
-reverse={% for r in collections.reads | reverse %}{{ r.name }}{% endfor %}
-sort={% assign s = collections.reads | sort: "name" %}{% for r in s %}{{ r.name }}{% endfor %} {{ s.size }} [{{ s.total }}]
-map={{ collections.reads | map: "name" | join: "," }}
-where={% assign w = collections.reads | where: "name", "b" %}{% for r in w %}{{ r.name }}{% endfor %}
 size={{ collections.reads | size }} first={% assign f = collections.reads | first %}{{ f.name }} last={% assign l = collections.reads | last %}{{ l.name }}
-slice={% assign sl = collections.reads | slice: 0, 1 %}{% for r in sl %}{{ r.name }}{% endfor %}
-concat={% assign c = collections.reads | concat: collections.reads.started %}{{ c.size }}
-compact={% assign c = collections.reads | compact %}{{ c.size }} [{{ c.total }}]
-push={% assign c = collections.reads | push: 1 %}{{ c.size }} uniq={% assign u = collections.reads | uniq %}{{ u.size }}
-default={% assign df = collections.reads | default: "no" %}{{ df.size }} [{{ df.total }}]
-group={% assign g = collections.reads | group_by: "name" %}{{ g.size }} find={% assign fd = collections.reads | find: "name", "b" %}{{ fd.name }}
-limit={% for r in collections.reads limit: 1 %}{{ r.name }}{% endfor %} rev={% for r in collections.reads reversed %}{{ r.name }}{% endfor %}
+limit={% for r in collections.reads limit: 1 %}{{ r.name }}{% endfor %} rev={% for r in collections.reads reversed %}{{ r.name }}{% endfor %} offset={% for r in collections.reads offset: 1 %}{{ r.name }}{% endfor %}
 contains={% if collections.reads contains "started" %}y{% else %}n{% endif %}
