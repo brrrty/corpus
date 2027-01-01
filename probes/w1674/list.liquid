@@ -1,0 +1,10 @@
+---
+permalink: /liquid.txt
+---
+size={{ collections.reads.size }} length={{ collections.reads.length }} total={{ collections.reads.total }}
+loop={% for r in collections.reads %}{{ r.name }}{{ forloop.index }}/{{ forloop.length }},{% endfor %}
+started={{ collections.reads.started.size }}:{% for r in collections.reads.started %}{{ r.name }}{{ r.posts[0].content | strip }}{% endfor %}
+want={% for r in collections.reads.want %}{{ r.name }}{% endfor %}
+zero={{ collections.reads[0].name }} neg={{ collections.reads[-1].name }} first={{ collections.reads.first.name }} last={{ collections.reads.last.name }}
+none={{ collections.reads.none.size }} missing=[{{ collections.reads.nothing }}]
+if={% if collections.reads %}y{% endif %} empty={% if collections.reads == empty %}y{% else %}n{% endif %}

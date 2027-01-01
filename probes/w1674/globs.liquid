@@ -1,0 +1,9 @@
+---
+permalink: /globs.txt
+---
+{% for n in collections.one %}one {{ n.inputPath }};{% endfor %}
+{% for n in collections.mid %}mid {{ n.inputPath }};{% endfor %}
+{% for n in collections.mixed %}mixed {{ n.inputPath }};{% endfor %}
+{% for n in collections.star %}star {{ n.inputPath }};{% endfor %}
+{% for n in collections.after %}after {{ n.inputPath }};{% endfor %}
+{% for n in collections.upper %}upper {{ n.inputPath }};{% endfor %}

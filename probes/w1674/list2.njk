@@ -1,0 +1,10 @@
+---
+permalink: /njk.txt
+---
+length={{ collections.reads.length }} filter={{ collections.reads | length }} total={{ collections.reads.total }}
+loop={% for r in collections.reads %}{{ r.name }}{{ loop.index }}/{{ loop.length }},{% endfor %}
+started={{ collections.reads.started.length }}:{% for r in collections.reads.started %}{{ r.name }}{{ r.posts[0].content | trim | safe }}{% endfor %}
+want={% for r in collections.reads.want %}{{ r.name }}{% endfor %}
+zero={{ collections.reads[0].name }} first={{ (collections.reads | first).name }} last={{ (collections.reads | last).name }}
+missing=[{{ collections.reads.nothing }}]
+if={% if collections.reads %}y{% endif %} in={% if "started" in collections.reads %}y{% endif %}
