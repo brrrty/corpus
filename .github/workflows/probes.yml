@@ -1,68 +1,59 @@
 name: Probes
 
-# Runs real 11ty on tiny original fixtures in probes/ and uploads what it
-# wrote, so Brrrty's tickets can be settled against 11ty's real behaviour.
-# The fixtures are ours; 11ty is installed from npm here only. Read-only
-# contents, no secrets, no caches. Readers treat the artifact as untrusted data.
-
+# Branch copy for the review of brrrty/brrrty#1749: our own fixtures, built with real 11ty and
+# with the pull request's Brrrty (the `bin` artifact of a corpus run).
 on:
   workflow_dispatch:
-    inputs:
-      version:
-        description: "@11ty/eleventy version"
-        default: 3.1.8
-      node:
-        description: "Node major"
-        default: "22"
-      probe:
-        description: Only directories under probes/ that start with this; empty runs all
-        default: ""
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ["1.0.2", "2.0.1"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: ${{ inputs.node }}
-      - name: Install 11ty
-        env:
-          VERSION: ${{ inputs.version }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/tool"
-          cd "$RUNNER_TEMP/tool"
-          npm init -y >/dev/null
-          npm install --no-audit --no-fund "@11ty/eleventy@$VERSION"
-      - name: Run probes
-        env:
-          ONLY: ${{ inputs.probe }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/out"
-          # 3.x ships cmd.cjs; older versions cmd.js.
-          CMD="$RUNNER_TEMP/tool/node_modules/@11ty/eleventy/cmd.cjs"
-          [ -f "$CMD" ] || CMD="$RUNNER_TEMP/tool/node_modules/@11ty/eleventy/cmd.js"
-          for d in probes/*/; do
-            name=$(basename "$d")
-            if [ -n "$ONLY" ] && [[ "$name" != "$ONLY"* ]]; then continue; fi
-            work="$RUNNER_TEMP/work/$name"
-            mkdir -p "$work"
-            cp -r "$d". "$work"/
-            if grep -q '"dependencies"' "$work/package.json"; then (cd "$work" && npm install --no-audit --no-fund >install.log 2>&1 || true); fi
-            (cd "$work" && node "$CMD" > build.log 2>&1; echo "exit=$?" >> build.log) || true
-            mkdir -p "$RUNNER_TEMP/out/$name"
-            (cd "$work" && cp -r _site build.log *.log "$RUNNER_TEMP/out/$name"/ 2>/dev/null) || true
-            (cd "$RUNNER_TEMP/out/$name" && find . -type f | sort > files.txt)
-          done
-          cat "$RUNNER_TEMP"/out/*/build.log
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+          node-version: "22"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: probes
-          path: ${{ runner.temp }}/out
-          retention-days: 7
+          name: bin
+          path: ${{ runner.temp }}/bin
+          run-id: 53108002026
+          github-token: ${{ github.token }}
+      - name: Build each probe both ways
+        env:
+          VERSION: ${{ matrix.version }}
+        run: |
+          chmod +x "$RUNNER_TEMP/bin/brrrty"
+          cat "$RUNNER_TEMP/bin/brrrty-commit.txt"
+          mkdir -p "$RUNNER_TEMP/tool" && cd "$RUNNER_TEMP/tool"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund "@11ty/eleventy@$VERSION" >/dev/null 2>&1
+          cd "$GITHUB_WORKSPACE"
+          for d in probes/r1749-*/; do
+            name=$(basename "$d")
+            for tool in eleventy brrrty; do
+              work="$RUNNER_TEMP/work/$tool/$name"
+              mkdir -p "$work"
+              cp -r "$d". "$work"/
+              cp -r "$RUNNER_TEMP/tool/node_modules" "$work"/node_modules
+              echo "===== $name $VERSION $tool"
+              if [ "$tool" = eleventy ]; then
+                (cd "$work" && node node_modules/@11ty/eleventy/cmd.js 2>&1; echo "exit=$?")
+              else
+                (cd "$work" && "$RUNNER_TEMP/bin/brrrty" build --js-config node 2>&1; echo "exit=$?")
+              fi
+              (cd "$work" && find _site functions netlify.toml -type f 2>/dev/null | sort)
+            done
+            diff -r "$RUNNER_TEMP/work/eleventy/$name/_site" "$RUNNER_TEMP/work/brrrty/$name/_site" && echo "SAME _site" || echo "DIFFERENT _site"
+          done
