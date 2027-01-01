@@ -43,25 +43,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: brrrty/brrrty
-          ref: fix/collection-chain-gives-new-list
+          ref: main
           path: brrrty-src
           persist-credentials: false
-      - name: Log what is held
+      - name: Log what holds it
         working-directory: brrrty-src
-        run: |
-          python3 - <<'P'
-          p='crates/brrrty-node/src/worker/main.mjs'; s=open(p).read()
-          d="""const dbgHeld=(w,of)=>{try{process.stderr.write('HELD '+w+' '+(Array.isArray(of)?'list('+of.length+') ':'object ')+Object.keys(of).slice(0,8).join()+' id='+idOf.get(of)+(w==='late'?String(new Error().stack).split('\\n').slice(2,9).join(' <- '):'')+'\\n')}catch(e){process.stderr.write('HELD? '+e+'\\n')}};
-          """
-          a='  return held[0];\n}'
-          assert a in s
-          s=s.replace(a,"  for (const h of held) dbgHeld('gc',h.of);\n"+a,1)
-          b='    if (reachesList(of)) keepsList(of);'
-          assert b in s
-          s=s.replace(b,"    if (reachesList(of)) { dbgHeld('late',of); keepsList(of); }",1)
-          s=s.replace('function stillHeld(given) {',d+'function stillHeld(given) {',1)
-          open(p,'w').write(s)
-          P
+        run: python3 -I ../dbg/patch.py
       - name: Build brrrty
         working-directory: brrrty-src
         run: cargo build --release --locked -p brrrty
