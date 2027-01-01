@@ -1,0 +1,1 @@
+module.exports = { eleventyComputed: { label: (d) => d.title + d.collections.m.length } };

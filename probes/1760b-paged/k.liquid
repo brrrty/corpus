@@ -1,0 +1,10 @@
+---
+tags: m
+list: [a, b]
+pagination:
+  data: list
+  size: 1
+  addAllPagesToCollections: true
+permalink: "/k{{ pagination.pageNumber }}/"
+---
+{% if pagination.pageNumber == 1 %}{% increment icon %}{% endif %}

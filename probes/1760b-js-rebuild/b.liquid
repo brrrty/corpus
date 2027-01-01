@@ -1,0 +1,1 @@
+{% assign s = collections.m | byOrder %}{% for i in s %}[{{ i.data.title }}{{ i.templateContent }}]{% endfor %}{{ collections.m | featured }}
