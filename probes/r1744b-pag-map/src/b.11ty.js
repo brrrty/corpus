@@ -1,0 +1,1 @@
+module.exports = { data: { pagination: { data: "items", size: 1, alias: "it" }, items: ["a","b"], permalink: (d) => "/b/" + ({...d}).it + "/" }, render: ({ it, ...r }) => it + r.pagination.pageNumber };

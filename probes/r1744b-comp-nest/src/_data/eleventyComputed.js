@@ -1,0 +1,1 @@
+module.exports = { c1: (d) => { const { title, ...r } = d; return "c" + title; }, c2: (d) => ({ ...d }).page.url, c3: (d) => d.store ? "has" : "no", nest: { q: (d) => typeof d.store } };

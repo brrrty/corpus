@@ -1,0 +1,1 @@
+module.exports = ({ n, ...r }) => `${n}${typeof r.store}`;

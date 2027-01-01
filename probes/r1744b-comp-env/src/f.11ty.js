@@ -1,0 +1,1 @@
+class P { data() { return { title: "T", permalink: (d) => "/f-" + ({...d}).title + "/", eleventyComputed: { z: (d) => d.title + (d.store ? 1 : 0) } }; } render(d) { const x = Object.assign({}, d); return x.z + Object.keys(x).includes("store"); } } module.exports = P;

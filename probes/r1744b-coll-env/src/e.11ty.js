@@ -1,0 +1,1 @@
+module.exports = ({collections, ...rest}) => collections.post.map(i => ({...i.data}).title).join() + Object.keys(rest).includes("store");

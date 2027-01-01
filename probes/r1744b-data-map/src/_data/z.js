@@ -1,0 +1,1 @@
+module.exports = async function (c) { const { dir, ...r } = c; const k = { ...c }; return { ok: 1, n: Object.keys(k).includes("store"), d: Object.entries(r).length > 0 }; };

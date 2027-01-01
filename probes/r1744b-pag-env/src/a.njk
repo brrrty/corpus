@@ -1,0 +1,4 @@
+---js
+{ pagination: { data: "items", size: 1, alias: "it", before: (p, d) => { const { ...r } = d; return p.slice(0, r.items.length - 1); } }, items: ["a","b","c"], permalink: "/a/{{ it }}/" }
+---
+{{ it }}

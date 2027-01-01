@@ -1,0 +1,4 @@
+---js
+{ title: "T", permalink: (d) => { const { store, ...r } = d; return `/x-${r.title}/`; } }
+---
+{{ page.url }}

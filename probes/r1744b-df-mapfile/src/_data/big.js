@@ -1,0 +1,1 @@
+module.exports = { m: new Map([["a", new Set([1])]]), p: 1 };

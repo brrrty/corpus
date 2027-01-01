@@ -1,0 +1,8 @@
+class Store { constructor() { this.u = 1; } }
+module.exports = function (c) {
+ c.addGlobalData("store", process.env);
+ c.addTemplateFormats("foo"); c.addExtension("foo", { compile: async (s) => async (data) => { const d = { ...data }; return s.trim() + d.title + typeof d.store; } });
+ c.addPlugin(require("@11ty/eleventy").RenderPlugin);
+ c.addTransform("t", function (x) { return x + this.page.url; });
+ return { dir: { input: "src" } };
+};

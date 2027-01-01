@@ -1,0 +1,1 @@
+module.exports = (d) => "x" + d.page.url;
