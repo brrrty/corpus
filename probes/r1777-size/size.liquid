@@ -1,0 +1,29 @@
+---
+permalink: /size.txt
+---
+{% for k in d.o %}{{ k | size }},{% endfor %}
+o {{ d.o | size }} {{ d.o.size }}
+s {{ d.s | size }} {{ d.s.size }}
+l {{ d.l | size }} {{ d.l.size }}
+both {{ d.both | size }} {{ d.both.size }}
+z {{ d.z | size }} {{ d.z.size }}
+neg {{ d.neg | size }} {{ d.neg.size }}
+nul {{ d.nul | size }} {{ d.nul.size }}
+str {{ d.str | size }} {{ d.str.size }}
+sub {{ d.sub | size }}
+yes {{ d.yes | size }} {{ d.yes.size }}
+none {{ d.none | size }} {{ d.none.size }}
+arr {{ d.arr | size }} {{ d.arr.size }} {{ d.noarr | size }} {{ d.noarr.size }}
+word {{ d.word | size }} {{ d.word.size }}
+flower {{ d.flower | size }} {{ d.flower.size }} {{ d.flower.length }}
+fam {{ d.fam | size }} {{ d.fam.size }}
+comb {{ d.comb | size }} {{ d.comb.size }}
+num {{ d.num | size }} {{ d.num.size }} {{ d.zero | size }}
+bool {{ d.t | size }} {{ d.t.size }} {{ d.f | size }}
+nil {{ d.nil | size }} {{ d.nil.size }} {{ nope | size }} {{ nope.size }} {{ "" | size }}
+coll {{ collections.posts | size }} {{ collections.posts.size }}
+date {{ j.when | size }} {{ j.when.size }} {{ page.date | size }}
+content {{ collections.posts[0].data.title | size }}
+if {% if d.flower.size > 1 %}long{% else %}short{% endif %} {% if d.fam.size == 5 %}five{% endif %}
+chain {{ d.flag | upcase | size }} {{ d.o | size | plus: 1 }} {{ "🌻,ab" | split: "," | map: "size" | join: "-" }}
+assign {% assign n = d.mix | size %}{{ n }} {% capture c %}{{ d.mix }}{% endcapture %}{{ c.size }} {{ c | size }}

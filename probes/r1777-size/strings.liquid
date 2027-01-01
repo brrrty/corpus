@@ -1,0 +1,8 @@
+---
+permalink: /strings.txt
+---
+{{ d.des | capitalize }} {{ d.ss | capitalize }} {{ d.flag | capitalize }} {{ d.flower | capitalize }} [{{ "" | capitalize }}] {{ nope | capitalize }}
+[{{ d.mix | replace: "", "-" }}]
+[{{ "" | replace: "", "-" }}] [{{ nope | replace: "", "-" }}] [{{ d.num | replace: "", "." }}]
+[{{ d.mix | replace: "", "" }}] [{{ d.mix | replace: nope, "_" }}] [{{ d.word | replace: "", "🌻" }}]
+[{{ d.mix | replace: "b", "" }}] [{{ d.mix | replace_first: "", "-" }}] [{{ d.mix | replace_last: "", "-" }}] [{{ d.mix | remove: "" }}]

@@ -1,0 +1,13 @@
+---
+permalink: /lists.txt
+---
+map {{ d.words | map: "size" | join: "," }}
+mapn {{ d.rows | map: "n.size" | join: "," }}
+maps {{ d.rows | map: "size" | join: "," }}
+sum {{ d.words | sum: "size" }}
+sort {{ d.words | sort: "size" | join: "," }}
+where {{ d.words | where: "size", 2 | join: "," }}
+where4 {{ d.words | where: "size", 4 | join: "," }}
+group {% assign g = d.words | group_by: "size" %}{% for x in g %}{{ x.name }}:{{ x.items | join: "+" }};{% endfor %}
+find {{ d.words | find: "size", 2 }}
+exp {{ d.words | where_exp: "w", "w.size > 2" | join: "," }}

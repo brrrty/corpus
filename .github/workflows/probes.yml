@@ -14,6 +14,9 @@ on:
       node:
         description: "Node major"
         default: "22"
+      liquidjs:
+        description: liquidjs version 11ty gets; empty leaves it to npm
+        default: ""
       probe:
         description: Only directories under probes/ that start with this; empty runs all
         default: ""
@@ -35,11 +38,14 @@ jobs:
       - name: Install 11ty
         env:
           VERSION: ${{ inputs.version }}
+          LIQUIDJS: ${{ inputs.liquidjs }}
         run: |
           mkdir -p "$RUNNER_TEMP/tool"
           cd "$RUNNER_TEMP/tool"
           npm init -y >/dev/null
+          if [ -n "$LIQUIDJS" ]; then npm pkg set "overrides.liquidjs=$LIQUIDJS"; fi
           npm install --no-audit --no-fund "@11ty/eleventy@$VERSION"
+          npm ls liquidjs
       - name: Run probes
         env:
           ONLY: ${{ inputs.probe }}
