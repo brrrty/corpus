@@ -1,0 +1,10 @@
+---
+layout: base.webc
+items: [a, b, c]
+pagination:
+  data: items
+  size: 1
+  alias: it
+permalink: "pg/{{ it }}/"
+---
+{{ it }} {{ title }}

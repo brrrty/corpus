@@ -1,0 +1,1 @@
+<ul webc:root="override"><x-item webc:for="p of $data.collections.post" :@url="p.url" :@label="p.data.title">!</x-item></ul>

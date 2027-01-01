@@ -1,0 +1,4 @@
+---
+layout: base.webc
+---
+<x-item :@url="page.url" :@label="title">q</x-item>

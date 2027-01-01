@@ -1,0 +1,2 @@
+<li><a :href="url" @text="label"></a><slot></slot></li>
+<style webc:scoped>:host { color: red }</style>

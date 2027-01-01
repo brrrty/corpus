@@ -1,0 +1,18 @@
+---
+kind: base
+title: from layout
+---
+<!doctype html>
+<html lang="en">
+<head>
+<title @text="shout(title) + ' - ' + site.name"></title>
+<style @raw="getBundle('css')" webc:keep></style>
+</head>
+<body :class="kind">
+<p @text="page.url + ' ' + page.fileSlug"></p>
+<x-list></x-list>
+<ol><li webc:for="p of collections.post" @text="p.data.title + p.url"></li></ol>
+<p webc:if="$data.pagination" @text="pagination.pageNumber + '/' + pagination.pages.length"></p>
+<main @raw="content" webc:nokeep></main>
+</body>
+</html>
