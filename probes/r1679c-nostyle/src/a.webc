@@ -1,0 +1,4 @@
+---
+layout: base.webc
+---
+<p @text="$data.collections.posts.map(p => p.data.title).join()"></p>

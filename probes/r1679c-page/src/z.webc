@@ -1,0 +1,4 @@
+---
+layout: base.webc
+---
+<x-card></x-card>
