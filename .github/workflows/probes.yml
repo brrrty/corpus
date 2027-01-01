@@ -33,6 +33,7 @@ jobs:
             echo "=== $n 11ty=$ee brrrty=$be"
             diff -r _e _b && echo IDENTICAL
             [ $be = 0 ] || head -c 1500 b.log
+            "$GITHUB_WORKSPACE/brrrty/target/debug/brrrty" build --no-order-check --output _n > n.log 2>&1; echo "no order check: brrrty=$?"; diff -rq _e _n
             [ $ee = 0 ] || head -c 1500 e.log
             cd "$GITHUB_WORKSPACE"
           done
