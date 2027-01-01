@@ -3,4 +3,4 @@ permalink: /njk2.txt
 ---
 {% set f = collections.reads | first %}{% set l = collections.reads | last %}{{ f.name }}{{ l.name }} {{ collections.reads | length }} {{ collections.reads["total"] }} {{ collections.reads["1"].name }}
 {% for r in collections.reads %}{{ loop.revindex }}{{ loop.last }};{% else %}none{% endfor %}
-{% for r in collections.reads.none %}x{% else %}none{% endfor %}
+{% for r in collections.reads["none"] %}x{% else %}none{% endfor %}
