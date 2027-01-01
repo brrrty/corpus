@@ -1,0 +1,8 @@
+---
+pagination:
+  data: collections.pages
+  size: 2
+  reverse: true
+permalink: /s/{{ pagination.pageNumber }}/
+---
+{% for i in pagination.items %}{{ i.url }}{% endfor %} {{ collections.pages.label }}

@@ -1,0 +1,4 @@
+---
+permalink: /i.html
+---
+{% for x in collections.reads.want %}{{ x.post.content | safe }}{% endfor %}{% for x in collections.reads.byYear.y2024 %}{{ x.post.templateContent | safe }}{% endfor %}{% for x in collections.reads %}{{ x.post.data.page.url }}{{ x.post.date.toISOString() }}{% endfor %}

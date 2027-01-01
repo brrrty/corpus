@@ -1,0 +1,4 @@
+---
+permalink: /q.html
+---
+{% for g in collections.gp %}{{ g.url }}{{ g.data.title }}{{ g.data.it.post.content | safe }}{% endfor %}{% for x in collections.reads.started %}{{ x.post.content | safe }}{% endfor %}

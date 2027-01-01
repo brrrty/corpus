@@ -1,0 +1,11 @@
+---
+pagination:
+  data: collections.reads.started
+  size: 1
+  alias: it
+permalink: /p/{{ it.name }}/
+eleventyComputed:
+  title: 'T {{ it.name }}'
+tags: gp
+---
+{{ title }} {{ it.post.templateContent | safe }}
