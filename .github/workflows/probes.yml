@@ -70,14 +70,14 @@ jobs:
             if grep -q '"dependencies"' "$work/package.json"; then (cd "$work" && npm install --no-audit --no-fund >install.log 2>&1 || true); fi
             (cd "$work" && node "$CMD" > build.log 2>&1; echo "exit=$?" >> build.log) || true
             mkdir -p "$RUNNER_TEMP/out/$name"
-            for b in main pr; do for flag in "" --no-order-check; do
+            for try in 1 2 3; do for b in main pr; do for flag in "" --no-order-check; do
               bin="$RUNNER_TEMP/bin-$b/brrrty"; chmod +x "$bin"
-              to="$RUNNER_TEMP/out/$name/$b$flag"; mkdir -p "$to"
+              to="$RUNNER_TEMP/out/$name/$b$flag-$try"; mkdir -p "$to"
               rm -rf "$work.b"; cp -r "$work" "$work.b"; rm -rf "$work.b/_site"
               (cd "$work.b" && "$bin" build $flag > "$to/log.txt" 2>&1; echo "exit=$?" >> "$to/log.txt") || true
               if diff -r "$work/_site" "$work.b/_site" > "$to/diff.txt" 2>&1; then r=same; elif grep -q exit=0 "$to/log.txt"; then r=DIFFERENT; else r="refused, $(grep -c '^diff' "$to/diff.txt" || true) differ"; fi
-              echo "RESULT $name $b $flag: $r" | tee -a "$RUNNER_TEMP/results.txt"
-            done; done
+              echo "RESULT $name $try $b $flag: $r" | tee -a "$RUNNER_TEMP/results.txt"
+            done; done; done
             (cd "$work" && cp -r _site build.log *.log "$RUNNER_TEMP/out/$name"/ 2>/dev/null) || true
             (cd "$RUNNER_TEMP/out/$name" && find . -type f | sort > files.txt)
           done
