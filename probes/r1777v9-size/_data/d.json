@@ -1,0 +1,4 @@
+{"o":{"a":1,"b":2},"s":{"size":5},"l":{"length":3},"both":{"length":3,"size":7},"z":{"size":0},"neg":{"size":-2},
+"nul":{"size":null},"str":{"size":"big"},"sub":{"size":{"x":1}},"yes":{"size":true},"none":{},"arr":[1,2,3],"noarr":[],
+"word":"héllo","flower":"🌻","fam":"👩‍👩‍👧","comb":"e\u0301a","num":42,"zero":0,"t":true,"f":false,"nil":null,
+"rows":[{"n":"ab","size":3},{"n":"🌻🌻"},{"n":"x","size":1}],"words":["bbb","🌻🌻","a"],"des":"𐐨XY","ss":"ßAB","flag":"🇫🇷 ABC","mix":"a🌻b"}
