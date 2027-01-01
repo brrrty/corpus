@@ -1,1 +1,1 @@
-{% for i in (1..3) %}{{ i }}{% layout "brk" %}{% block b %}B{% break %}C{% endblock %}{% endfor %}done
+{% layout "brk" %}x{% block b %}B{% break %}C{% endblock %}y
