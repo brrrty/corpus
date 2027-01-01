@@ -1,0 +1,4 @@
+---
+layout: base.webc
+---
+<article><x-card><b @text="title"></b></x-card><div @html="content" webc:nokeep></div></article>
