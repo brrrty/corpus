@@ -1,0 +1,6 @@
+---
+blocks:
+  - {type: text, t: one}
+  - {type: text, t: two}
+---
+{% for b in blocks %}{% assign f = "blocks/" | append: b.type %}{% include f %}{% endfor %}
