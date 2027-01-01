@@ -27,7 +27,7 @@ d=r'''function dbgPath(w, of) {
     for (let x = first[i]; x < first[i + 1]; x += ef) {
       const t = etypes[h.edges[x]];
       const to = h.edges[x + 2] / nf;
-      if (t === "weak" || from.has(to)) continue;
+      if (t === "weak" || from.has(to) || edgeName(x).includes("weak_refs_keep_during_job")) continue;
       from.set(to, [i, x]);
       q.push(to);
     }
