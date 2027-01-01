@@ -1,0 +1,1 @@
+module.exports = async (c) => ({ v: typeof c });

@@ -1,0 +1,1 @@
+module.exports = async function (data) { return (await this.renderTemplate("{{ title }}", "njk", { ...data, title: "R" })); };

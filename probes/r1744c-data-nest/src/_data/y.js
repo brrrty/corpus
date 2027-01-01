@@ -1,0 +1,1 @@
+module.exports = (c) => { const g = c; return { k: () => "fn" }; };

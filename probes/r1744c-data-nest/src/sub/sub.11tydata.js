@@ -1,0 +1,1 @@
+module.exports = { eleventyComputed: { w: (d) => { const k = { ...d }; return d.page.fileSlug; } } };
