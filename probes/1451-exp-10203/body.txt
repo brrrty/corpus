@@ -1,0 +1,5 @@
+{% for l in d.each %}{{ forloop.index0 }} where_exp={% assign r = l | where_exp: 'i', 'i.v' %}{{ r | size }};find_exp={{ l | find_exp: 'i', 'i.v' | json }};
+{% endfor %}
+{% assign want = 'x' %}outer=
+{% assign r = d.each[2] | where_exp: 'i', 'i.v == want' %}{{ r | size }};
+{{ d.each[2] | find_exp: 'i', 'i.v == want' | json }};
