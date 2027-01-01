@@ -1,0 +1,110 @@
+name: Repeat
+
+# Builds sites of sites.toml again and again with their own 11ty, on several runners, and counts
+# the versions each output file came out in (scripts/repeat.py): what 11ty decides by timing.
+# Runs third-party code: no secrets, no caches, read-only contents. Artifacts and logs are data.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sites:
+        description: "owner/name, or owner/name=file to show that output file's versions; separated by spaces"
+        required: true
+      builds:
+        description: Builds per runner (idle, busy, cold disk and both, in turn)
+        default: "10"
+      runners:
+        description: Runners per site
+        default: "4"
+      late:
+        description: "Instead, hold back one JavaScript data file per build, at most this many of them; random:<n> for n builds with all late by random times; first:<file>,<file> for all late but that one; js:<n> for n pairs of builds with the .11ty.js templates added first and last"
+        default: ""
+      brrrty_ref:
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      jobs: ${{ steps.list.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: list
+        env:
+          SITES: ${{ inputs.sites }}
+          RUNNERS: ${{ inputs.runners }}
+        run: |
+          python3 -I - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, tomllib
+          sites = {s["repo"]: s for s in tomllib.load(open("sites.toml", "rb"))["site"]}
+          jobs = []
+          for word in os.environ["SITES"].split():
+              repo, _, file = word.partition("=")
+              s = sites[repo]
+              jobs += [
+                  {"repo": repo, "slug": repo.replace("/", "__"), "commit": s["commit"],
+                   "node": s.get("node", "24"), "file": file, "n": n}
+                  for n in range(1, int(os.environ["RUNNERS"]) + 1)
+              ]
+          print("jobs=" + json.dumps(jobs))
+          PY
+
+  repeat:
+    name: ${{ matrix.repo }} (${{ matrix.n }})
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: corpus
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: brrrty/brrrty
+          ref: ${{ inputs.brrrty_ref }}
+          path: brrrty
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Allow user namespaces
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - name: Clone and install
+        env:
+          REPO: ${{ matrix.repo }}
+          SHA: ${{ matrix.commit }}
+        run: |
+          git init -q "$RUNNER_TEMP/site" && cd "$RUNNER_TEMP/site"
+          git fetch -q --depth 1 "https://github.com/$REPO.git" "$SHA" && git checkout -q FETCH_HEAD
+          bare() { env -i PATH="$PATH" HOME="$HOME" "$@"; }
+          bare npm ci --no-audit --no-fund > "$RUNNER_TEMP/install.log" 2>&1 || {
+            rm -rf node_modules; bare npm install --no-audit --no-fund > "$RUNNER_TEMP/install.log" 2>&1; }
+          node -p "'11ty ' + require('./node_modules/@11ty/eleventy/package.json').version + ', node ' + process.version"
+      - name: Build again and again
+        env:
+          FILE: ${{ matrix.file }}
+          BUILDS: ${{ inputs.builds }}
+          LATE: ${{ inputs.late }}
+        run: |
+          export EPOCH="$(grep -oP 'COMPAT_EPOCH: u64 = \K[0-9_]+' brrrty/xtask/src/clock.rs | tr -d _)"
+          export SEED="$(grep -oP 'RANDOM_SEED: \w+ = \K[0-9_]+' brrrty/xtask/src/clock.rs | tr -d _)"
+          python3 -I corpus/scripts/repeat.py "$RUNNER_TEMP/site" brrrty/xtask/src "$BUILDS" "$RUNNER_TEMP/repeat.json" ${FILE:+"$FILE"}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: repeat-${{ matrix.slug }}-${{ matrix.n }}
+          path: ${{ runner.temp }}/repeat.json
+          if-no-files-found: ignore
+          retention-days: 7

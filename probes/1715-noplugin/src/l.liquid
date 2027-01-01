@@ -1,0 +1,8 @@
+---
+permalink: /l.xml
+pg:
+  url: /p/q/
+  outputPath: _site/p/q/index.html
+  inputPath: ./src/p.md
+---
+{% capture h %}<a href="/a/">1</a><a href="../r?x=1#f">2</a><img src="i.png">{% endcapture %}{{ h | renderTransforms: pg, "https://e.com/s/" }}

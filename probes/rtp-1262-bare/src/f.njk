@@ -1,0 +1,4 @@
+---
+permalink: /feed.xml
+---
+{% set h %}<a href="/a//b/">x</a><a href="r/">r</a>{% endset %}{{ h | renderTransforms({url:"/p/",outputPath:"_site/p/index.html",inputPath:"./src/p.md"}, "https://e.com/") | safe }}

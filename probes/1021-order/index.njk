@@ -1,0 +1,6 @@
+{% for c in collections.copies %}{{ c.url }}
+keys={{ c.keys }}
+all={{ c.all | safe }}
+direct={{ c.direct | safe }}
+now={{ c.data.z }} {{ c.data.dbl }} {{ c.data.tpl }} {{ c.data.glob }} {{ c.data.cascade }}
+{% endfor %}

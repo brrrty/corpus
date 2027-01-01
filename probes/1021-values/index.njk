@@ -1,0 +1,3 @@
+{% for c in collections.copies %}{{ c.url }} [{{ c.data.total }}] {{ c.seen }}
+keys={{ c.keys }} now=[{{ c.data.nest.a }}][{{ c.data.nest.b }}][{{ c.data.str }}][{{ c.data.fm }}] def=[{{ c.data.total | default("d") }}] {{ c.data.total | dump | safe }}
+{% endfor %}total={{ total }}

@@ -1,0 +1,4 @@
+---
+title: Zed
+---
+md {{ title }}

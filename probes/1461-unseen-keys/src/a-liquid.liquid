@@ -1,0 +1,7 @@
+[{{ h.o | json }}|{{ h.o }}|{% for p in h.o %}{{ p[0] }},{% endfor %}|{{ h.o.size }}|{{ h.o.hid }}|{{ h.o.in.hid }}|{{ h.o.s }}|{{ h.o["Symbol(r)"] }}]
+[{{ h.list | json }}|{{ h.list }}|{{ h.list.size }}|{% for x in h.list %}{{ x }},{% endfor %}|{% for p in h.list[0] %}{{ p[0] }},{% endfor %}|{{ h.list.s }}|{{ h.list[0].s }}|{{ h.list[0].b.r }}]
+[{{ h.stats | json }}|{% for p in h.stats %}{{ p[0] }},{% endfor %}|{{ h.stats.meta }}|{{ h.stats.meta.src }}]
+{{ "a-liquid" | mark }}{{ "a-liquid" | hide }}
+[{{ h.o | json }}|{{ h.o }}|{% for p in h.o %}{{ p[0] }},{% endfor %}|{{ h.o.size }}|{{ h.o.hid }}|{{ h.o.in.hid }}|{{ h.o.s }}|{{ h.o["Symbol(r)"] }}]
+[{{ h.list | json }}|{{ h.list }}|{{ h.list.size }}|{% for x in h.list %}{{ x }},{% endfor %}|{% for p in h.list[0] %}{{ p[0] }},{% endfor %}|{{ h.list.s }}|{{ h.list[0].s }}|{{ h.list[0].b.r }}]
+[{{ h.stats | json }}|{% for p in h.stats %}{{ p[0] }},{% endfor %}|{{ h.stats.meta }}|{{ h.stats.meta.src }}]

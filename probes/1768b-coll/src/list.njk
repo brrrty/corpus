@@ -1,0 +1,1 @@
+{% for p in collections.yes %}[{{ p.url }}|{{ p.rawInput }}|{{ p.page.rawInput }}|{{ p.content }}|{{ p.data.title }}|{{ p.page.templateSyntax }}|{{ p.page.outputPath }}]{% endfor %}{{ collections.no | length }}

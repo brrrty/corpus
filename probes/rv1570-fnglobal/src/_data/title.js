@@ -1,0 +1,1 @@
+const h=require("./h.js");module.exports=()=>h.get()

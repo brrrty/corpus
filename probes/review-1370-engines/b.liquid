@@ -1,0 +1,2 @@
+{% for c in collections.copies %}{{ c.url }} [{{ c.data.total }}] {{ c.data.total | shape }} {{ c.data.total | default: "d" }} {% if c.data.total %}truthy{% endif %} {% if c.data.total == blank %}blank{% endif %} {{ c.data.obj | shape }} {{ c.data.cond | shape }}
+{% endfor %}

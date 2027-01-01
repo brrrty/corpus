@@ -1,0 +1,10 @@
+module.exports = (c) => {
+  const desc = (l) => l.sort((x, y) => (x.data.title < y.data.title ? 1 : -1));
+  { let g; const own=[3,1,2];
+    c.addCollection("ownsort1", (col) => { g = col.getFilteredByGlob("src/p/*.md"); return { get l() { return own.sort(); } }; });
+    c.addCollection("ownsort2", () => { return []; });
+    c.addCollection("ownsort3", () => { return []; });
+  }
+  c.addFilter("t", (l) => l.map((p) => p.data.title).join(""));
+  return { dir: { input: "src" } };
+};

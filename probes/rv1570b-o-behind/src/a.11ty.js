@@ -1,0 +1,1 @@
+const h=require("./_data/h.js");module.exports=class{data(){return {title:h.get()}}render(d){h.set("a");return "["+d.title.eleventyImage?.attrs.src+"|"+1+"]"}}

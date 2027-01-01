@@ -18,7 +18,7 @@ on:
         required: true
         default: main
       site:
-        description: Only this site (owner/name); empty runs them all
+        description: Only these sites (owner/name, separated by spaces); empty runs them all
         required: false
         default: ""
       trace:
@@ -66,11 +66,13 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os, tomllib
           sites = tomllib.load(open("sites.toml", "rb"))["site"]
-          only = os.environ.get("ONLY", "").strip()
+          only = os.environ.get("ONLY", "").split()
           if only:
-              sites = [s for s in sites if only in (s["repo"], s["repo"].replace("/", "__"))]
-              if not sites:
-                  raise SystemExit(f"no site in sites.toml matches {only!r}")
+              names = lambda s: {s["repo"], s["repo"].replace("/", "__")}
+              for name in only:
+                  if not any(name in names(s) for s in sites):
+                      raise SystemExit(f"no site in sites.toml matches {name!r}")
+              sites = [s for s in sites if names(s) & set(only)]
           matrix = [
               {"repo": s["repo"], "slug": s["repo"].replace("/", "__"), "node": s.get("node", "24")}
               for s in sites
@@ -269,7 +271,8 @@ jobs:
   # The compatibility chart in brrrty/brrrty's README: a full run on main
   # (scheduled, or dispatched for main with no site filter) appends its
   # numbers to progress/history.csv and redraws progress/compat.svg on the
-  # `progress` branch.
+  # `progress` branch. It then fails the run if a site lost an identical build
+  # or a page that built since the last full run (scripts/lost.py).
   progress:
     needs: [report]
     # always(): one site job dying (e.g. the runner killed) must not skip the
@@ -288,7 +291,7 @@ jobs:
         with:
           name: corpus-results
           path: results
-      - name: Update the chart on the progress branch
+      - name: Update the progress branch and check for lost sites
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -301,7 +304,12 @@ jobs:
           fi
           mkdir -p progress
           python3 -I ../corpus/scripts/progress.py ../results/corpus.json progress/history.csv progress/compat.svg --walls=progress/walls.json
+          lost=0
+          PYTHONDONTWRITEBYTECODE=1 python3 ../corpus/scripts/lost.py ../results/corpus.json progress/last.json ../corpus/sites.toml --run="$GITHUB_RUN_ID" > ../lost.md || lost=$?
+          cat ../lost.md
+          cat ../lost.md >> "$GITHUB_STEP_SUMMARY"
           git add progress
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -qm "progress: $(date -u +%F)" || { echo "no change"; exit 0; }
+            commit -qm "progress: $(date -u +%F)" || { echo "no change"; exit "$lost"; }
           git push -q origin progress
+          exit "$lost"

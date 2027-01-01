@@ -1,0 +1,4 @@
+<script webc:setup>
+  const count = menu(collections.all).length;
+</script>
+<em @text="count + ' ' + typeof menu"></em>

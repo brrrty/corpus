@@ -66,7 +66,7 @@ class Speed(unittest.TestCase):
                 header = f.readline().strip()
                 f.seek(0)
                 old, new = csv.DictReader(f)
-        self.assertEqual(header, OLD_FIELDS + ",speed_timed,speed_slower,speed_median")
+        self.assertEqual(header, OLD_FIELDS + ",speed_timed,speed_slower,speed_median,speed_edit_timed,speed_edit_slower,speed_edit_median")
         self.assertEqual(old["identical"], "98")
         self.assertEqual((old["speed_timed"], old["speed_median"]), ("", ""))
         self.assertEqual(new["speed_median"], "1.50")
@@ -81,13 +81,25 @@ class Speed(unittest.TestCase):
         old = dict(zip(OLD_FIELDS.split(","), OLD_ROW.split(",")))
         self.assertNotIn("median", progress.svg([old]))
 
+    def test_the_first_build_and_the_one_after_an_edit_are_two_numbers(self):
+        both = [{**r, "timing": {**(r["timing"] or {}), "brrrty_edit_ms": [800]}} for r in RESULTS[:2]]
+        row = progress.summarize(both + RESULTS[2:], "2026-12-27")
+        self.assertEqual((row["speed_timed"], row["speed_median"]), (3, "1.50"))
+        self.assertEqual((row["speed_edit_timed"], row["speed_edit_slower"], row["speed_edit_median"]), (2, 0, "0.80"))
+        chart = progress.svg([row])
+        self.assertIn("First build on 3 timed identical sites: median 1.50x 11ty", chart)
+        self.assertIn("after a content edit on 2 of them: median 0.80x 11ty", chart)
+        table = progress.slowest(both)
+        self.assertIn("| after a content edit | 2 | 0.80x | 0 |", table)
+        self.assertIn("| a__slow | 1.00 s | 3.00 s | 3.00x | 0.80 s | 0.80x |", table)
+
     def test_slowest_lists_ten_by_ratio(self):
         many = [site(f"s__{i:02}", [1000], [1000 + i * 100]) for i in range(12)]
         many += [site("d__differs", [1], [9000], identical=False), site("bad|`x`", [1], [9000])]
         table = progress.slowest(many)
         rows = [line for line in table.splitlines() if line.startswith("| s__")]
         self.assertEqual(len(rows), 10)
-        self.assertEqual(rows[0], "| s__11 | 1.00 s | 2.10 s | 2.10x |")
+        self.assertEqual(rows[0], "| s__11 | 1.00 s | 2.10 s | 2.10x | - | - |")
         self.assertIn("s__02", rows[-1])
         self.assertNotIn("differs", table)
         self.assertNotIn("bad", table)

@@ -1,0 +1,1 @@
+module.exports=function(c){const srt=(l)=>l.filter((p)=>p.data.title).sort((a,b)=>a.inputPath.localeCompare(b.inputPath));let last='';c.addFilter('last',()=>last);c.addCollection('topics',(api)=>{last=api.getAll()[0].inputPath;return [...new Set(api.getAll().map((p)=>p.data.topic).filter(Boolean))].sort();});return {dir:{input:'src'}};};

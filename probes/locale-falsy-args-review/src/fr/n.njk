@@ -1,0 +1,8 @@
+---
+tags: post
+zero: 0
+---
+{{ "/n/" | locale_url(0) }} {{ "/n/" | locale_url(zero) }} {{ "/n/" | locale_url(1) }} {{ "/n/" | locale_url("") }}
+{{ 0 | locale_links | dump | safe }} {{ zero | locale_links | dump | safe }}
+{{ (page | locale_page(0)).url }} {{ (collections.post | getCollectionItem(page, 0)).url }}
+{% for u in ["/n/", "/l/"] %}{{ u | locale_url(loop.index0) }} {% endfor %}

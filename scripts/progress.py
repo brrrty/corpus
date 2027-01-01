@@ -17,7 +17,9 @@ not cleared). Only hashes are stored, and no wall text reaches the SVG.
 
 Speed is counted on the byte-identical sites that were timed: a site's ratio
 is the median of Brrrty's build times over the median of 11ty's, both on the
-same host, so above 1 is slower than 11ty. --slowest prints the ten sites with
+same host, so above 1 is slower than 11ty. There are two, never one in place of the
+other: Brrrty's first build of a site, which runs the order check, and its build
+after a content edit, which may skip it. --slowest prints the ten sites with
 the highest ratios, for the run's report.
 
 The results come from jobs that ran third-party code, so they are untrusted:
@@ -53,6 +55,9 @@ FIELDS = ["date", "brrrty", "sites", "excluded"] + [k for k, _ in STAGES] + [
     "speed_timed",
     "speed_slower",
     "speed_median",
+    "speed_edit_timed",
+    "speed_edit_slower",
+    "speed_edit_median",
 ]
 RANK = {k: i for i, (k, _) in enumerate(STAGES)}
 
@@ -99,13 +104,16 @@ def build_time(r, key):
     return statistics.median(v) if v else 0
 
 
-def speeds(results):
+FIRST, EDIT = "brrrty_host_ms", "brrrty_edit_ms"
+
+
+def speeds(results, key=FIRST):
     """(ratio, 11ty ms, Brrrty ms, slug) of each byte-identical site with timings."""
     out = []
     for r in results:
         if not isinstance(r, dict) or stage(r) != "identical":
             continue
-        e, b = build_time(r, "eleventy_native_ms"), build_time(r, "brrrty_host_ms")
+        e, b = build_time(r, "eleventy_native_ms"), build_time(r, key)
         if e and b:
             out.append((b / e, e, b, str(r.get("slug", ""))))
     return out
@@ -115,9 +123,18 @@ def slowest(results):
     """Markdown: the ten byte-identical sites that are slowest against 11ty."""
     rows = [s for s in speeds(results) if re.fullmatch(r"[A-Za-z0-9_.-]+", s[3])]
     rows.sort(key=lambda s: (-s[0], s[3]))
-    out = ["", "## Slowest identical sites against 11ty", ""]
-    out += ["| site | 11ty | Brrrty | Brrrty / 11ty |", "|---|---|---|---|"]
-    out += [f"| {slug} | {e / 1000:.2f} s | {b / 1000:.2f} s | {ratio:.2f}x |" for ratio, e, b, slug in rows[:10]]
+    edits = {slug: (ratio, b) for ratio, _, b, slug in speeds(results, EDIT)}
+    out = ["", "## Brrrty's build time over 11ty's, on identical sites", ""]
+    out += ["| build | sites | median | slower than 11ty |", "|---|---|---|---|"]
+    for name, key in (("first build", FIRST), ("after a content edit", EDIT)):
+        ratios = [s[0] for s in speeds(results, key)]
+        if ratios:
+            out.append(f"| {name} | {len(ratios)} | {statistics.median(ratios):.2f}x | {sum(x > 1 for x in ratios)} |")
+    out += ["", "## Slowest identical sites against 11ty, by first build", ""]
+    out += ["| site | 11ty | first build | / 11ty | after a content edit | / 11ty |", "|---|---|---|---|---|---|"]
+    for ratio, e, b, slug in rows[:10]:
+        after = f"{edits[slug][1] / 1000:.2f} s | {edits[slug][0]:.2f}x" if slug in edits else "- | -"
+        out.append(f"| {slug} | {e / 1000:.2f} s | {b / 1000:.2f} s | {ratio:.2f}x | {after} |")
     return "\n".join(out) + "\n"
 
 
@@ -139,10 +156,11 @@ def summarize(results, date):
         m = re.fullmatch(r"brrrty (\d+\.\d+\.\d+)", str(r.get("brrrty", "")))
         if m:
             versions.add(m.group(1))
-    ratios = [s[0] for s in speeds(results)]
-    row["speed_timed"] = len(ratios)
-    row["speed_slower"] = sum(x > 1 for x in ratios)
-    row["speed_median"] = f"{statistics.median(ratios):.2f}" if ratios else ""
+    for name, key in (("speed", FIRST), ("speed_edit", EDIT)):
+        ratios = [s[0] for s in speeds(results, key)]
+        row[f"{name}_timed"] = len(ratios)
+        row[f"{name}_slower"] = sum(x > 1 for x in ratios)
+        row[f"{name}_median"] = f"{statistics.median(ratios):.2f}" if ratios else ""
     row["brrrty"] = max(versions, key=lambda v: tuple(map(int, v.split(".")))) if versions else ""
     return row
 
@@ -226,7 +244,8 @@ def svg(history):
     pad = 24
     last = history[-1]
     speed = last.get("speed_median") or ""
-    down = 20 if speed else 0  # room for the speed line
+    edit = last.get("speed_edit_median") or ""
+    down = 20 * (bool(speed) + bool(edit))  # room for the speed lines
     W, H = 760, 470 + down
     TOP = 330 + down  # the stages part; the walls panel sits below it
     n = lambda r, k: int(r.get(k) or 0)
@@ -251,8 +270,12 @@ def svg(history):
     a(f'<text class="t2" x="{pad}" y="56" font-size="13">{sub}</text>')
 
     if speed:
-        a(f'<text class="t2" x="{pad}" y="76" font-size="13">Build time on {n(last, "speed_timed")} timed identical sites: '
+        first = "First build" if edit else "Build time"
+        a(f'<text class="t2" x="{pad}" y="76" font-size="13">{first} on {n(last, "speed_timed")} timed identical sites: '
           f'median {float(speed):.2f}x 11ty\'s · {n(last, "speed_slower")} of {n(last, "speed_timed")} slower</text>')
+    if edit:
+        a(f'<text class="t2" x="{pad}" y="{76 + 20 * bool(speed)}" font-size="13">Build after a content edit on {n(last, "speed_edit_timed")} of them: '
+          f'median {float(edit):.2f}x 11ty\'s · {n(last, "speed_edit_slower")} of {n(last, "speed_edit_timed")} slower</text>')
 
     # Today: one segmented bar, 2px gaps, 4px rounded ends.
     x0, bw, by, bh = pad, W - 2 * pad, 72 + down, 26

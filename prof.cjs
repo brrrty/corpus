@@ -13,6 +13,7 @@ if (isMainThread) {
   const session = new inspector.Session();
   session.connectToMainThread();
   let n = 0;
+  let tries = 0;
   const send = (m, p) => session.post(m, p, () => {});
   const stop = () =>
     new Promise((res) => {
@@ -23,11 +24,12 @@ if (isMainThread) {
       });
     });
   send("Profiler.enable");
-  send("Profiler.setSamplingInterval", { interval: 5000 });
+  send("Profiler.setSamplingInterval", { interval: 1000 });
   send("Profiler.start");
   (async () => {
     for (;;) {
-      await new Promise((r) => setTimeout(r, 10000));
+      // Short windows first, so a build of a few seconds leaves profiles too.
+      await new Promise((r) => setTimeout(r, tries++ < 10 ? 1000 : 10000));
       const profile = await stop();
       if (profile) {
         n++;

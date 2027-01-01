@@ -1,0 +1,4 @@
+---
+eleventyExcludeFromCollections: true
+---
+{% for k, v in collections %}{{ k }}:{% for p in v %}[{{ p.url }}={{ p.content }}]{% endfor %};{% endfor %}
