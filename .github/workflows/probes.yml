@@ -25,18 +25,16 @@ jobs:
           tool="$RUNNER_TEMP/tool"; mkdir -p "$tool"
           cp corpus/probes/1713r-order/package.json "$tool"
           (cd "$tool" && npm install --no-audit --no-fund >/dev/null 2>&1; npm ls prismjs)
-          one() {
-            d=$1
-            n=$(basename "$d"); w="$RUNNER_TEMP/w/$n"; mkdir -p "$w"; cp -r "$d". "$w"; cp -r "$tool/node_modules" "$w/"
-            cd "$w"
-            node node_modules/@11ty/eleventy/cmd.cjs --output=_e > e.log 2>&1; ee=$?
-            "$GITHUB_WORKSPACE/brrrty/target/debug/brrrty" build --output _b > b.log 2>&1; be=$?
-            echo "=== $n 11ty=$ee brrrty=$be"
-            diff -r _e _b && echo IDENTICAL
-            [ $be = 0 ] || head -c 1500 b.log
-            "$GITHUB_WORKSPACE/brrrty/target/debug/brrrty" build --no-order-check --output _n > n.log 2>&1; echo "no order check: brrrty=$?"; diff -rq _e _n
-            [ $ee = 0 ] || head -c 1500 e.log
-          }
-          export tool; export -f one
-          ls -d corpus/probes/1713r-[wy]-*/ | xargs -P 4 -I{} bash -c 'one "$1" > "$RUNNER_TEMP/$(basename "$1").out" 2>&1' _ {}
-          cat "$RUNNER_TEMP"/1713r-*.out
+          B="$GITHUB_WORKSPACE/brrrty/target/debug/brrrty"
+          for n in 1713r-w-init-lang 1713r-w-generic-yaml 1713r-w-amend 1713r-order 1713r-w-plain-filter; do
+            w="$RUNNER_TEMP/w/$n"; mkdir -p "$w"; cp -r "$GITHUB_WORKSPACE/corpus/probes/$n/." "$w"; cp -r "$tool/node_modules" "$w/"; cd "$w"
+            node node_modules/@11ty/eleventy/cmd.cjs --output=_e > e.log 2>&1
+            for flag in "" --no-order-check; do
+              ok=0; bad=0; ref=0; shown=0
+              for i in $(seq 1 25); do
+                rm -rf _b; "$B" build $flag --output _b > b.log 2>&1; r=$?
+                if [ $r != 0 ]; then ref=$((ref+1)); elif diff -r _e _b > d.txt; then ok=$((ok+1)); else bad=$((bad+1)); [ $shown = 0 ] && { shown=1; cat d.txt; }; fi
+              done
+              echo "=== $n [$flag] identical=$ok different=$bad refused=$ref"
+            done
+          done
