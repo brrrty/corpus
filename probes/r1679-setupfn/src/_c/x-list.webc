@@ -1,0 +1,1 @@
+<script webc:setup>function titles(){ return collections.posts.map(p => p.data.title).join() }</script><p @text="titles()"></p><ul><li webc:for="p of $data.collections.posts.reverse()" @text="p.data.title"></li></ul>

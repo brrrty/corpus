@@ -46,9 +46,6 @@ jobs:
           ref: fix/webc-reorder
           path: brrrty-src
           persist-credentials: false
-      - name: Log what holds it
-        working-directory: brrrty-src
-        run: python3 -I ../dbg/patch.py
       - name: Build brrrty
         working-directory: brrrty-src
         run: cargo build --release --locked -p brrrty
