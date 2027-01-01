@@ -1,0 +1,1 @@
+<script webc:type="render">function () { const page = this.$data ? this.$data.page : { url: "none" }; return `<i>${page.url}</i>`; }</script>

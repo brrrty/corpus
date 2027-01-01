@@ -1,0 +1,4 @@
+<script webc:setup>
+const page = { url: "own" };
+</script>
+<i @text="page.url"></i>

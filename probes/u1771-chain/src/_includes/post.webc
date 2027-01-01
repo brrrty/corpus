@@ -1,0 +1,4 @@
+---
+layout: base.webc
+---
+<article @raw="content"></article><x-foot></x-foot>

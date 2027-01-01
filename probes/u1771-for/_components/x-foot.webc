@@ -1,0 +1,1 @@
+<a webc:for="page of $data.collections.post" :href="page.url" @text="page.data.title"></a>

@@ -1,0 +1,1 @@
+<html><head><style @raw="getBundle('css')" webc:keep></style></head><body><b @text="shout(title)"></b><main @raw="content" webc:nokeep></main><x-foot></x-foot></body><script @raw="getBundle('js')" webc:keep></script></html>

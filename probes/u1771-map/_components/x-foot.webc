@@ -1,0 +1,1 @@
+<i @text="$data.collections.post.map(page => page.url).join()"></i>

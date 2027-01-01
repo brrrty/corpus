@@ -1,0 +1,1 @@
+<a class="page" :href="'/page/' + $data.page.url" @text="'page'"></a>

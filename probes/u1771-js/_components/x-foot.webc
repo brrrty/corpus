@@ -1,0 +1,1 @@
+<script webc:type="js">const page = $data.page; `<i>${page.url}</i>`</script>
