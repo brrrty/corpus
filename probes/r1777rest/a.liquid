@@ -1,0 +1,13 @@
+---
+permalink: /a.txt
+rows: [{n: a, k: 1}, {n: b}, {n: a, k: 2}]
+px: "3.5px"
+arr: [x, y, z]
+i: "-1"
+nothing: null
+---
+compact {{ rows | compact: "k" | map: "n" | join: "," }}
+uniq {{ rows | uniq: "n" | map: "k" | join: "," }}
+num {{ px | plus: 1 }} {{ px | times: 2 }} {{ "12abc" | minus: 2 }} {{ "abc" | plus: 1 }} {{ px | round }} {{ "3.7" | ceil }}
+blank {% if nothing == blank %}yes{% else %}no{% endif %} {% if nope == blank %}yes{% else %}no{% endif %}
+neg {{ arr[i] }} {{ arr[-1] }} {{ arr["-1"] }}
