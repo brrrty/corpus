@@ -1,0 +1,4 @@
+---js
+{pagination:{data:'collections.post',size:1,alias:'p',before:(l,d)=>l.map(i=>({...i.data,u:i.url}))},permalink:'/pg/{{ p.title }}/',eleventyComputed:{t:(d)=>d.p.title}}
+---
+{{ p.title }}{{ t }}{{ p.u }}{{ pagination.pages | length }}

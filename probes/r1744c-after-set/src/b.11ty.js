@@ -1,0 +1,1 @@
+module.exports=(d)=>`${d.fmt(2)}${d.when.getTime()}${d.good.size}`;

@@ -1,0 +1,1 @@
+{{ collections.post | pick('title') | join(',') }}{% for i in collections.post | by('A') %}{{ i.url }}{% endfor %}{% set w = collections.post | wrap %}{{ w.n }}{{ w.page }}{% for i in collections.post | aw %}{{ i.data.title }}{{ i.url }}{% endfor %}

@@ -1,0 +1,1 @@
+module.exports=(d)=>`${d.store&&1}${d.store!==undefined}${typeof d.store}${d.store===d.collections.post[0].data.store}`;

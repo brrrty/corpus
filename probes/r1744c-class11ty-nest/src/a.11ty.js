@@ -1,0 +1,1 @@
+module.exports=class{data(){return {title:'T',permalink:(d)=>`/q/${d.title}/`,eleventyComputed:{k:(d)=>({...d.page,t:d.title})}}} render(d){const {collections,...r}=d;return `${r.title}${r.k.t}${r.k.url}${'store' in r}`;}};

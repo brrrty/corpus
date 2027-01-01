@@ -1,0 +1,1 @@
+module.exports=async (c)=>{const {store,...o}=c;return {s:store,keys:Object.keys(o).length>0,l:[store,1]};};

@@ -1,0 +1,1 @@
+{% for i in collections.post | sort(true, false, 'data.title') %}{{ i.data.title }};{% endfor %}{% for k, v in collections.post | groupby('url') %}{{ k }};{% endfor %}

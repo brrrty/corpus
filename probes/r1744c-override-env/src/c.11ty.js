@@ -1,0 +1,1 @@
+module.exports={data:{store:{name:'J'}},render:(d)=>d.store.name};

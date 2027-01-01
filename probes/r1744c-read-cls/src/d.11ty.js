@@ -1,0 +1,1 @@
+module.exports=(d)=>`${d.collections.m[0].store}`;

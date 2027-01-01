@@ -1,0 +1,1 @@
+module.exports={eleventyComputed:{meta:{all:(d)=>({...d.page}),title:(d)=>'m'+d.title,st:(d)=>d.store}}};

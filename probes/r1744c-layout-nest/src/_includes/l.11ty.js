@@ -1,0 +1,1 @@
+module.exports=(d)=>{const c={...d,x:1};return `<main>${c.title}${c.content}</main>`;};

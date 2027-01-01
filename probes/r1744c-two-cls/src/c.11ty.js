@@ -1,0 +1,1 @@
+module.exports=function(d){const {k,...r}=d.other;return JSON.stringify(r)+[...[k,1]].length;};

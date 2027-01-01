@@ -1,0 +1,4 @@
+---js
+{title:'T',eleventyComputed:{x:(d)=>d.title+'x',y:(d)=>d.x+'y',z:'{{ y }}z',permalink:(d)=>`/c/${d.title}/`,copy:(d)=>({s:d.store,t:d.x})}}
+---
+{{ x }}{{ y }}{{ z }}{{ copy.t }}{{ page.url }}
