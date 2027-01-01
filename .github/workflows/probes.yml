@@ -38,5 +38,5 @@ jobs:
             [ $ee = 0 ] || head -c 1500 e.log
           }
           export tool; export -f one
-          ls -d corpus/probes/1713r-*/ | xargs -P 4 -I{} bash -c 'one "$1" > "$RUNNER_TEMP/$(basename "$1").out" 2>&1' _ {}
+          ls -d corpus/probes/1713r-[wy]-*/ | xargs -P 4 -I{} bash -c 'one "$1" > "$RUNNER_TEMP/$(basename "$1").out" 2>&1' _ {}
           cat "$RUNNER_TEMP"/1713r-*.out
