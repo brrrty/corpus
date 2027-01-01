@@ -1,0 +1,9 @@
+---
+pagination:
+  data: items
+  size: 1
+items: [a, b]
+eleventyComputed:
+  s: "c-{{ page.fileSlug }}"
+---
+{{ page.fileSlug }} {{ page.filePathStem }} {{ page.url }}| {{ s }}
