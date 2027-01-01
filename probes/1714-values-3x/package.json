@@ -1,0 +1,1 @@
+{ "name": "1714-values-3x", "private": true, "type": "module", "dependencies": { "@11ty/eleventy": "3.1.8" } }
