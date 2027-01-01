@@ -1,0 +1,12 @@
+---
+permalink: /n.html
+---
+{% set r = collections.reads %}{% for x in r %}{{ x.name }}{{ x.post.url }}{{ x.post.data.title }},{% endfor %}
+[{{ collections.reads.size }}] [{{ collections.reads.first }}] {{ collections.reads.length - 1 }} {{ collections.reads.total + 1 }}
+{% for k, v in collections.reads.byYear %}{{ k }}={{ v.length }};{% endfor %}
+{{ collections.reads.want | length }} {{ collections.reads.started | length }} {% if collections.reads.want.length %}w{% endif %}
+{% macro m(l) %}{% for x in l %}{{ x.name }}{% endfor %}:{{ l.total }}{% endmacro %}{{ m(collections.reads) }}
+{% include "inc.njk" %}
+{% for p in collections.pages %}{{ p.data.title }}{% endfor %} {{ collections.pages.size }} {{ collections.pages.first }} {{ collections.pages.entries[0] }} {{ collections.pages.label }}
+{% for p in collections.pages.featured %}{{ p.url }}{{ p.templateContent | safe }}{% endfor %}
+{{ collections.reads[7] }}|{{ collections.reads["-1"] }}|{{ collections.reads[-1] }}|{{ "x" if collections.reads else "y" }}|{{ "n" if not collections.reads }}

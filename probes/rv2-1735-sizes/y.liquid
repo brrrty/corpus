@@ -1,0 +1,4 @@
+---
+permalink: /y.html
+---
+{% if collections.nix == empty %}e{% endif %}{% for x in collections.nix %}x{% else %}else{% endfor %}{{ collections.nix.first }}|{{ collections.nix.when }}|{{ collections.nix.nil }}

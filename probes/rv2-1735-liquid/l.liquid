@@ -1,0 +1,13 @@
+---
+permalink: /l.html
+---
+{% assign r = collections.reads %}{% for x in r %}{{ x.name }}{{ x.post.url }}{{ x.post.data.title }},{% endfor %}
+{{ r.size }} {{ r.total | plus: 1 }} {{ r.byYear.y2024.size }} {{ r.byYear.y2023.size }} {% if r.size > 2 %}big{% endif %}
+{% for kv in r.byYear %}{{ kv[0] }}={{ kv[1].size }};{% endfor %}
+{% render "inc.liquid", list: collections.reads %}{% include "inc.liquid", list: collections.reads %}
+{% render "one.liquid" for collections.reads as x %}
+{% tablerow x in collections.reads cols: 2 %}{{ x.name }}{% endtablerow %}
+{{ collections.pages.size }} {{ collections.pages.first.data.title }} {{ collections.pages.last.data.title }} {{ collections.pages.entries[0] }} {{ collections.pages.label }} {{ collections.pages | size }}
+{% for p in collections.pages.featured %}{{ p.url }}{{ p.templateContent }}{% endfor %}
+{% if collections.reads == blank %}b{% else %}nb{% endif %} {% unless collections.reads %}u{% endunless %} {% if collections.reads == nil %}nil{% endif %}{% if collections.reads != empty %}ne{% endif %}
+{{ collections.reads[9] }}|{{ collections.reads["total"] }}|{{ collections.reads.want[0].name }}
