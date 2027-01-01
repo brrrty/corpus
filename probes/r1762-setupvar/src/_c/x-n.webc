@@ -1,0 +1,1 @@
+<script webc:setup>var all = $data.links; var n = all.length;</script><b @text="n + all.join()"></b>

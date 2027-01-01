@@ -1,0 +1,1 @@
+<script webc:setup>const fmt = (s) => s.toUpperCase();</script><b webc:for="p of $data.collections.posts" @text="fmt(p.data.title)"></b>

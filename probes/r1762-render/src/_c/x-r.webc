@@ -1,0 +1,1 @@
+<script webc:type="render">function(){ return "<b>" + this.$data.collections.posts.map(p=>p.data.title).join() + "</b>" }</script>

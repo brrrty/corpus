@@ -1,0 +1,4 @@
+---
+permalink: "'/q/' + page.fileSlug + '/'"
+---
+<ul><li webc:for="p of $data.collections.posts.reverse()" @text="p.data.title"></li></ul>

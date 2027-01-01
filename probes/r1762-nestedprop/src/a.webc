@@ -1,0 +1,1 @@
+<x-out :@items="$data.collections.posts.reverse()"></x-out>

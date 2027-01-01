@@ -1,0 +1,1 @@
+<p @text="memo($data.resume)+memo($data.resume)"></p>

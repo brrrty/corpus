@@ -1,0 +1,1 @@
+<p webc:for="j of $data.resume.jobs" @text="j.t"></p>

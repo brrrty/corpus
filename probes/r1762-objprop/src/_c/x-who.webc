@@ -1,0 +1,1 @@
+<b @text="who.name"></b><i webc:for="j of who.jobs" @text="j.t"></i>

@@ -1,0 +1,4 @@
+---
+permalink: "/w/index.html"
+---
+<p @text="titles($data.collections.posts)"></p>

@@ -1,0 +1,4 @@
+---
+layout: l.webc
+---
+<p @text="titles($data.collections.posts)"></p>
