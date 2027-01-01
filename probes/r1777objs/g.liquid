@@ -1,0 +1,6 @@
+---
+pagination: {data: items, size: 2, alias: its}
+items: [a, bb, ccc]
+permalink: /g{{ pagination.pageNumber }}.txt
+---
+{{ its | size }} {{ pagination.items | size }} {{ pagination.hrefs | size }} {{ pagination | size }} {{ pagination.size }}

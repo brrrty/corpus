@@ -1,0 +1,4 @@
+---
+permalink: /c.txt
+---
+{{ collections | size }} {{ collections.size }} {{ collections.all | size }} {{ collections.nope | size }} {{ collections.posts[0] | size }} {{ collections.posts[0].page | size }} {{ collections.posts[0].data.tags | size }}{% for p in collections.posts %}{{ forloop.length }}{{ p.data.title | size }}{% endfor %}
