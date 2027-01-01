@@ -1,0 +1,4 @@
+---js
+{ permalink: '/k.html', eleventyComputed: { n: (d) => d.collections.reads.total, f: (d) => (d.collections.reads.want || []).map((x) => x.name).join() } }
+---
+{{ n }} {{ f }}

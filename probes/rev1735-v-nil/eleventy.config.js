@@ -14,5 +14,5 @@ export default function (c) {
     l.size = 9; l.first = "own"; l.entries = ["e"];
     return l;
   });
-  c.addCollection("none", () => Object.assign([], { v: null }));
+  c.addCollection("nix", () => Object.assign([], { v: null }));
 }
