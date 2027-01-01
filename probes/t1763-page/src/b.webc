@@ -1,0 +1,4 @@
+---
+title: b
+---
+<b @text="shout(title)"></b><x-foot></x-foot>
