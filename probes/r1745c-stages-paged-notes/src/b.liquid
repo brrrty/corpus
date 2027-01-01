@@ -1,0 +1,10 @@
+---
+pagination:
+  data: l
+  size: 1
+l: [1, 2]
+permalink: "/b/{{ pagination.pageNumber }}{{ 'p' | n | slugify }}/"
+eleventyComputed:
+  x: "{{ 'x' | n }}"
+---
+{{ x }} {{ "b" | n }} {{ "c" | n }}
