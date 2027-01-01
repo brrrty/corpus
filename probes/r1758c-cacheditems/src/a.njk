@@ -1,0 +1,1 @@
+{% for t in collections.p | posts %}<{{ t.url }}{{ t.data.title }}>{% endfor %} {{ (collections.p | posts).length }} {% for t in collections.p | posts %}{{ t.content }}{% endfor %}
