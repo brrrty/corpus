@@ -1,0 +1,6 @@
+---
+permalink: '{% assign i = 0 | plus: 1 %}p{{ i }}/'
+eleventyComputed:
+  title: '{% assign j = 0 | plus: 1 %}t{{ j }}'
+---
+{{ i }}|{{ title }}|{{ j }}
