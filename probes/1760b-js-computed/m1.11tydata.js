@@ -1,1 +1,1 @@
-module.exports = { eleventyComputed: { label: (d) => d.title + d.collections.m.length + (d.collections.m[0].data.order) } };
+module.exports = { eleventyComputed: { label: (d) => d.title + (d.collections.m || []).length } };
