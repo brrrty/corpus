@@ -1,68 +1,72 @@
 name: Diag
 
-# A diagnostic build of one site with Brrrty, with extra logging patched into its
-# plugin in node_modules. Runs only on Actions; the artifact is data.
+# Whether a build that uses answers kept from the one before writes what a build without them does
+# (brrrty/brrrty#1766). Runs only on Actions; the artifacts are file names and counts.
 
 on:
   workflow_dispatch:
     inputs:
       brrrty_ref:
         default: main
-      repo:
-        default: nhoizey/activites.nicolas-hoizey.com
-      commit:
-        default: 39ce2706c2a48b99868dda2c41f881077f683b70
-      node:
-        default: "26"
 
 permissions:
   contents: read
 
 jobs:
-  diag:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          path: corpus
-          persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: brrrty/brrrty
           ref: ${{ inputs.brrrty_ref }}
-          path: brrrty
           persist-credentials: false
+      - run: cargo build --release --locked -p brrrty
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: brrrty
+          path: target/release/brrrty
+          retention-days: 1
+  site:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        site: [{"repo": "strngx/samachardaily", "commit": "33fe489b7919107132006e38acb78101ad7a8a02", "slug": "strngx__samachardaily", "node": "24"}, {"repo": "geshan/geshan.github.com", "commit": "a78715c036346978072e26bd0ca9536a2002e573", "slug": "geshan__geshan.github.com", "node": "24"}, {"repo": "jthingelstad/weekly.thingelstad.com", "commit": "d0d90f9212df9d020f2d032931afa4e963f129a8", "slug": "jthingelstad__weekly.thingelstad.com", "node": "24"}, {"repo": "chobbledotcom/chobble-template", "commit": "a6d3c200546ee1427b40f3edd7828b7bbc88b390", "slug": "chobbledotcom__chobble-template", "node": "24"}, {"repo": "sombriks/sombriks-hq", "commit": "f699d1a75ec9018d7605b6c23eac21c56b1154df", "slug": "sombriks__sombriks-hq", "node": "24"}, {"repo": "nhoizey/activites.nicolas-hoizey.com", "commit": "39ce2706c2a48b99868dda2c41f881077f683b70", "slug": "nhoizey__activites.nicolas-hoizey.com", "node": "26"}, {"repo": "jeremenichelli/jeremias.codes", "commit": "0b584b5dce025fbb16e3721aae0d4c393ab176b6", "slug": "jeremenichelli__jeremias.codes", "node": "20"}, {"repo": "IGNF/cartes.gouv.fr-documentation", "commit": "2b9055b8c37196f60fd26eb169f6b7ed2fa1e6ca", "slug": "IGNF__cartes.gouv.fr-documentation", "node": "24"}, {"repo": "andreacorinti/andreacorinti.com", "commit": "ea0a9d0a8c24e4b21cc0389930777f45fe8ecc10", "slug": "andreacorinti__andreacorinti.com", "node": "24"}, {"repo": "11ty/eleventy-base-blog", "commit": "ae47fc5ef40d8ebf53f0e185ee5f0e61e7e6e2d4", "slug": "11ty__eleventy-base-blog", "node": "22"}, {"repo": "Micah-T/micah-torcellini", "commit": "aa7cb6355e84ee582d542b856ea6f4b11a1ee7b5", "slug": "Micah-T__micah-torcellini", "node": "22"}, {"repo": "timklapdor/heart-soul-machine", "commit": "0c7466e87c1540c30e3c2fd6d1a5aead963e55d3", "slug": "timklapdor__heart-soul-machine", "node": "24"}, {"repo": "madrilene/lene.dev", "commit": "ea345cc2a2a784bc6650fa0a5f513be70515ca01", "slug": "madrilene__lene.dev", "node": "24"}, {"repo": "anistark/blog", "commit": "97581b0f781da3435bf45ab64c3cad0eef9e81f7", "slug": "anistark__blog", "node": "22"}, {"repo": "j-mes/j-m.es", "commit": "2616f28a9e0cbc42eaec7f3047e309c954c58f8e", "slug": "j-mes__j-m.es", "node": "24"}, {"repo": "danurbanowicz/halide", "commit": "bbf5a59f82dd40bab3d78c1dfa31bcf76089eecd", "slug": "danurbanowicz__halide", "node": "24"}, {"repo": "ita-design-system/eleventy-libdoc", "commit": "4772705839286769e233c7a447396979644cf3f5", "slug": "ita-design-system__eleventy-libdoc", "node": "24"}, {"repo": "LkeMitchll/interroban.gg", "commit": "03b5ed96e3ca2674a1ce2dd87d773047a55e2090", "slug": "LkeMitchll__interroban.gg", "node": "24"}, {"repo": "ai-code-rating/aicoderating.com", "commit": "1425b93991319827b26b6b0a03ca91cc272d6e8b", "slug": "ai-code-rating__aicoderating.com", "node": "24"}, {"repo": "alfredbaudisch/alfredbaudisch.com", "commit": "4a51a31493a9e641268e2497736b86683cfd4f50", "slug": "alfredbaudisch__alfredbaudisch.com", "node": "24"}, {"repo": "KostaD02/konstantinedatunishvili.com", "commit": "2ddf534da9da97496a982d4638763b6f5133ec55", "slug": "KostaD02__konstantinedatunishvili.com", "node": "24"}, {"repo": "aaronpinero/pinero-blog", "commit": "5d86f201dd0a75176abe6c34d8164b8df57cb24f", "slug": "aaronpinero__pinero-blog", "node": "24"}, {"repo": "redbrick/atlas", "commit": "cffc6e4924289ea7147d863657c8a8e2e0c52d45", "slug": "redbrick__atlas", "node": "24"}, {"repo": "nicoboga4075/Portfolio", "commit": "f1f396f43ac769d3e7999bd0356a2b42ff198f02", "slug": "nicoboga4075__Portfolio", "node": "22"}, {"repo": "trongthanh/thanh.im", "commit": "8a8cf79572b96a9bfcec770df6d9439aac2fadce", "slug": "trongthanh__thanh.im", "node": "22"}, {"repo": "Duosmium/duosmium", "commit": "3389042973bae2d19578038a081bc856dc1be82c", "slug": "Duosmium__duosmium", "node": "20"}, {"repo": "trailangeles/trailangeles", "commit": "7e34cae60bc480e0c03a0c5870cf0f0dd9f635c3", "slug": "trailangeles__trailangeles", "node": "24"}, {"repo": "dekopon-agents/dekopon-agents.github.io", "commit": "fc3eef70b6b621774872bcc61760e53fe5fe20e8", "slug": "dekopon-agents__dekopon-agents.github.io", "node": "24"}, {"repo": "ixartz/Eleventy-Starter-Boilerplate", "commit": "44e8403e8f5664645221bc4f289ddeee7e1efc58", "slug": "ixartz__Eleventy-Starter-Boilerplate", "node": "24"}, {"repo": "TWWorks-org/eu-agency-eleventy-starter", "commit": "d171e4a11cf42743947e35fa99302e3e8181bba2", "slug": "TWWorks-org__eu-agency-eleventy-starter", "node": "24"}, {"repo": "yinkakun/eleventy-duo", "commit": "e080d088bb0b445ad1864b621b097b9382348b53", "slug": "yinkakun__eleventy-duo", "node": "24"}, {"repo": "tndsn/thomas-anderson.net", "commit": "513022add33d401c91da3ee04bb7c9904d7e73d6", "slug": "tndsn__thomas-anderson.net", "node": "24"}]
+    steps:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: ${{ inputs.node }}
-      - name: Build brrrty
-        working-directory: brrrty
-        run: cargo build --release --locked -p brrrty
-      - name: Site, patched plugin, build
+          node-version: ${{ matrix.site.node }}
+      - run: gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n brrrty -D "$RUNNER_TEMP/bin" && chmod +x "$RUNNER_TEMP/bin/brrrty"
         env:
-          REPO: ${{ inputs.repo }}
-          SHA: ${{ inputs.commit }}
+          GH_TOKEN: ${{ github.token }}
+      - name: Build three times and compare
+        env:
+          REPO: ${{ matrix.site.repo }}
+          SHA: ${{ matrix.site.commit }}
         run: |
           git init -q site && cd site
           git fetch -q --depth 1 "https://github.com/$REPO.git" "$SHA" && git checkout -q FETCH_HEAD
-          npm ci --no-audit --no-fund > "$RUNNER_TEMP/install.log" 2>&1
-          node "$GITHUB_WORKSPACE/corpus/diag/patch-pack11ty.mjs" node_modules/eleventy-plugin-pack11ty/_11ty/assets.js
-          "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" init --yes --dir . > "$RUNNER_TEMP/init.log" 2>&1 || true
-          SOURCE_DATE_EPOCH=1700000000 "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" build --quiet --output "$RUNNER_TEMP/out" > "$RUNNER_TEMP/build.log" 2>&1 || echo "exit=$?" >> "$RUNNER_TEMP/build.log"
-          grep -c DIAG "$RUNNER_TEMP/build.log" || true
-          rm -rf _site
-          npx @11ty/eleventy > "$RUNNER_TEMP/11ty.log" 2>&1 || echo "exit=$?" >> "$RUNNER_TEMP/11ty.log"
-          find _site -path '*11tydata*' > "$RUNNER_TEMP/11ty-11tydata-files.txt" 2>&1 || true
-          for f in $(find _site -path '*11tydata*' -type f | head -3); do echo "== $f" >> "$RUNNER_TEMP/11ty-11tydata-files.txt"; head -c 300 "$f" >> "$RUNNER_TEMP/11ty-11tydata-files.txt"; done
-          ls "$RUNNER_TEMP/out/assets/sass" 2>&1 | head -40 || true
+          npm ci --no-audit --no-fund > "$RUNNER_TEMP/install.log" 2>&1 || npm install --no-audit --no-fund >> "$RUNNER_TEMP/install.log" 2>&1
+          B="$RUNNER_TEMP/bin/brrrty"; T="$RUNNER_TEMP"; mkdir -p "$T/res"
+          "$B" init --yes --dir . > "$T/init.log" 2>&1 || true
+          export BRRRTY_JS_TRACE=1
+          run() { XDG_CACHE_HOME="$T/$1" timeout 400 "$B" build --output "$T/$2" > "$T/$2.log" 2>&1; echo "$2 exit=$? $(grep -a 'answered from the builds before' "$T/$2.log" | tail -1)" | tee -a "$T/res/summary.txt"; }
+          run c0 warm
+          run c1 a
+          run c1 kept
+          run c2 b
+          du -sk "$T"/c1/brrrty/kept-calls 2>/dev/null | cut -f1 | sed 's/^/kept KB: /' | tee -a "$T/res/summary.txt"
+          diff -rq "$T/a" "$T/b" | sed "s#$T/##g" | sort > "$T/res/fresh-differs.txt" || true
+          diff -rq "$T/b" "$T/kept" | sed "s#$T/##g" | sort > "$T/res/kept-differs.txt" || true
+          echo "files $(find "$T/a" -type f | wc -l), fresh differ $(wc -l < "$T/res/fresh-differs.txt"), kept differ $(wc -l < "$T/res/kept-differs.txt")" | tee -a "$T/res/summary.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: diag
-          path: |
-            ${{ runner.temp }}/build.log
-            ${{ runner.temp }}/init.log
-            ${{ runner.temp }}/11ty.log
-            ${{ runner.temp }}/11ty-11tydata-files.txt
+          name: kept-${{ matrix.site.slug }}
+          path: ${{ runner.temp }}/res
           retention-days: 1
