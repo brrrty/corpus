@@ -1,0 +1,1 @@
+<style webc:bucket="critical">h1 { color: red }</style><style>p { color: blue }</style><script>console.log(1)</script><script webc:setup>const label = "card";</script><h1 @text="label"></h1>

@@ -1,0 +1,1 @@
+<!doctype html><html><head><style @raw="getBundle('css', 'critical')" webc:keep></style><style @raw="getBundle('css')" webc:keep></style></head><body><x-card></x-card><main @raw="content" webc:nokeep></main><script @raw="getBundle('js')" webc:keep></script></body></html>
