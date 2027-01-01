@@ -1,6 +1,6 @@
 name: Probes
 
-# Branch copy for the review of brrrty/brrrty#1749: our own fixtures, built with real 11ty and
+# Branch copy for the redo of brrrty/brrrty#1749: our own fixtures, built with real 11ty and
 # with the pull request's Brrrty (the `bin` artifact of a corpus run).
 on:
   workflow_dispatch:
@@ -28,7 +28,7 @@ jobs:
         with:
           name: bin
           path: ${{ runner.temp }}/bin
-          run-id: 53108002026
+          run-id: 53113389391
           github-token: ${{ github.token }}
       - name: Build each probe both ways
         env:
