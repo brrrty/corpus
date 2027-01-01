@@ -1,0 +1,1 @@
+{% macro m(a = 1 | count) %}{{ a }}{% endmacro %}{{ m() }}{{ m() }}{% for i in 2 | range %}{{ i }}{% endfor %},{% for i in 2 | range %}{{ i }}{% endfor %} {{ [1 | count, 1 | count] | join('-') }}
