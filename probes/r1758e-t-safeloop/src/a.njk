@@ -1,0 +1,4 @@
+---
+lang: de
+---
+<h1>{{ 'home' | t }}</h1>{% set rows = [] %}{% for n in ['x', 'y'] %}{% set z = rows.push(('<li>' + n + '</li>') | safe) %}{% endfor %}<ul>{% for r in rows %}{{ r }}{% endfor %}</ul><p>{{ 'about' | t }}</p>

@@ -1,0 +1,4 @@
+---
+lang: de
+---
+{% set rows = [] %}{{ 'home' | t }}{% set x = rows.push('<b>1</b>' | safe) %} {{ 'about' | t }} {{ rows | join | safe }}

@@ -1,0 +1,1 @@
+{% set rows = [] %}{{ 1 | count }}{% set x = rows.push('<b>1</b>' | safe) %} {{ 1 | count }} {{ rows | join | safe }}

@@ -1,0 +1,4 @@
+---
+lang: de
+---
+{% macro li(n) %}<li>{{ n }}</li>{% endmacro %}{% set rows = [] %}{% for n in ['x', 'y'] %}{% set z = rows.push(li(n)) %}{% endfor %}<h1>{{ 'home' | t }}</h1>{% for r in rows %}{{ r }}{% endfor %}<p>{{ 'about' | t }}</p>
