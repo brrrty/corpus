@@ -75,7 +75,7 @@ jobs:
               to="$RUNNER_TEMP/out/$name/$b$flag"; mkdir -p "$to"
               rm -rf "$work.b"; cp -r "$work" "$work.b"; rm -rf "$work.b/_site"
               (cd "$work.b" && "$bin" build $flag > "$to/log.txt" 2>&1; echo "exit=$?" >> "$to/log.txt") || true
-              if diff -r "$work/_site" "$work.b/_site" > "$to/diff.txt" 2>&1; then r=same; elif grep -q exit=0 "$to/log.txt"; then r=DIFFERENT; else r="refused, $(grep -c '^diff' "$to/diff.txt") differ"; fi
+              if diff -r "$work/_site" "$work.b/_site" > "$to/diff.txt" 2>&1; then r=same; elif grep -q exit=0 "$to/log.txt"; then r=DIFFERENT; else r="refused, $(grep -c '^diff' "$to/diff.txt" || true) differ"; fi
               echo "RESULT $name $b $flag: $r" | tee -a "$RUNNER_TEMP/results.txt"
             done; done
             (cd "$work" && cp -r _site build.log *.log "$RUNNER_TEMP/out/$name"/ 2>/dev/null) || true
