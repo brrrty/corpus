@@ -1,0 +1,1 @@
+{% if nope %}x{% endif %}{% assign l = "nest" %}{% layout l %}{% unless nope %}{% block n %}c{% cycle "a", "b" %}{% endblock %}{% endunless %}{% cycle "a", "b" %}

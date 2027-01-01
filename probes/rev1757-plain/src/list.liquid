@@ -1,0 +1,1 @@
+{% layout "layouts/base" %}{% block title %}List - {{ block.super }}{% endblock %}{% block main %}{% for p in collections.post %}[{{ p.templateContent }}]{% endfor %}{% endblock %}

@@ -1,0 +1,5 @@
+<!doctype html>
+<title>{%- block title -%}{{ title | default: "Site" }}{%- endblock -%}</title>
+<nav>{% for p in collections.post %}<a href="{{ p.url }}"{% if p.url == page.url %} class="on"{% endif %}>{{ p.data.title }}</a>{% endfor %}</nav>
+<main>{% block main %}<article>{% block inner %}dinner{% endblock %}</article>{% endblock %}</main>
+{% for i in (1..2) %}{% block row %}r{{ forloop.index }}{% endblock %}{% endfor %}

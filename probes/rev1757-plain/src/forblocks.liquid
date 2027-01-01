@@ -1,0 +1,1 @@
+{% layout "nest" %}{% for p in collections.post %}{% if p.data.title == "Post 2" %}{% block n %}{{ p.url }}{{ title }}{{ v }}{% endblock %}{% endif %}{% endfor %}{% assign v = "vee" %}

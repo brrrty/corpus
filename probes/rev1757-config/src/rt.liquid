@@ -1,0 +1,4 @@
+---
+t: outer
+---
+{% layout "base" %}{% block main %}{% renderTemplate "liquid", "data" %}{% layout "base" %}{% block main %}rt {{ t }}{% endblock %}{% endrenderTemplate %}{% endblock %}
