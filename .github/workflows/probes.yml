@@ -25,7 +25,8 @@ jobs:
           tool="$RUNNER_TEMP/tool"; mkdir -p "$tool"
           cp corpus/probes/1713r-order/package.json "$tool"
           (cd "$tool" && npm install --no-audit --no-fund >/dev/null 2>&1; npm ls prismjs)
-          for d in corpus/probes/1713r-*/; do
+          one() {
+            d=$1
             n=$(basename "$d"); w="$RUNNER_TEMP/w/$n"; mkdir -p "$w"; cp -r "$d". "$w"; cp -r "$tool/node_modules" "$w/"
             cd "$w"
             node node_modules/@11ty/eleventy/cmd.cjs --output=_e > e.log 2>&1; ee=$?
@@ -35,6 +36,7 @@ jobs:
             [ $be = 0 ] || head -c 1500 b.log
             "$GITHUB_WORKSPACE/brrrty/target/debug/brrrty" build --no-order-check --output _n > n.log 2>&1; echo "no order check: brrrty=$?"; diff -rq _e _n
             [ $ee = 0 ] || head -c 1500 e.log
-            cd "$GITHUB_WORKSPACE"
-          done
-          true
+          }
+          export tool; export -f one
+          ls -d corpus/probes/1713r-*/ | xargs -P 4 -I{} bash -c 'one "$1" > "$RUNNER_TEMP/$(basename "$1").out" 2>&1' _ {}
+          cat "$RUNNER_TEMP"/1713r-*.out
