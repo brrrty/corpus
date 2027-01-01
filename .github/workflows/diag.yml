@@ -41,9 +41,11 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ matrix.site.node }}
-      - run: gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n brrrty -D "$RUNNER_TEMP/bin" && chmod +x "$RUNNER_TEMP/bin/brrrty"
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: brrrty
+          path: ${{ runner.temp }}/bin
+      - run: chmod +x "$RUNNER_TEMP/bin/brrrty"
       - name: Build three times and compare
         env:
           REPO: ${{ matrix.site.repo }}
