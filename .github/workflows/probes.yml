@@ -1,68 +1,39 @@
 name: Probes
-
-# Runs real 11ty on tiny original fixtures in probes/ and uploads what it
-# wrote, so Brrrty's tickets can be settled against 11ty's real behaviour.
-# The fixtures are ours; 11ty is installed from npm here only. Read-only
-# contents, no secrets, no caches. Readers treat the artifact as untrusted data.
-
 on:
   workflow_dispatch:
-    inputs:
-      version:
-        description: "@11ty/eleventy version"
-        default: 3.1.8
-      node:
-        description: "Node major"
-        default: "22"
-      probe:
-        description: Only directories under probes/ that start with this; empty runs all
-        default: ""
-
 permissions:
   contents: read
-
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
+    strategy:
+      matrix:
+        ref: [main, fix/1225-library-front-matter]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+        with: { path: corpus, persist-credentials: false }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { repository: brrrty/brrrty, ref: "${{ matrix.ref }}", path: brrrty, persist-credentials: false }
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: ${{ inputs.node }}
-      - name: Install 11ty
-        env:
-          VERSION: ${{ inputs.version }}
+        with: { node-version: "22" }
+      - run: cargo build --locked -p brrrty
+        working-directory: brrrty
+      - name: Compare
         run: |
-          mkdir -p "$RUNNER_TEMP/tool"
-          cd "$RUNNER_TEMP/tool"
-          npm init -y >/dev/null
-          npm install --no-audit --no-fund "@11ty/eleventy@$VERSION"
-      - name: Run probes
-        env:
-          ONLY: ${{ inputs.probe }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/out"
-          # 3.x ships cmd.cjs; older versions cmd.js.
-          CMD="$RUNNER_TEMP/tool/node_modules/@11ty/eleventy/cmd.cjs"
-          [ -f "$CMD" ] || CMD="$RUNNER_TEMP/tool/node_modules/@11ty/eleventy/cmd.js"
-          for d in probes/*/; do
-            name=$(basename "$d")
-            if [ -n "$ONLY" ] && [[ "$name" != "$ONLY"* ]]; then continue; fi
-            work="$RUNNER_TEMP/work/$name"
-            mkdir -p "$work"
-            cp -r "$d". "$work"/
-            if grep -q '"dependencies"' "$work/package.json"; then (cd "$work" && npm install --no-audit --no-fund >install.log 2>&1 || true); fi
-            (cd "$work" && node "$CMD" > build.log 2>&1; echo "exit=$?" >> build.log) || true
-            mkdir -p "$RUNNER_TEMP/out/$name"
-            (cd "$work" && cp -r _site build.log *.log "$RUNNER_TEMP/out/$name"/ 2>/dev/null) || true
-            (cd "$RUNNER_TEMP/out/$name" && find . -type f | sort > files.txt)
+          set +e
+          tool="$RUNNER_TEMP/tool"; mkdir -p "$tool"
+          cp corpus/probes/1713r-order/package.json "$tool"
+          (cd "$tool" && npm install --no-audit --no-fund >/dev/null 2>&1; npm ls prismjs)
+          for d in corpus/probes/1713r-*/; do
+            n=$(basename "$d"); w="$RUNNER_TEMP/w/$n"; mkdir -p "$w"; cp -r "$d". "$w"; cp -r "$tool/node_modules" "$w/"
+            cd "$w"
+            node node_modules/@11ty/eleventy/cmd.cjs --output=_e > e.log 2>&1; ee=$?
+            "$GITHUB_WORKSPACE/brrrty/target/debug/brrrty" build --output _b > b.log 2>&1; be=$?
+            echo "=== $n 11ty=$ee brrrty=$be"
+            diff -r _e _b && echo IDENTICAL
+            [ $be = 0 ] || head -c 1500 b.log
+            [ $ee = 0 ] || head -c 1500 e.log
+            cd "$GITHUB_WORKSPACE"
           done
-          cat "$RUNNER_TEMP"/out/*/build.log
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: probes
-          path: ${{ runner.temp }}/out
-          retention-days: 7
+          true
