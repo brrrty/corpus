@@ -1,0 +1,1 @@
+module.exports=({title,...rest})=>'x'+rest.page.url

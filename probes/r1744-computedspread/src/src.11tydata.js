@@ -1,0 +1,1 @@
+module.exports={eleventyComputed:{t:d=>{const {allowed,...r}=d;return 'c'+r.page.url}}}
