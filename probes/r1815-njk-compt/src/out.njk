@@ -1,0 +1,6 @@
+---
+permalink: /out.txt
+eleventyComputed:
+  z: "{{ collections.d1.newest | t }}"
+---
+{{ z }}|{{ collections.d1.posts | t }}

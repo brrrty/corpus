@@ -1,0 +1,1 @@
+module.exports = class { data(){return {permalink:"/out.txt"}} render(d){ return d.collections.d1.posts.map(p=>p.data.title).join(""); } };

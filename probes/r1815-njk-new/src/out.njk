@@ -1,0 +1,4 @@
+---
+permalink: /out.txt
+---
+{% for p in collections.d1.newest %}{{ p.data.title }}{% endfor %}{% for p in collections.d1.posts %}{{ p.data.title }}{% endfor %}

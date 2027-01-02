@@ -1,0 +1,1 @@
+module.exports = class { data(){return {permalink:"/out.txt"}} render(d){ return String(d.collections.all.length); } };

@@ -1,0 +1,8 @@
+---
+pagination:
+  data: collections.d1.newest
+  size: 1
+  alias: q
+permalink: "/{{ q.data.title }}{{ pagination.pageNumber }}.txt"
+---
+{{ q.data.title }}

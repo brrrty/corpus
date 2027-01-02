@@ -1,0 +1,8 @@
+---
+pagination:
+  data: collections.d1.newest
+  size: 1
+  reverse: true
+permalink: "/o{{ pagination.pageNumber }}.txt"
+---
+{{ pagination.items | t }}

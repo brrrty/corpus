@@ -1,0 +1,4 @@
+---
+permalink: /out.txt
+---
+{% for y in collections.d2 %}{{ y.year }}{% for p in y.newest %}{{ p.data.title }}{% endfor %}{% endfor %}

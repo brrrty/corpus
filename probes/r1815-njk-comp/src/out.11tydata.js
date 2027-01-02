@@ -1,0 +1,1 @@
+module.exports={eleventyComputed:{z:(d)=>d.collections.d1?d.collections.d1.posts.length:0}};
