@@ -1,0 +1,8 @@
+---
+permalink: /feed.json
+eleventyExcludeFromCollections: true
+eleventyImport:
+  collections: [all]
+---
+{% for p in collections.all %}{{ p.url }}={{ p | safeContent | dump | safe }}
+{% endfor %}
