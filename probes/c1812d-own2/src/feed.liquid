@@ -1,0 +1,12 @@
+---
+permalink: /feed{{ pagination.pageNumber }}.html
+pagination:
+  data: nums
+  size: 1
+  addAllPagesToCollections: true
+nums: [1, 2]
+tags: own
+date: 2023-01-01
+---
+n{{ pagination.pageNumber }} {% for p in collections.all %}{% if p.url == '/zed/' %}{{ p.templateContent }}{% endif %}{% endfor %}{% for p in collections.own %}{% if p.url != page.url %}{{ p.url }}={{ p | excerpt }}
+{% endif %}{% endfor %}
