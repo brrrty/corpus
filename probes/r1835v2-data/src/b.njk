@@ -1,0 +1,6 @@
+---
+eleventyComputed:
+  k: "{% renderFile './src/_includes/g.njk', {v: z} %}"
+  z: "late"
+---
+{{ k | safe }}

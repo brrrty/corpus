@@ -1,0 +1,5 @@
+---
+eleventyComputed:
+  k: '{{ "{{ 1 | plus: 4 }}" | renderContent: "liquid" }}'
+---
+{{ k }}

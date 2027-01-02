@@ -1,0 +1,6 @@
+---
+w: dd
+eleventyComputed:
+  k: "{% renderFile './src/_includes/g.liquid', {v: w}, 'liquid' %}"
+---
+{{ k | safe }}
