@@ -1,0 +1,13 @@
+---
+tags: posts
+title: Hi
+date: 2024-01-02
+---
+{% css %}a{}{% endcss %}{% css "x" %}x{}{% endcss %}<style>s{}</style><link rel="stylesheet" href="{% getBundleFileUrl "css" %}">
+<a href="{% getBundleFileUrl "css" %}?q=1#h">q</a>
+<a href=" {% getBundleFileUrl "css" %} ">s</a>
+<a href="{% getBundleFileUrl "css", "default,x" %}">two</a>
+<a href="{% getBundleFileUrl "css", "nothing" %}">none</a>
+<a href="https://o.org{% getBundleFileUrl "css" %}">full</a>
+<img srcset="{% getBundleFileUrl "css" %} 1x, {% getBundleFileUrl "css", "x" %} 2x">
+<p title="{% getBundleFileUrl "css" %}">{% getBundleFileUrl "css" %}</p>
