@@ -1,0 +1,11 @@
+---
+date: 2022-01-03
+pagination:
+  data: collections.post
+  size: 1
+  alias: p
+permalink: "pag/{{ p.fileSlug }}/"
+eleventyComputed:
+  title: "x{{ p.data.title }}"
+---
+{% render "u.liquid" %}{% render "deep.liquid" %}{{ title }}

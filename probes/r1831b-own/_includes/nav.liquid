@@ -1,0 +1,1 @@
+{% assign items = collections.post | where: "data.nav", true %}{{ items.size }}{% assign r = collections.post | reverse %}{% for i in r limit: 1 %}{{ i.url }}{% endfor %}{% case page.fileSlug %}{% when "one" %}ONE{% else %}other{% endcase %}{% if collections.missing %}y{% else %}n{% endif %}{{ collections.missing.size }}
