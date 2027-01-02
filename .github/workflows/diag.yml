@@ -1,19 +1,13 @@
 name: Diag
 
-# A diagnostic build of one site with Brrrty, with extra logging patched into its
-# plugin in node_modules. Runs only on Actions; the artifact is data.
+# CPU profiles of one site's build with 11ty and with Brrrty after an edit, on one runner. Runs only
+# on Actions; the artifact is data.
 
 on:
   workflow_dispatch:
     inputs:
       brrrty_ref:
         default: main
-      repo:
-        default: nhoizey/activites.nicolas-hoizey.com
-      commit:
-        default: 39ce2706c2a48b99868dda2c41f881077f683b70
-      node:
-        default: "26"
 
 permissions:
   contents: read
@@ -21,7 +15,17 @@ permissions:
 jobs:
   diag:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { repo: vanzasetia/personal-website, slug: vanzasetia__personal-website, commit: 4012c1e2ad54af4323dc1cc6f9b56a13fa9d7f7a, node: "24" }
+          - { repo: broeker/spacebook, slug: broeker__spacebook, commit: e06e20b05b191e068657da8458c6220c678da573, node: "20" }
+          - { repo: andrewdisley/tlicycling-static, slug: andrewdisley__tlicycling-static, commit: 135dbb93243cf1b5fc88ae1024dbd8821a951ef2, node: "18" }
+          - { repo: jeremenichelli/jeremias.codes, slug: jeremenichelli__jeremias.codes, commit: 0b584b5dce025fbb16e3721aae0d4c393ab176b6, node: "20" }
+          - { repo: netlify-templates/eleventy-blog-starter, slug: netlify-templates__eleventy-blog-starter, commit: 109079b6ad175f56ebfc9b09115d77fee172d3a4, node: "20" }
+          - { repo: iDiagoValeta/La-Terminal, slug: iDiagoValeta__La-Terminal, commit: c0f4025d245dc3a22ac1124dc4cb37269cff22f1, node: "24" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -35,34 +39,50 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: ${{ inputs.node }}
+          node-version: ${{ matrix.node }}
       - name: Build brrrty
         working-directory: brrrty
-        run: cargo build --release --locked -p brrrty
-      - name: Site, patched plugin, build
         env:
-          REPO: ${{ inputs.repo }}
-          SHA: ${{ inputs.commit }}
+          CARGO_PROFILE_RELEASE_DEBUG: "0"
+          CARGO_PROFILE_RELEASE_STRIP: "none"
+          RUSTFLAGS: "-C force-frame-pointers=yes"
+        run: |
+          cargo build --release --locked -p brrrty
+          sudo apt-get update -qq && sudo apt-get install -y -qq "linux-tools-$(uname -r)" linux-tools-common > /dev/null
+          sudo sysctl -q kernel.perf_event_paranoid=-1 kernel.kptr_restrict=0
+      - name: Time and profile
+        env:
+          REPO: ${{ matrix.repo }}
+          SHA: ${{ matrix.commit }}
         run: |
           git init -q site && cd site
           git fetch -q --depth 1 "https://github.com/$REPO.git" "$SHA" && git checkout -q FETCH_HEAD
-          npm ci --no-audit --no-fund > "$RUNNER_TEMP/install.log" 2>&1
-          node "$GITHUB_WORKSPACE/corpus/diag/patch-pack11ty.mjs" node_modules/eleventy-plugin-pack11ty/_11ty/assets.js
-          "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" init --yes --dir . > "$RUNNER_TEMP/init.log" 2>&1 || true
-          SOURCE_DATE_EPOCH=1700000000 "$GITHUB_WORKSPACE/brrrty/target/release/brrrty" build --quiet --output "$RUNNER_TEMP/out" > "$RUNNER_TEMP/build.log" 2>&1 || echo "exit=$?" >> "$RUNNER_TEMP/build.log"
-          grep -c DIAG "$RUNNER_TEMP/build.log" || true
-          rm -rf _site
-          npx @11ty/eleventy > "$RUNNER_TEMP/11ty.log" 2>&1 || echo "exit=$?" >> "$RUNNER_TEMP/11ty.log"
-          find _site -path '*11tydata*' > "$RUNNER_TEMP/11ty-11tydata-files.txt" 2>&1 || true
-          for f in $(find _site -path '*11tydata*' -type f | head -3); do echo "== $f" >> "$RUNNER_TEMP/11ty-11tydata-files.txt"; head -c 300 "$f" >> "$RUNNER_TEMP/11ty-11tydata-files.txt"; done
-          ls "$RUNNER_TEMP/out/assets/sass" 2>&1 | head -40 || true
+          npm ci --no-audit --no-fund > "$RUNNER_TEMP/install.log" 2>&1 || npm install --no-audit --no-fund >> "$RUNNER_TEMP/install.log" 2>&1
+          B="$GITHUB_WORKSPACE/brrrty/target/release/brrrty"
+          R="$RUNNER_TEMP/res"; mkdir -p "$R/eleventy" "$R/brrrty"
+          "$B" init --yes --dir . > "$R/init.log" 2>&1 || true
+          ms() { local s=$(date +%s%N); "$@" > "$R/last.log" 2>&1 || echo "exit=$?" >> "$R/times.txt"; echo $(( ($(date +%s%N) - s) / 1000000 )); }
+          "$B" build --output "$RUNNER_TEMP/out" > "$R/first.log" 2>&1 || true
+          for i in 1 2 3 4 5; do
+            echo "11ty $(ms node node_modules/@11ty/eleventy/cmd.cjs --output="$RUNNER_TEMP/ref")" >> "$R/times.txt"
+            echo "brrrty $(ms "$B" build --output "$RUNNER_TEMP/out")" >> "$R/times.txt"
+          done
+          node --cpu-prof --cpu-prof-dir="$R/eleventy" node_modules/@11ty/eleventy/cmd.cjs --output="$RUNNER_TEMP/ref" > /dev/null 2>&1 || true
+          BRRRTY_JS_TRACE=1 "$B" build --output "$RUNNER_TEMP/out" > "$R/trace-plain.log" 2>&1 || true
+          perf record -F 999 -g -o "$RUNNER_TEMP/perf.data" "$B" build --output "$RUNNER_TEMP/out" > "$R/perf.log" 2>&1 || true
+          perf report -i "$RUNNER_TEMP/perf.data" --no-children --no-inline --comm brrrty -g none --percent-limit 0.2 --stdio > "$R/perf-self.txt" 2>/dev/null || true
+          perf report -i "$RUNNER_TEMP/perf.data" --children --no-inline --comm brrrty -g none --percent-limit 0.5 --stdio > "$R/perf-children.txt" 2>/dev/null || true
+          export PROF_DIR="$R/brrrty"
+          printf '#!/bin/sh\nexec "%s" --require "%s" "$@"\n' "$(command -v node)" "$GITHUB_WORKSPACE/corpus/prof.cjs" > "$RUNNER_TEMP/node-wrap"
+          chmod +x "$RUNNER_TEMP/node-wrap"
+          export BRRRTY_NODE="$RUNNER_TEMP/node-wrap"
+          "$B" build --output "$RUNNER_TEMP/out" > /dev/null 2>&1 || true
+          rm -f "$R/brrrty/"*
+          BRRRTY_JS_TRACE=1 "$B" build --output "$RUNNER_TEMP/out" > "$R/trace.log" 2>&1 || true
+          cat "$R/times.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: diag
-          path: |
-            ${{ runner.temp }}/build.log
-            ${{ runner.temp }}/init.log
-            ${{ runner.temp }}/11ty.log
-            ${{ runner.temp }}/11ty-11tydata-files.txt
+          name: diag-${{ matrix.slug }}
+          path: ${{ runner.temp }}/res
           retention-days: 1
