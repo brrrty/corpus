@@ -1,0 +1,9 @@
+---
+pagination:
+  data: d.items
+  size: 1
+  alias: it
+permalink: "pg/{{ pagination.pageNumber }}/"
+---
+{% render "url.liquid" %}{% render "list.liquid" %}[{% render "pag.liquid" %}]
+{% node %}

@@ -1,0 +1,17 @@
+---
+layout: base.liquid
+tags: post
+title: T
+---
+plain:{% render "part.liquid" %}
+loop:{% for i in (1..2) %}{% render "url.liquid" %}{% endfor %}
+list:{% render "list.liquid" %}
+exp:{% render "exp.liquid" %}
+args:{% render "url.liquid", page: title %}
+nil:{% render "url.liquid", page: nothing %}
+inc:{% include "assign.liquid" %}{{ page.url }}
+rassign:{% render "assign.liquid" %}{{ page.url }}
+incr:{% render "incr.liquid" %}
+iff:{% render "if.liquid" %}
+fn:{% render "fn.liquid" %}
+paired:{% render "paired.liquid" %}

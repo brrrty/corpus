@@ -1,0 +1,1 @@
+{% assign x = collections.post | where_exp: "i", "i.url == page.url" %}{{ x.size }}{% assign y = collections.post | where: "url", page.url %}{{ y.size }}{% assign z = collections.post | map: "url" | join: "," %}{{ z }}

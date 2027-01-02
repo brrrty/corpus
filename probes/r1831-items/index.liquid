@@ -1,0 +1,1 @@
+{{ d.items | map: "page" | size }}{% assign w = d.items | where: "page" %}{{ w | size }}{{ d.items | map: "page.url" | join: "," }}

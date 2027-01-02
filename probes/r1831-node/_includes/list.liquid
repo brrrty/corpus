@@ -1,0 +1,1 @@
+{% for p in collections.post %}<{{ p.url }}{% if p.url == page.url %}*{% endif %}{{ p.data.title }}>{% endfor %}{% node %}
