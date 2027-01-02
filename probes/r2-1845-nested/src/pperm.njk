@@ -1,0 +1,10 @@
+---
+date: 2020-01-03
+list: [x, y, z]
+tags: t
+layout: l.njk
+pagination: { data: list, size: 1, alias: it, addAllPagesToCollections: true }
+permalink: "pp/{{ it }}/"
+meta: { a: 1, b: 2 }
+---
+{{ page | jsond }} {% tp %}

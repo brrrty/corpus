@@ -1,0 +1,8 @@
+---
+date: 2020-01-08
+tags: t
+eleventyComputed:
+  permalink: "/cc{{ page.fileSlug }}/"
+  o: "{{ page.outputPath }}"
+---
+{{ o }} {{ page | jsond }} {% for k in page %}{{ k[0] }};{% endfor %}

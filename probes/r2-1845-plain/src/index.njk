@@ -1,0 +1,7 @@
+---
+date: 2020-01-01
+---
+{% for p in collections.sorted %}{{ p.outputPath }} {{ p.url }} {{ p.data.page | keynames }}
+{% endfor %}{{ collections.sorted | raws }}
+{% for k, v in page %}{{ k }};{% endfor %} {% tp %}
+[{{ page.rawInput }}]

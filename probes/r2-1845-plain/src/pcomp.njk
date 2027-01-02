@@ -1,0 +1,10 @@
+---
+date: 2020-01-04
+list: [x, y]
+tags: t
+pagination: { data: list, size: 1, alias: it }
+eleventyComputed:
+  permalink: "pc/{{ it }}.html"
+  title: "T {{ page.url }} {{ page.outputPath }}"
+---
+{{ title }} {{ page | jsond }}
