@@ -37,3 +37,8 @@ for name, brrrty in (("before", before), ("after", after)):
     rows += [(f"  {name}: {k}", st.median(v)) for k, v in steps.items()]
 for k, v in rows:
     print(f"{k:60} {v:7.0f}")
+
+for _ in range(3):
+    p = subprocess.run([after, "build", "--quiet", "--no-order-check", "--output", os.environ["RUNNER_TEMP"] + "/out"], cwd=site, env={**env, "BRRRTY_JS_TRACE": "1"}, capture_output=True, text=True)
+    print("--- trace")
+    print("\n".join(l for l in p.stderr.splitlines() if re.match(r"(brrrty: phase|note:)", l)))
