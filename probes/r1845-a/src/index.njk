@@ -1,9 +1,0 @@
----
-date: 2020-01-01
----
-{{ page | jsond | safe }}
-{% for i in collections.a %}{{ i | knames }} :: {{ i.data.page | knames }} :: {{ i.page | knames }} :: {{ i.outputPath }} {{ i.rawInput }}
-{% endfor %}{% for r in collections.reads %}{{ r | jsond | safe }}
-{% endfor %}{% for r in collections.moved %}{{ r.outputPath }} {{ r.data.page.outputPath }} {{ r.url }}
-{% endfor %}{% pg %}
-{{ "raw" if "rawInput" in page else "noraw" }}

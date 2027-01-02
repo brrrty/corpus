@@ -1,0 +1,8 @@
+---
+date: 2020-01-01
+permalink: index.html
+---
+{{ page | jsond }}
+{% for i in collections.a %}{{ i.outputPath }} {{ i.data.page.outputPath }}
+{% endfor %}{% for i in collections.moved %}{{ i.outputPath }}
+{% endfor %}
