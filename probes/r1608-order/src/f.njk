@@ -1,0 +1,7 @@
+---
+permalink: /f-{{ n }}/
+n: ff
+eleventyComputed:
+  k: "{% renderFile './src/_includes/g.njk' %}"
+---
+{{ k | safe }}

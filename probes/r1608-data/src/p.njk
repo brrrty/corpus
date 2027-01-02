@@ -1,0 +1,11 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+list: [one, two]
+permalink: /p/{{ it }}/
+eleventyComputed:
+  k: "{% renderFile './src/_includes/g.njk', {v: it} %}"
+---
+{{ k | safe }}

@@ -1,0 +1,6 @@
+---
+t: '*hi*'
+eleventyComputed:
+  k: "{{ t | renderContent('md') }}"
+---
+{{ k | safe }}

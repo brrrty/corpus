@@ -1,0 +1,7 @@
+---
+n: ee
+eleventyComputed:
+  permalink: /e-{{ n }}/
+  k: "{% renderFile './src/_includes/g.njk' %}"
+---
+{{ k | safe }}

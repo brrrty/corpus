@@ -1,0 +1,5 @@
+---
+eleventyComputed:
+  k: "{{ '{{ 2 | plus: 1 }}' | renderContent('liquid') }}"
+---
+{{ k | safe }}
