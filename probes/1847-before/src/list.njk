@@ -1,0 +1,9 @@
+---
+eleventyExcludeFromCollections: true
+---
+ALL{% for p in collections.all %}
+{{ p.url }} {{ p.inputPath }}{% endfor %}
+POST{% for p in collections.post %}
+{{ p.url }}{% endfor %}
+REV{% for p in collections.post | reverse %}
+{{ p.url }}{% endfor %}
