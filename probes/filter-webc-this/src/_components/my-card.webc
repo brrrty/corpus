@@ -1,8 +1,0 @@
-<i @text="tell('name')"></i>
-<i @text="['map'].map(tell).join()"></i>
-<i @text="webc.helpers.scopedTell('scoped')"></i>
-<i @text="tell.call({ mark: 'm', page: { url: '/x/' } }, 'object')"></i>
-<i @text="tellCode('shortcode')"></i>
-<i @text="['/about/'].map((u) => locale_url(u)).join()"></i>
-<i @text="locale_url.call({ page: { url: '/en/x/' } }, '/about/')"></i>
-<i @text="[['/about/']].map((a) => locale_url.apply(undefined, a)).join()"></i>

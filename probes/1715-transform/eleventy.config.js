@@ -1,1 +1,0 @@
-module.exports = (c) => { c.addPlugin(c.resolvePlugin('@11ty/eleventy/html-base-plugin')); c.addTransform('t', function (s) { return s + '<!--' + this.baseHref + ' ' + this.url + '-->'; }); return { pathPrefix: '/blog/', dir: { input: 'src' } }; };

@@ -1,1 +1,0 @@
-module.exports={eleventyComputed:{z:(d)=>{d.h.set(d.page.inputPath);return String(d.h.o.own)},y:(d)=>d.h.o}}

@@ -1,4 +1,0 @@
----
-layout: lay.njk
----
-body

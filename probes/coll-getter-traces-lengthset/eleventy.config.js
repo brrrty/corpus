@@ -1,9 +1,0 @@
-module.exports = (c) => {
-  const desc = (l) => l.sort((x, y) => (x.data.title < y.data.title ? 1 : -1));
-  { let g; 
-    c.addCollection("lengthset1", (col) => { g = col.getFilteredByGlob("src/p/*.md"); return { p: g, get l() { return g.splice(0, 0); } }; });
-    c.addCollection("lengthset2", () => { return []; });
-  }
-  c.addFilter("t", (l) => l.map((p) => p.data.title).join(""));
-  return { dir: { input: "src" } };
-};

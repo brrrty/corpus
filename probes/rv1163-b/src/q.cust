@@ -1,0 +1,7 @@
+---
+layout: base.njk
+title: C
+templateEngineOverride: cust
+permalink: "/q-{{ title }}.html"
+---
+*{{ title }}*
