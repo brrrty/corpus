@@ -1,0 +1,5 @@
+---
+layout: base.html
+title: W
+---
+<x-card></x-card>

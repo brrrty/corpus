@@ -24,7 +24,10 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        ref: [main, fix/webc-html-engine-1770]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -40,6 +43,15 @@ jobs:
           cd "$RUNNER_TEMP/tool"
           npm init -y >/dev/null
           npm install --no-audit --no-fund "@11ty/eleventy@$VERSION"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: brrrty/brrrty
+          ref: ${{ matrix.ref }}
+          path: brrrty-src
+          persist-credentials: false
+      - name: Build brrrty
+        working-directory: brrrty-src
+        run: cargo build --locked -p brrrty
       - name: Run probes
         env:
           ONLY: ${{ inputs.probe }}
@@ -57,12 +69,14 @@ jobs:
             if grep -q '"dependencies"' "$work/package.json"; then (cd "$work" && npm install --no-audit --no-fund >install.log 2>&1 || true); fi
             (cd "$work" && node "$CMD" > build.log 2>&1; echo "exit=$?" >> build.log) || true
             mkdir -p "$RUNNER_TEMP/out/$name"
+            printf 'config.set_js_config("node");\n' > "$work/brrrty.config.rhai"
+            (cd "$work" && "$GITHUB_WORKSPACE/brrrty-src/target/debug/brrrty" build --output "$RUNNER_TEMP/out/$name/brrrty" > brrrty.log 2>&1; echo "exit=$?" >> brrrty.log) || true
             (cd "$work" && cp -r _site build.log *.log "$RUNNER_TEMP/out/$name"/ 2>/dev/null) || true
             (cd "$RUNNER_TEMP/out/$name" && find . -type f | sort > files.txt)
           done
           cat "$RUNNER_TEMP"/out/*/build.log
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: probes
+          name: probes-${{ strategy.job-index }}
           path: ${{ runner.temp }}/out
           retention-days: 7
