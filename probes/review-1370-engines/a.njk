@@ -1,2 +1,0 @@
-{% for c in collections.copies %}{{ c.url }} [{{ c.data.total }}] {{ c.data.total | shape }} {{ c.data.obj | shape }} {{ c.data.cond | shape }} {{ c.data.tpl | shape }} {% if c.data.total == "" %}empty{% endif %} {{ c.rest.title }} {{ c.rest.total | shape }} {{ c.seen }}
-{% endfor %}

@@ -1,4 +1,0 @@
----
-layout: two.njk
----
-k

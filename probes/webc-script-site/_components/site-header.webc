@@ -1,4 +1,0 @@
-<script webc:setup>
-const { title } = metadata;
-</script>
-<header><b @text="title"></b><slot name="nav"></slot></header>

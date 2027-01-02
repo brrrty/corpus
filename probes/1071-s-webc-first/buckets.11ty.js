@@ -1,1 +1,0 @@
-module.exports = class { data() { return { layout: "l.njk", permalink: "/buckets/" }; } get bundle() { return { css: { default: ["a{}", " a{} ", "b{}"], "x,y": "c{}", z: "" }, js: "let j" }; } render() { return "<p>b</p>"; } };

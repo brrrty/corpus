@@ -1,8 +1,0 @@
-{% for l in d.each %}{{ forloop.index0 }} where_exp={% assign r = l | where_exp: 'i', 'i.v' %}{{ r | size }};reject_exp={% assign r = l | reject_exp: 'i', 'i.v' %}{{ r | size }};find_exp={{ l | find_exp: 'i', 'i.v' | json }};find_index_exp={{ l | find_index_exp: 'i', 'i.v' | json }};has_exp={{ l | has_exp: 'i', 'i.v' | json }};
-{% endfor %}
-{% assign want = 'x' %}outer=
-{% assign r = d.each[2] | where_exp: 'i', 'i.v == want' %}{{ r | size }};
-{% assign r = d.each[2] | reject_exp: 'i', 'i.v == want' %}{{ r | size }};
-{{ d.each[2] | find_exp: 'i', 'i.v == want' | json }};
-{{ d.each[2] | find_index_exp: 'i', 'i.v == want' | json }};
-{{ d.each[2] | has_exp: 'i', 'i.v == want' | json }};

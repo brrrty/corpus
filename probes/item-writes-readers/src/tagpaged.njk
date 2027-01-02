@@ -1,8 +1,0 @@
----
-pagination:
-  data: collections.post
-  size: 1
-  alias: post
-permalink: "/t/{{ post.data.title }}.html"
----
-{{ post.data.title }} {{ pagination.items[0].data.title }} {{ post.outputPath }} {{ pagination.pages[2][0].data.title }}

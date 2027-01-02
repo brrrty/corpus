@@ -1,7 +1,0 @@
----
-layout: base.webc
----
-<article><time :datetime="page.date.toISOString();" @text="page.date.toLocaleDateString( 'en-US', { month: 'long' , year: 'numeric' });"></time>
-<script webc:type="js">tagList(tags).map((e) => `<a href="/tags/${slugify(e)}/">${e}</a>`).join("\n");</script>
-<div @html="content" webc:nokeep></div></article>
-<next-prev :collection="collections.posts" :post="this.page"></next-prev>

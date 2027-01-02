@@ -1,4 +1,0 @@
----
-layout: base.TXT
----
-md
