@@ -1,0 +1,4 @@
+---
+permalink: /list.html
+---
+{% for p in collections.all %}{{ p.url }} {{ p.outputPath }}|{% endfor %}
