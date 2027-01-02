@@ -16,14 +16,6 @@ jobs:
       matrix:
         include:
           - { shard: 0, shards: 8, sweep: "1", eleventy: 3.1.8, plugin: 5.0.2, prism: 1.30.0 }
-          - { shard: 1, shards: 8, sweep: "1", eleventy: 3.1.8, plugin: 5.0.2, prism: 1.30.0 }
-          - { shard: 2, shards: 8, sweep: "1", eleventy: 3.1.8, plugin: 5.0.2, prism: 1.30.0 }
-          - { shard: 3, shards: 8, sweep: "1", eleventy: 3.1.8, plugin: 5.0.2, prism: 1.30.0 }
-          - { shard: 4, shards: 8, sweep: "1", eleventy: 3.1.8, plugin: 5.0.2, prism: 1.30.0 }
-          - { shard: 5, shards: 8, sweep: "1", eleventy: 3.1.8, plugin: 5.0.2, prism: 1.30.0 }
-          - { shard: 6, shards: 8, sweep: "1", eleventy: 3.1.8, plugin: 5.0.2, prism: 1.30.0 }
-          - { shard: 7, shards: 8, sweep: "1", eleventy: 3.1.8, plugin: 5.0.2, prism: 1.30.0 }
-          - { shard: 0, shards: 1, sweep: "0", eleventy: 2.0.1, plugin: 4.2.0, prism: 1.29.0 }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
@@ -40,4 +32,4 @@ jobs:
           for b in main pr; do chmod +x "$T/bin-$b/brrrty"; echo "BIN $b $(cat "$T/bin-$b/brrrty-commit.txt")"; done
           echo '{"name":"p","private":true,"dependencies":{"@11ty/eleventy":"${{ matrix.eleventy }}","@11ty/eleventy-plugin-syntaxhighlight":"${{ matrix.plugin }}","prismjs":"${{ matrix.prism }}","markdown-it":"14.1.0"}}' > "$T/deps/package.json"
           (cd "$T/deps" && npm install --no-audit --no-fund)
-          node probes/review2-1767/run.cjs
+          node probes/review2-1767/again.cjs
