@@ -1,0 +1,7 @@
+---
+eleventyComputed:
+  k: '{% renderFile "./src/_includes/g.liquid", o %}'
+  o:
+    v: 'late{{ page.fileSlug }}'
+---
+{{ k }}

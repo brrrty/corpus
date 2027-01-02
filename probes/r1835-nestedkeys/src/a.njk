@@ -1,0 +1,7 @@
+---
+eleventyComputed:
+  meta:
+    k: "{% renderFile './src/_includes/g.njk', {v: meta.z} %}"
+    z: deep
+---
+{{ meta.k | safe }}

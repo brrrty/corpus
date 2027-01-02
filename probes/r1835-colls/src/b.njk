@@ -1,0 +1,6 @@
+---
+tags: [u]
+eleventyComputed:
+  k: "{% renderFile './src/_includes/g.njk', {v: collections.t[0].data.k} %}"
+---
+{{ k | safe }}

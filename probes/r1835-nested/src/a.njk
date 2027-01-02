@@ -1,0 +1,5 @@
+---
+eleventyComputed:
+  k: "{% renderFile './src/_includes/nest.njk', {v: 'q'} %}"
+---
+{{ k | safe }}

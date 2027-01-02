@@ -1,0 +1,1 @@
+{"eleventyComputed": {"k": "{% renderFile './src/_includes/g.njk', {v: title} %}"}}

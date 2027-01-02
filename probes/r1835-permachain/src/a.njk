@@ -1,0 +1,7 @@
+---
+title: tt
+permalink: "/{{ k }}/"
+eleventyComputed:
+  k: "{% renderFile './src/_includes/s.njk', {v: title} %}"
+---
+{{ page.url }}

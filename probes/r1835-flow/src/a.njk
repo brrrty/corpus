@@ -1,0 +1,6 @@
+---
+yes: true
+eleventyComputed:
+  k: "{% set s = 'x' %}{% if yes %}{% renderFile './src/_includes/g.njk', {v: s} %}{% else %}no{% endif %}"
+---
+{{ k | safe }}

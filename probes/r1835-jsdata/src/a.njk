@@ -1,0 +1,4 @@
+---js
+{ eleventyComputed: { k: "{% renderFile './src/_includes/g.njk', {v: n} %}", n: (d) => d.page.fileSlug + '!' } }
+---
+{{ k | safe }}

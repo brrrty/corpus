@@ -1,0 +1,9 @@
+---
+pagination:
+  data: list
+  size: 1
+  alias: it
+list: [one, two]
+permalink: "/pp/{% renderFile './src/_includes/s.njk', {v: it} %}/"
+---
+{{ page.url }}{{ it }}

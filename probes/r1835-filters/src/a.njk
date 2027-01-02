@@ -1,0 +1,5 @@
+---
+eleventyComputed:
+  k: "{% renderFile './src/_includes/up.njk', {v: 'abc'} %}"
+---
+{{ k | safe }}

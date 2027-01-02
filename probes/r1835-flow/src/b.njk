@@ -1,0 +1,7 @@
+---
+w: ww
+txt: "{% raw %}c{{ v }}{% endraw %}"
+eleventyComputed:
+  k: "{{ txt | renderContent('liquid', {v: w}) | safe }}"
+---
+{{ k | safe }}

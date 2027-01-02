@@ -1,0 +1,5 @@
+---
+eleventyComputed:
+  k: "{% for p in collections.t %}{% renderFile './src/_includes/g.njk', {v: p.data.title} %}{% endfor %}"
+---
+{{ k | safe }}
