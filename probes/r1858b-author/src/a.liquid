@@ -1,0 +1,7 @@
+---
+permalink: /a.txt
+keys: [data.author, data.author.name, data.site, data.site.owner, data.links]
+---
+{% for k in keys %}{{ k }}: {{ collections.posts | uniq: k | map: "data.title" | join }} / {{ collections.posts | map: k | uniq | size }}
+{% endfor %}{% assign u = collections.posts | uniq: "data.author" %}{% for p in u %}{{ p.data.title }} by {{ p.data.author.name }}
+{% endfor %}
