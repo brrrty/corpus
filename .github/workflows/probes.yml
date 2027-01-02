@@ -1,22 +1,9 @@
 name: Probes
 
-# Runs real 11ty on tiny original fixtures in probes/ and uploads what it
-# wrote, so Brrrty's tickets can be settled against 11ty's real behaviour.
-# The fixtures are ours; 11ty is installed from npm here only. Read-only
-# contents, no secrets, no caches. Readers treat the artifact as untrusted data.
+# Follows Brrrty's getting started page on a small original site.
 
 on:
   workflow_dispatch:
-    inputs:
-      version:
-        description: "@11ty/eleventy version"
-        default: 3.1.8
-      node:
-        description: "Node major"
-        default: "22"
-      probe:
-        description: Only directories under probes/ that start with this; empty runs all
-        default: ""
 
 permissions:
   contents: read
@@ -24,45 +11,62 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: ${{ inputs.node }}
-      - name: Install 11ty
-        env:
-          VERSION: ${{ inputs.version }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/tool"
-          cd "$RUNNER_TEMP/tool"
-          npm init -y >/dev/null
-          npm install --no-audit --no-fund "@11ty/eleventy@$VERSION"
-      - name: Run probes
-        env:
-          ONLY: ${{ inputs.probe }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/out"
-          # 3.x ships cmd.cjs; older versions cmd.js.
-          CMD="$RUNNER_TEMP/tool/node_modules/@11ty/eleventy/cmd.cjs"
-          [ -f "$CMD" ] || CMD="$RUNNER_TEMP/tool/node_modules/@11ty/eleventy/cmd.js"
-          for d in probes/*/; do
-            name=$(basename "$d")
-            if [ -n "$ONLY" ] && [[ "$name" != "$ONLY"* ]]; then continue; fi
-            work="$RUNNER_TEMP/work/$name"
-            mkdir -p "$work"
-            cp -r "$d". "$work"/
-            if grep -q '"dependencies"' "$work/package.json"; then (cd "$work" && npm install --no-audit --no-fund >install.log 2>&1 || true); fi
-            (cd "$work" && node "$CMD" > build.log 2>&1; echo "exit=$?" >> build.log) || true
-            mkdir -p "$RUNNER_TEMP/out/$name"
-            (cd "$work" && cp -r _site build.log *.log "$RUNNER_TEMP/out/$name"/ 2>/dev/null) || true
-            (cd "$RUNNER_TEMP/out/$name" && find . -type f | sort > files.txt)
-          done
-          cat "$RUNNER_TEMP"/out/*/build.log
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+          node-version: "22"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          name: probes
-          path: ${{ runner.temp }}/out
-          retention-days: 7
+          repository: brrrty/brrrty
+          ref: main
+          path: brrrty-src
+          persist-credentials: false
+      - name: Pack
+        working-directory: brrrty-src
+        run: |
+          cargo build --locked --release -p brrrty
+          for t in aarch64-apple-darwin x86_64-apple-darwin aarch64-unknown-linux-musl x86_64-unknown-linux-musl; do
+            mkdir -p "$RUNNER_TEMP/bin/$t"; cp target/release/brrrty "$RUNNER_TEMP/bin/$t/"
+          done
+          node npm/stage.mjs --binaries "$RUNNER_TEMP/bin" --out "$RUNNER_TEMP/staged"
+          mkdir "$RUNNER_TEMP/packs"
+          for d in "$RUNNER_TEMP"/staged/*/; do npm pack "$d" --pack-destination "$RUNNER_TEMP/packs"; done
+      - name: Walk
+        run: |
+          set -x
+          P="$RUNNER_TEMP/packs"
+          W="$RUNNER_TEMP/site"
+          cp -r probes/walk-1795 "$W"; cd "$W"; mv gitignore .gitignore; git init -q
+          V=$(ls "$P"/brrrty-[0-9]*.tgz | sed 's/.*brrrty-\(.*\)\.tgz/\1/')
+          npx --yes --package "$P/brrrty-$V.tgz" --package "$P/brrrty-linux-x64-musl-$V.tgz" brrrty init --yes
+          npm install --no-audit --no-fund
+          npm install --no-audit --no-fund --save-dev "$P/brrrty-$V.tgz" "$P/brrrty-linux-x64-musl-$V.tgz"
+          npx brrrty --version
+          npx brrrty doctor; echo "exit=$?"
+          npm run build; echo "exit=$?"
+          npx brrrty doctor --verify; echo "exit=$?"
+          npx brrrty doctor --verify --yes; echo "exit=$?"
+          npm run build:11ty -- --output=_site-11ty
+          npx brrrty build --output _site-brrrty
+          diff -r _site-11ty _site-brrrty; echo "diff=$?"
+          npm run build
+          echo "More." >> src/posts/garlic.md
+          npm run build
+          npm start > serve.log 2>&1 &
+          sleep 5
+          curl -s -i http://localhost:8080/posts/garlic/ | head -30
+          curl -s http://localhost:8080/nope -i | head -5
+          echo "Later." >> src/posts/garlic.md; sleep 3
+          sed -i 's/Home/Start/' src/index.njk; sleep 3
+          printf '\n' >> eleventy.config.js; sleep 3
+          cat serve.log
+          kill %1; sleep 1
+          npm run build
+          echo 'config.set_js_config("node");' > brrrty.config.rhai
+          npm run build; echo "exit=$?"
+          rm brrrty.config.rhai
+          npm run build; echo "exit=$?"
