@@ -1,0 +1,6 @@
+---
+date: 2020-01-01
+---
+{{ page | jsond }} {{ page | keynames }}
+{% for i in collections.a %}{{ i.outputPath }} {{ i.data.page.outputPath }} {{ i.data.page | keynames }}
+{% endfor %}

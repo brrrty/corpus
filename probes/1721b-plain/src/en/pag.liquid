@@ -1,0 +1,11 @@
+---
+date: 2020-01-03
+list: [x, y]
+tags: b
+pagination:
+  data: list
+  size: 1
+  alias: it
+---
+{{ page | jsond }} {{ page | keynames }}
+{{ pagination | keynames }}

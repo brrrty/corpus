@@ -1,0 +1,13 @@
+---
+date: 2020-01-03
+list: [x, y]
+tags: a
+pagination:
+  data: list
+  size: 1
+  alias: it
+eleventyComputed:
+  x: "{{ page.url }}"
+---
+{{ page | jsond }} {{ page | keynames }}
+{{ pagination | keynames }}
