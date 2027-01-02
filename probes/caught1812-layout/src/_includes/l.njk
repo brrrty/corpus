@@ -1,0 +1,2 @@
+{% for p in collections.all %}{{ p.url }}={{ p | safeContent | dump | safe }}
+{% endfor %}

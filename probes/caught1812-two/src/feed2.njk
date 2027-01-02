@@ -1,0 +1,6 @@
+---
+permalink: /feed2.txt
+eleventyExcludeFromCollections: true
+---
+{% for p in collections.all %}{{ p.url }}={{ p | safeContent | dump | safe }}
+{% endfor %}
