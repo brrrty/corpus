@@ -1,1 +1,1 @@
-{ "name": "rv1821-cpundef", "private": true, "devDependencies": { "@11ty/eleventy": "3.1.8" } }
+{ "name": "rv1821-cpundef", "private": true, "devDependencies": { "@11ty/eleventy": "2.0.1" } }
