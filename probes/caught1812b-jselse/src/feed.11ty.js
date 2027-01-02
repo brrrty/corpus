@@ -1,0 +1,1 @@
+module.exports = class { data() { return { permalink: "/feed.txt", eleventyExcludeFromCollections: true }; } render(d) { let n; try { n = JSON.parse(d.title).n; } catch (e) { n = "no"; } return n + d.collections.all.map((p) => p.url + p.templateContent).join(""); } };
