@@ -1,0 +1,5 @@
+---
+permalink: /loopmacro.txt
+l: data
+---
+{% for i in [1,2,3] %}{% if i == 2 %}{% include 'inc.njk' %}{% macro k() %}K{% endmacro %}{% endif %}[{{ k() if k else 'none' }}]{% endfor %}

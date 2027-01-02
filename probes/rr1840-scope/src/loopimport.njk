@@ -1,0 +1,5 @@
+---
+permalink: /loopimport.txt
+l: data
+---
+{% for i in [1,2,3] %}{% if i == 2 %}{% import 'lib.njk' as l %}{% endif %}[{{ l.m() if l else 'none' }}]{% endfor %}

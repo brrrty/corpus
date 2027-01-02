@@ -1,0 +1,5 @@
+---
+permalink: /supercase.txt
+l: data
+---
+{% extends 'base.njk' %}{% block b %}{% switch 1 %}{% case 1 %}a{{ super() }}c{% endswitch %}{% endblock %}

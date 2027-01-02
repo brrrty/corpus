@@ -1,0 +1,5 @@
+---
+permalink: /superelse.txt
+l: data
+---
+{% extends 'base.njk' %}{% block b %}{% for x in [] %}{% else %}a{{ super() }}c{% endfor %}{% endblock %}
