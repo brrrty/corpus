@@ -1,0 +1,6 @@
+---
+eleventyComputed:
+  permalink: /one/index.html
+  label: one label
+---
+one one

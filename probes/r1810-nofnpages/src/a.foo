@@ -1,0 +1,6 @@
+---
+pagination: {data: items, size: 1, alias: it}
+items: [q, w]
+permalink: /one/index.html
+---
+one one

@@ -1,0 +1,6 @@
+---
+title: one
+templateEngineOverride: njk
+permalink: "/{{ title }}/index.html"
+---
+one one
