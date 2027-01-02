@@ -43,7 +43,6 @@ jobs:
           cp -r probes/walk-1795 "$W"; cd "$W"; mv gitignore .gitignore; git init -q
           V=$(ls "$P"/brrrty-[0-9]*.tgz | sed 's/.*brrrty-\(.*\)\.tgz/\1/')
           npx --yes --package "$P/brrrty-$V.tgz" --package "$P/brrrty-linux-x64-musl-$V.tgz" brrrty init --yes
-          npm install --no-audit --no-fund
           npm install --no-audit --no-fund --save-dev "$P/brrrty-$V.tgz" "$P/brrrty-linux-x64-musl-$V.tgz"
           npx brrrty --version
           npx brrrty doctor; echo "exit=$?"
