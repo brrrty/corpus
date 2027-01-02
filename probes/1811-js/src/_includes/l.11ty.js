@@ -1,0 +1,1 @@
+let n = 0; module.exports = (d) => { const m = ++n; return "<" + d.collections.other[0].templateContent + m + ">" + d.content; };
