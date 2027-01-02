@@ -57,7 +57,7 @@ jobs:
             if grep -q '"dependencies"' "$work/package.json"; then (cd "$work" && npm install --no-audit --no-fund >install.log 2>&1 || true); fi
             (cd "$work" && node "$CMD" > build.log 2>&1; echo "exit=$?" >> build.log) || true
             mkdir -p "$RUNNER_TEMP/out/$name"
-            (cd "$work" && cp -r _site build.log *.log "$RUNNER_TEMP/out/$name"/ 2>/dev/null) || true
+            (cd "$work" && cp -r _site build.log *.log package.json package-lock.json "$RUNNER_TEMP/out/$name"/ 2>/dev/null) || true
             (cd "$RUNNER_TEMP/out/$name" && find . -type f | sort > files.txt)
           done
           cat "$RUNNER_TEMP"/out/*/build.log
