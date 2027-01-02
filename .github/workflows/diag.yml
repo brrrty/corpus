@@ -39,7 +39,7 @@ jobs:
       - name: Build brrrty
         working-directory: brrrty
         env:
-          CARGO_PROFILE_RELEASE_DEBUG: "line-tables-only"
+          CARGO_PROFILE_RELEASE_DEBUG: "0"
           CARGO_PROFILE_RELEASE_STRIP: "none"
           RUSTFLAGS: "-C force-frame-pointers=yes"
         run: |
@@ -59,16 +59,15 @@ jobs:
           "$B" init --yes --dir . > "$R/init.log" 2>&1 || true
           ms() { local s=$(date +%s%N); "$@" > "$R/last.log" 2>&1 || echo "exit=$?" >> "$R/times.txt"; echo $(( ($(date +%s%N) - s) / 1000000 )); }
           "$B" build --output "$RUNNER_TEMP/out" > "$R/first.log" 2>&1 || true
-          for i in 1 2 3 4; do
+          for i in 1 2; do
             echo "11ty $(ms node node_modules/@11ty/eleventy/cmd.cjs --output="$RUNNER_TEMP/ref")" >> "$R/times.txt"
             echo "brrrty $(ms "$B" build --output "$RUNNER_TEMP/out")" >> "$R/times.txt"
           done
           node --cpu-prof --cpu-prof-dir="$R/eleventy" node_modules/@11ty/eleventy/cmd.cjs --output="$RUNNER_TEMP/ref" > /dev/null 2>&1 || true
           BRRRTY_JS_TRACE=1 "$B" build --output "$RUNNER_TEMP/out" > "$R/trace-plain.log" 2>&1 || true
-          perf record -F 1999 -g -o "$RUNNER_TEMP/perf.data" "$B" build --output "$RUNNER_TEMP/out" > "$R/perf.log" 2>&1 || true
-          perf report -i "$RUNNER_TEMP/perf.data" --no-children --comm brrrty -g none --percent-limit 0.2 --stdio > "$R/perf-self.txt" 2>/dev/null || true
-          perf report -i "$RUNNER_TEMP/perf.data" --children --comm brrrty -g none --percent-limit 0.5 --stdio > "$R/perf-children.txt" 2>/dev/null || true
-          perf script -i "$RUNNER_TEMP/perf.data" -F comm,tid,time,ip,sym > "$R/perf-script.txt" 2>/dev/null || true
+          perf record -F 999 -g -o "$RUNNER_TEMP/perf.data" "$B" build --output "$RUNNER_TEMP/out" > "$R/perf.log" 2>&1 || true
+          perf report -i "$RUNNER_TEMP/perf.data" --no-children --no-inline --comm brrrty -g none --percent-limit 0.2 --stdio > "$R/perf-self.txt" 2>/dev/null || true
+          perf report -i "$RUNNER_TEMP/perf.data" --children --no-inline --comm brrrty -g none --percent-limit 0.5 --stdio > "$R/perf-children.txt" 2>/dev/null || true
           export PROF_DIR="$R/brrrty"
           printf '#!/bin/sh\nexec "%s" --require "%s" "$@"\n' "$(command -v node)" "$GITHUB_WORKSPACE/corpus/prof.cjs" > "$RUNNER_TEMP/node-wrap"
           chmod +x "$RUNNER_TEMP/node-wrap"
