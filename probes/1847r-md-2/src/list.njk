@@ -1,0 +1,5 @@
+---
+eleventyExcludeFromCollections: true
+---
+{% for p in collections.all %}{{ p.date.getTime() }} {{ p.inputPath }} {{ p.url }}
+{% endfor %}
