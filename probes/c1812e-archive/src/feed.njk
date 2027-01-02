@@ -1,0 +1,9 @@
+---
+pagination:
+  data: collections.all
+  size: 2
+permalink: /feed{{ pagination.pageNumber }}.txt
+eleventyExcludeFromCollections: true
+---
+{% for p in pagination.items %}{{ p.url }}={{ p | excerpt }}
+{% endfor %}

@@ -1,0 +1,6 @@
+---
+permalink: /own.txt
+date: 2024-01-15
+---
+{% for p in collections.all %}{{ p.url }}={{ p | excerpt }}
+{% endfor %}

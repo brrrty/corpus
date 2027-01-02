@@ -1,0 +1,6 @@
+---
+permalink: /feed.txt
+eleventyExcludeFromCollections: true
+---
+{% for p in collections.all %}{{ p.url }}={{ p | excerpt }}
+{% endfor %}{% for p in collections.all %}{% if p.url == '/zed/' %}{{ p | full }}{% endif %}{% endfor %}

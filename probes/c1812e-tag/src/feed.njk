@@ -1,0 +1,6 @@
+---
+permalink: /feed.txt
+eleventyExcludeFromCollections: true
+---
+{% for p in collections.posts %}{{ p.url }}={{ p | excerpt }}
+{% endfor %}
