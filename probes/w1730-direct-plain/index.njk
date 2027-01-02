@@ -5,3 +5,5 @@
 {{ h | renderTransforms({url:"/",outputPath:"_site/index.html",inputPath:"./index.njk"}) | safe }}
 page
 <a href="{% getBundleFileUrl "css" %}">x</a>
+buckets
+{% css "a b" %}b{}{% endcss %}{% set k %}<a href="{% getBundleFileUrl "css", "a b" %}">1</a><a href="{% getBundleFileUrl "css", "none" %}">2</a>{% endset %}{{ k | renderTransforms({url:"/",outputPath:"_site/index.html",inputPath:"./index.njk"}, "https://e.com/") | safe }}
