@@ -1,0 +1,11 @@
+---
+pagination:
+  data: collections.all
+  size: 2
+  reverse: true
+  alias: items
+permalink: "/feed{{ pagination.pageNumber }}.txt"
+eleventyExcludeFromCollections: true
+---
+{% for p in items %}{% if pagination.pageNumber == 0 and forloop.first %}{{ p.templateContent }}{% else %}{{ p.url }}={{ p | excerpt }}
+{% endif %}{% endfor %}
