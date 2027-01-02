@@ -1,0 +1,1 @@
+module.exports = class { data() { return { date: new Date("2020-01-07T00:00:00Z"), permalink: "/js/index.html" }; } render(d) { return JSON.stringify(d.page) + Object.keys(this.page) + " " + typeof d.page.rawInput; } };

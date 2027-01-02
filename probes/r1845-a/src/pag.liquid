@@ -1,0 +1,10 @@
+---
+date: 2020-01-03
+tags: a
+list: [x, y, z]
+pagination:
+  data: list
+  size: 1
+  addAllPagesToCollections: true
+---
+{{ page | jsond }} {{ pagination.hrefs }}

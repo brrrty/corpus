@@ -1,0 +1,7 @@
+---
+date: 2020-01-06
+eleventyComputed:
+  permalink: "/c/{{ page.fileSlug }}/"
+  o: "{{ page.outputPath }}|{{ page.rawInput }}"
+---
+{{ o }} {{ page | jsond }}
