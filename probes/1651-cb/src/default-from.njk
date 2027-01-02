@@ -1,0 +1,5 @@
+---
+permalink: /default-from.txt
+m: data
+---
+[{% switch 2 %}{% case 1 %}q{% default %}b{% from 'lib.njk' import m %}{{ m() }}c{% endswitch %}]

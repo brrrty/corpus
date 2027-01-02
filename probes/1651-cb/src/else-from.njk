@@ -1,0 +1,5 @@
+---
+permalink: /else-from.txt
+m: data
+---
+[{% for x in [] %}n{% else %}{% from 'lib.njk' import m %}{{ m() }}e{% endfor %}]

@@ -1,0 +1,5 @@
+---
+permalink: /else-block.txt
+m: data
+---
+[{% for x in [] %}n{% else %}{% block b %}{{ 'x' | later }}{% endblock %}e{% endfor %}]

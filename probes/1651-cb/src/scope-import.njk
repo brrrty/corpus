@@ -1,0 +1,5 @@
+---
+permalink: /scope-import.txt
+m: data
+---
+{% if false %}{% import 'lib.njk' as m %}{% endif %}[{{ m }}]{% if true %}{% from 'lib.njk' import v %}{% endif %}[{{ v }}]

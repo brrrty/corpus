@@ -1,0 +1,5 @@
+---
+permalink: /scope-loop.txt
+m: data
+---
+{% for x in [1,2] %}{% include 'inc.njk' %}{% macro m() %}{{ x }}{% endmacro %}{% endfor %}[{{ m }}]

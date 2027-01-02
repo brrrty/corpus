@@ -1,0 +1,5 @@
+---
+permalink: /scope-taken.txt
+m: data
+---
+{% if true %}{% include 'inc.njk' %}{% macro m() %}M{% endmacro %}{% endif %}[{{ m() if m else 'none' }}]

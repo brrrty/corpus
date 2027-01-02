@@ -1,0 +1,5 @@
+---
+permalink: /case-import.txt
+m: data
+---
+[{% switch 1 %}{% case 1 %}b{% import 'lib.njk' as l %}{{ l.m() }}{{ l.v }}c{% endswitch %}]
