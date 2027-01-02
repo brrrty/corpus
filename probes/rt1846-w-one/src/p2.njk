@@ -1,0 +1,4 @@
+---
+title: P2
+---
+{% for i in site.nav %}{{ i.s }}{% if i == site.current %}*{% endif %}{% if i in site.first %}^{% endif %}{% endfor %}
