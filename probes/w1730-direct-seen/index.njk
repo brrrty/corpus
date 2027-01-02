@@ -1,0 +1,7 @@
+{% css %}a{}{% endcss %}{% set h %}<a href="{% getBundleFileUrl "css" %}">x</a>{% endset %}
+{% for base in ["https://e.com/", "https://e.com/sub/dir/", "https://e.com", "//e.com/", "/x/", "/", "x/"] %}{{ base }}
+{{ h | renderTransforms({url:"/",outputPath:"_site/index.html",inputPath:"./index.njk"}, base) | safe }}
+{% endfor %}none
+{{ h | renderTransforms({url:"/",outputPath:"_site/index.html",inputPath:"./index.njk"}) | safe }}
+page
+<a href="{% getBundleFileUrl "css" %}">x</a>
