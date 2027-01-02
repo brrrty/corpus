@@ -1,1 +1,0 @@
-<!doctype html><html><head><title @text="title"></title><style @raw="getBundle('css')" webc:keep></style></head><body><x-nav></x-nav><main @raw="content" webc:nokeep></main><footer webc:if="rank > 1">second</footer><script @raw="getBundle('js')" webc:keep></script></body></html>
