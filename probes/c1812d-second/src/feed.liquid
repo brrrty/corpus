@@ -1,0 +1,6 @@
+---
+permalink: /feed.txt
+eleventyExcludeFromCollections: true
+---
+{% assign items = collections.all | reverse %}{{ items[0].templateContent }}{% for p in collections.all %}{{ p.url }}={{ p | excerpt }}
+{% endfor %}

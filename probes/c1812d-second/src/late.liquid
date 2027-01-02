@@ -1,0 +1,6 @@
+---
+eleventyImport:
+  collections: [posts]
+date: 2024-02-15
+---
+late {% for p in collections.all %}{% if p.url == '/zed/' %}{{ p.templateContent }}{% endif %}{% endfor %}
