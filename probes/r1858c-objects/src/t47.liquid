@@ -1,0 +1,4 @@
+---
+permalink: /47.txt
+---
+collections.posts | group_by: 'data.title' | uniq: 'items' = {{ collections.posts | group_by: 'data.title' | uniq: 'items' | size }}

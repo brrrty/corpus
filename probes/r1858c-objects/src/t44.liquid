@@ -1,0 +1,4 @@
+---
+permalink: /44.txt
+---
+collections.posts | where: 'data.title', 'P1' | concat: collections.posts | uniq: 'data.author' = {{ collections.posts | where: 'data.title', 'P1' | concat: collections.posts | uniq: 'data.author' | size }}

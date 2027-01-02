@@ -1,5 +1,0 @@
----
-permalink: /a.txt
-keys: [data.person, data.person.team, data.meta, data.crew, data.label]
----
-{% for k in keys %}{{ k }}={{ collections.paged | uniq: k | size }} {% endfor %}
