@@ -1,1 +1,0 @@
-const h=require("./h.js");class K{constructor(){this.o=h.get()}};module.exports={x:1,k:new K()};

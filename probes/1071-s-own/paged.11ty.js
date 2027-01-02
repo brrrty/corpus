@@ -1,1 +1,0 @@
-module.exports = class { data() { return { layout: "l.njk", items: [1, 2, 3], pagination: { data: "items", size: 1, alias: "n" }, permalink: (d) => `/paged/${d.n}/` }; } get bundle() { return { css: "p{}" }; } async render(d) { return `<p>${d.n}</p>`; } };

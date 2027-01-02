@@ -1,4 +1,0 @@
----
-permalink: /feed.xml
----
-{% for p in collections.post %}{{ p.content | renderTransforms(p.data.page, "https://e.com/") | safe }}{% endfor %}

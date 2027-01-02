@@ -1,1 +1,0 @@
-const h=require("./_data/h.js");module.exports={eleventyComputed:{y:()=>h.get()}}

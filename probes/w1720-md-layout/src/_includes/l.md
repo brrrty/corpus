@@ -1,7 +1,0 @@
-{{ content }}
-
-````markdown
-```sh
-ls
-```
-````

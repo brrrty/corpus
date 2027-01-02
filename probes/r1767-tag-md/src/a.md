@@ -1,3 +1,0 @@
-{% highlight md %}
-# hi
-{% endhighlight %}

@@ -1,1 +1,0 @@
-{% assign h = collections.hidden[0] %}{% assign p = h.page | locale_page: "es" %}p={{ p.url }} {% for l in h.url | locale_links %}[{{ l.url }}]{% endfor %}{% assign ls = "/fr/hidden/" | locale_links %}{% for l in ls %}({{ l.lang }} {{ l.url }}){% endfor %}

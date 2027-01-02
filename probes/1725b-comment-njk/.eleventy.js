@@ -1,6 +1,0 @@
-module.exports = function (c) {
-  c.addTemplateFormats("x");
-  c.addExtension("x", { key: "11ty.js" });
-  c.addTemplate("op.x", "plain", { title: "D", templateEngineOverride: "njk", permalink: "/op/{# c #}x.html" });
-  return { templateFormats: ["md", "njk"], dir: { input: "src" } };
-};

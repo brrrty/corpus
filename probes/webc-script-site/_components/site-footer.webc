@@ -1,4 +1,0 @@
-<script webc:setup>
-const { author } = metadata;
-</script>
-<footer><a :href="`https://x.org/${ page.inputPath }`">e</a> <span @text="author.name" webc:nokeep></span></footer>

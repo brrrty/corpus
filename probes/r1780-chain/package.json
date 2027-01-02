@@ -1,1 +1,0 @@
-{"name": "p", "private": true, "dependencies": {"@11ty/eleventy": "3.1.8", "@11ty/eleventy-plugin-syntaxhighlight": "5.0.2", "prismjs": "1.30.0", "markdown-it": "14.1.0"}}
