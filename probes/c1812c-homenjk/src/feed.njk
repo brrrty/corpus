@@ -1,0 +1,6 @@
+---
+permalink: /feed.txt
+eleventyExcludeFromCollections: true
+---
+{% for p in collections.all | reverse %}{% if loop.first %}{{ p.templateContent | safe }}{% else %}{{ p.url }}={{ p | excerpt }}
+{% endif %}{% endfor %}

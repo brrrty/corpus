@@ -1,0 +1,5 @@
+---
+permalink: /feed.txt
+eleventyExcludeFromCollections: true
+---
+{% for p in collections.all %}{% if forloop.last %}{{ p | plain }}{% else %}{{ p | safe1 }}{% endif %}{% endfor %}

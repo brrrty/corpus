@@ -1,0 +1,4 @@
+module.exports = function (c) {
+  c.addFilter("safe1", function (item) { try { return item.templateContent; } catch (e) { return "none"; } });
+  return { dir: { input: "src" }, markdownTemplateEngine: "njk" };
+};

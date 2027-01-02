@@ -1,0 +1,5 @@
+---
+permalink: /second.txt
+eleventyExcludeFromCollections: true
+---
+{% for p in collections.all %}{% if p.data.soft %}{{ p | mix }}{% endif %}{% endfor %}

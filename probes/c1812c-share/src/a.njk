@@ -1,0 +1,8 @@
+---
+permalink: /a.txt
+eleventyExcludeFromCollections: true
+eleventyImport:
+  collections: [all]
+---
+{% for p in collections.all %}{{ p.url }}={{ p | safe1 }}
+{% endfor %}
