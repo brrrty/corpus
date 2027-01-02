@@ -1,1 +1,0 @@
-const fs=require('node:fs');const path=require('node:path');module.exports=()=>{const E=require('@11ty/eleventy');const K=E.Eleventy||E.default||E;const w=K.prototype.write;K.prototype.write=async function(...a){fs.mkdirSync('.cache',{recursive:true});fs.writeFileSync('.cache/css','CSS');return w.apply(this,a);};};
