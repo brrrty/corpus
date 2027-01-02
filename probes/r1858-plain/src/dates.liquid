@@ -1,0 +1,5 @@
+---
+permalink: /dates.txt
+---
+{{ collections.posts | uniq: "date" | size }}|{{ collections.posts | uniq: "data.date" | size }}|{{ collections.posts | compact: "date" | size }}|{{ collections.posts | uniq: "page.date" | size }}
+{{ collections.posts | uniq: "data.page" | size }}|{{ collections.posts | uniq: "template" | size }}

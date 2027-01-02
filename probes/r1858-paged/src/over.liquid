@@ -1,0 +1,6 @@
+---
+permalink: /over.txt
+keys: [inputPath, data.item, fileSlug, data.pagination.pageNumber, data.items, data.tags, date, data.pagination.href.previous]
+---
+{% for k in keys %}{{ k }}: {{ collections.paged | uniq: k | map: "url" | join }} / {{ collections.paged | compact: k | size }}
+{% endfor %}

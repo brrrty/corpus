@@ -1,0 +1,5 @@
+---
+permalink: /all.txt
+eleventyExcludeFromCollections: true
+---
+{% assign c = collections.all | compact: "templateContent" %}{% for p in c %}{{ p.url }};{% endfor %}

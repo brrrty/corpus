@@ -1,0 +1,4 @@
+---
+permalink: /early.txt
+---
+{% assign c = collections.posts | compact: "templateContent" %}{% for p in c %}{{ p.url }};{% endfor %}{% assign u = collections.posts | uniq: "content" %}{{ u | size }}

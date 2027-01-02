@@ -1,0 +1,9 @@
+---
+permalink: /cat.txt
+---
+{% assign u = collections.posts | uniq: "data.category" %}{% for p in u %}{{ p.data.title }}={{ p.data.category }};{% endfor %}
+{{ collections.posts | map: "data.category" | compact | uniq | join: "," }}
+{% assign c = collections.posts | compact: "data.author" %}{% for p in c %}{{ p.data.title }};{% endfor %}
+{% assign c = collections.posts | compact: "data.image.src" %}{% for p in c %}{{ p.url }};{% endfor %}
+{% assign c = collections.posts | compact: "data.draft" | uniq: "data.author" %}{{ c | size }}
+{% assign c = collections.posts | reverse | uniq: "data.author" %}{% for p in c %}{{ p.data.title }};{% endfor %}

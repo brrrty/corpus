@@ -1,0 +1,13 @@
+---
+permalink: /shapes.txt
+one: {a: 1}
+words: [aa, b, cc, b, ddd]
+mixed: [{a: 1}, null, 3, "s", {a: null}, {a: 1}, [1]]
+nested: [[1, 2], [1, 3], [2], []]
+---
+{{ "abc" | uniq: "size" | json }}|{{ "abc" | compact: "size" | json }}|{{ nope | uniq: "a" | json }}|{{ nope | compact: "a" | json }}
+{{ one | uniq: "a" | json }}|{{ one | compact: "a" | json }}|{{ one | compact: "b" | json }}
+{{ words | uniq: "size" | json }}|{{ words | uniq: "first" | json }}|{{ words | compact: "length" | json }}
+{{ mixed | uniq: "a" | json }}|{{ mixed | compact: "a" | json }}
+{{ nested | uniq: 0 | json }}|{{ nested | uniq: "0" | json }}|{{ nested | compact: 1 | json }}|{{ nested | compact: "1" | json }}
+{{ words | uniq: nope | json }}|{{ words | compact: empty | json }}|{{ words | uniq: blank | json }}|{{ words | uniq: false | json }}|{{ words | uniq: "size", "x" | json }}

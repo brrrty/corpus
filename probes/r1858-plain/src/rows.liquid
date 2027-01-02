@@ -1,0 +1,6 @@
+---
+permalink: /rows.txt
+keys: [id, v, o, o.z, l, l.size, l.first, l.last, l.0, e, nope, "", " id", size, length, id.size]
+---
+{% for k in keys %}{{ k }}: u {% assign x = rows | uniq: k %}{% for r in x %}{{ r | json }};{% endfor %} c {% assign x = rows | compact: k %}{% for r in x %}{{ r | json }};{% endfor %}
+{% endfor %}

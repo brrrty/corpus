@@ -1,0 +1,7 @@
+---
+permalink: "/paged{{ pagination.pageNumber }}.txt"
+pagination: {data: items, size: 1, alias: item, addAllPagesToCollections: true}
+items: [x, y, z]
+tags: paged
+---
+{{ pagination.pageNumber }}{{ item }}

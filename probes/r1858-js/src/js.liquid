@@ -1,0 +1,6 @@
+---
+permalink: /js.txt
+keys: [by, by.name, t, u, n]
+---
+{% for k in keys %}{{ k }}: {{ site.rows | uniq: k | map: "n" | join }} / {{ site.rows | compact: k | map: "n" | join }}
+{% endfor %}
