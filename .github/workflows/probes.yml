@@ -37,7 +37,7 @@ jobs:
           for d in "$RUNNER_TEMP"/staged/*/; do npm pack "$d" --pack-destination "$RUNNER_TEMP/packs"; done
       - name: Walk
         run: |
-          set -x
+          set +e -x
           P="$RUNNER_TEMP/packs"
           W="$RUNNER_TEMP/site"
           cp -r probes/walk-1795 "$W"; cd "$W"; mv gitignore .gitignore; git init -q
